@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="title desc">
+  <title id="title">TAHA GENERATED</title>
+  <desc id="desc">A geometric T monogram with a four-point signal spark, followed by TAHA GENERATED.</desc>
+  <g fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 34h92M74 34v92M42 126h64"/>
+    <path d="M138 22v22M127 33h22M138 27l-7 7 7 7 7-7z" stroke-width="4"/>
+  </g>
+  <g fill="#111827" font-family="Inter, Arial, sans-serif">
+    <text x="178" y="82" font-size="46" font-weight="800" letter-spacing="3">TAHA</text>
+    <text x="180" y="119" font-size="19" font-weight="600" letter-spacing="5">GENERATED</text>
+  </g>
+</svg>
