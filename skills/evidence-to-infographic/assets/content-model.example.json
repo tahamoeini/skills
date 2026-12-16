@@ -1,0 +1,60 @@
+{
+  "title": "How a household energy bill is structured",
+  "purpose": "Explain the main components of a household energy bill.",
+  "sections": [
+    {
+      "heading": "Usage",
+      "body": "Energy consumed during the billing period.",
+      "claims": [
+        {
+          "text": "Usage is measured in kilowatt-hours.",
+          "source_ids": [
+            "S1"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "heading": "Charges",
+      "body": "Separate usage-based and fixed charges.",
+      "claims": [
+        {
+          "text": "The example bill includes a fixed service charge.",
+          "source_ids": [
+            "S2"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Public energy glossary",
+      "url": "https://example.org/glossary"
+    },
+    {
+      "id": "S2",
+      "label": "Illustrative sample bill",
+      "url": "https://example.org/sample-bill"
+    }
+  ],
+  "charts": [
+    {
+      "title": "Illustrative monthly usage",
+      "unit": "kWh",
+      "data": [
+        {
+          "label": "January",
+          "value": 240
+        },
+        {
+          "label": "February",
+          "value": 210
+        }
+      ]
+    }
+  ]
+}
