@@ -42,18 +42,37 @@ jobs:
               raise SystemExit("Payload SHA-256 mismatch; refusing extraction")
           with tarfile.open(fileobj=io.BytesIO(payload), mode="r:xz") as archive:
               members = archive.getmembers()
+              seen = set()
+              allowed_roots = {"skills", "branding", "docs", "scripts"}
+              overwrite_allowlist = {"README.md", "skills/README.md", "branding/README.md"}
+              total_bytes = 0
               for member in members:
                   rel = PurePosixPath(member.name)
                   if rel.is_absolute() or ".." in rel.parts or not member.isfile():
                       raise SystemExit(f"Unsafe archive member: {member.name}")
+                  normalized = rel.as_posix()
+                  if normalized in seen:
+                      raise SystemExit(f"Duplicate archive member: {member.name}")
+                  seen.add(normalized)
+                  if rel.parts[0] not in allowed_roots and normalized not in overwrite_allowlist:
+                      raise SystemExit(f"Archive member outside approved roots: {member.name}")
+                  total_bytes += member.size
+                  if total_bytes > 20 * 1024 * 1024:
+                      raise SystemExit("Archive expands beyond 20 MiB; refusing extraction")
                   target = (repo / Path(*rel.parts)).resolve()
                   if not target.is_relative_to(repo):
                       raise SystemExit(f"Archive path escapes repository: {member.name}")
+                  if target.exists() and normalized not in overwrite_allowlist:
+                      raise SystemExit(f"Refusing to overwrite existing file: {normalized}")
                   source = archive.extractfile(member)
                   if source is None:
                       raise SystemExit(f"Cannot read archive member: {member.name}")
                   target.parent.mkdir(parents=True, exist_ok=True)
-                  target.write_bytes(source.read())
+                  # Recheck after creating parents so a pre-existing symlink cannot escape the repository.
+                  resolved_target = target.parent.resolve() / target.name
+                  if not resolved_target.is_relative_to(repo):
+                      raise SystemExit(f"Archive path escapes repository: {member.name}")
+                  resolved_target.write_bytes(source.read())
           print(f"Extracted {len(members)} reviewed files")
           PY
       - name: Run collection validator and executable regression tests
