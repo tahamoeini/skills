@@ -1,7 +1,10 @@
-# TAHA GENERATED identity
+# Taha's identity assets
 
-The collection signature is **TAHA GENERATED** with a restrained monogram: a geometric letter **T** integrated with a small four-point signal/spark motif. Use the SVG in this directory as a vector signature, not as a certification or security seal.
+The assets in this folder are the maintainer-provided logo and signature artwork. The transparent logo and two signature variants are preserved as supplied. They are intended for dark backgrounds because their marks use white and yellow strokes.
 
-Recommended placement: repository README, skill documentation footer, and generated package metadata. Keep it small, monochrome by default, and unobtrusive. Do not insert it into third-party content or imply endorsement by a platform/vendor.
+- `taha-logo-lightbold.svg` — logo mark.
+- `taha-signature-variant-1.svg` — signature variant 1.
+- `taha-signature-variant-2.svg` — signature variant 2.
+- `taha-generated.svg` — existing collection wordmark.
 
-Attribution wording: “Created and maintained by Taha. AI-assisted where applicable; reviewed and tested as documented.”
+Use the signature only for maintainer attribution. Do not place it inside third-party content or treat it as a security seal. The supplied files are included at the maintainer's request; no additional font or third-party artwork is included.
