@@ -1,0 +1,21 @@
+# Local and secret material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+secrets/**
+private/**
+.local/**
+.DS_Store
+Thumbs.db
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+*.log
