@@ -1,0 +1,25 @@
+name: Skill proposal
+description: Propose a new public skill
+ title: "[Skill proposal]: "
+labels: [skill-proposal]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended users
+      description: Describe the practical task this skill should help with.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Proposed workflow and expected outputs
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: This proposal contains no secrets, personal records, or confidential information.
+          required: true
