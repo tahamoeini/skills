@@ -1,6 +1,6 @@
 name: Skill proposal
 description: Propose a new public skill
- title: "[Skill proposal]: "
+title: "[Skill proposal]: "
 labels: [skill-proposal]
 body:
   - type: textarea
