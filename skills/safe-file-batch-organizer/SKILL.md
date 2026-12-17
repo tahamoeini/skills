@@ -1,6 +1,7 @@
 ---
 name: safe-file-batch-organizer
 description: Plans and safely applies bulk file renames, moves, folder organization, and archive extraction with collision detection, dry runs, backups, and containment checks. Use when restructuring many files or directories.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
