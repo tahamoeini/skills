@@ -1,6 +1,7 @@
 ---
 name: safe-batch-text-replacement
 description: Plans and performs bounded multi-file text replacements with encoding checks, dry-run diffs, backups, and rollback guidance. Use for exact text edits in text files; do not use for binary documents or general file organization.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
