@@ -5,6 +5,7 @@
 - Added `persian-document-formatter-qa` with a read-only DOCX audit utility, Word VBA helpers, Unicode/RTL references, a formatting profile, report template, and designed evaluation cases.
 - Expanded and reconciled the root README, skill catalog, and manifest to 23 packages.
 - Added four automated unit tests for the DOCX audit utility; VBA helpers remain beta and require testing in the target Word version.
+- Fixed the collection validator's evaluation-case numbering pattern so numbered test cases are recognized.
 
 ## 0.2.1 — 2026-12-17
 

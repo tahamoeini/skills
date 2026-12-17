@@ -49,6 +49,12 @@ Treat these as review rules, not unconditional replacements:
 
 Unicode controls such as LRM U+200E, RLM U+200F, ALM U+061C, embeddings/overrides U+202A–U+202E, and isolates U+2066–U+2069 can influence visual ordering. Their presence is not automatically an error. Inspect logical character order, control pairing, and rendered appearance before editing.
 
+## Primary Unicode references
+
+- Unicode Consortium, [Unicode Standard Annex #9: Unicode Bidirectional Algorithm](https://www.unicode.org/reports/tr9/).
+- Unicode Consortium, [Unicode Standard Annex #15: Unicode Normalization Forms](https://www.unicode.org/reports/tr15/).
+- Unicode Consortium, [Arabic code chart and character names](https://www.unicode.org/charts/nameslist/n_0600.html).
+
 ## Reporting
 
 For each normalization rule, record:
