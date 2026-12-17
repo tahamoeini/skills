@@ -4,6 +4,7 @@ import argparse
 import difflib
 import os
 import shutil
+import stat
 import sys
 import tempfile
 from pathlib import Path
@@ -73,14 +74,18 @@ def main():
                 print(f"SKIP oversized: {path}")
                 skipped += 1
                 continue
+            source_stat = path.stat()
             raw = path.read_bytes()
+            if b'\x00' in raw:
+                print(f"SKIP binary data: {path}")
+                skipped += 1
+                continue
             text, encoding = decode_bytes(raw)
             count = text.count(args.find)
-            if not count:
+            if not count or args.find == args.replace:
                 continue
             updated = text.replace(args.find, args.replace)
             print(f"{'APPLY' if args.apply else 'DRY-RUN'}: {path} ({count} exact replacement(s))")
-            changed += 1
             if args.show_diff:
                 diff = list(difflib.unified_diff(text.splitlines(True), updated.splitlines(True),
                                                  fromfile=str(path), tofile=str(path) + " (planned)"))
@@ -89,14 +94,17 @@ def main():
                 if len(diff) > args.max_diff_lines:
                     print(f"... diff truncated ({len(diff)} lines total)")
             if not args.apply:
+                changed += 1
                 continue
 
             relative = path.relative_to(root)
             backup_path = backup / relative
             backup_path.parent.mkdir(parents=True, exist_ok=True)
-            if backup_path.exists():
-                raise FileExistsError(f"Backup already exists; refusing to overwrite: {backup_path}")
-            shutil.copy2(path, backup_path)
+            if not within(backup_path.parent.resolve(), backup):
+                raise ValueError(f"Backup path escapes the backup directory: {backup_path}")
+            with backup_path.open('xb') as backup_file:
+                backup_file.write(raw)
+            shutil.copystat(path, backup_path)
             encoded = updated.encode("utf-8-sig" if encoding == "utf-8-sig" else "utf-8")
             fd, temp_name = tempfile.mkstemp(prefix=".safe-replace-", dir=str(path.parent))
             try:
@@ -104,6 +112,9 @@ def main():
                     stream.write(encoded)
                     stream.flush()
                     os.fsync(stream.fileno())
+                os.chmod(temp_name, stat.S_IMODE(source_stat.st_mode))
+                if path.is_symlink() or path.read_bytes() != raw:
+                    raise IOError('source changed since it was read; review the new file')
                 os.replace(temp_name, path)
             finally:
                 if os.path.exists(temp_name):
@@ -111,6 +122,7 @@ def main():
             check, _ = decode_bytes(path.read_bytes())
             if check != updated:
                 raise IOError("post-write validation mismatch; restore from the recorded backup")
+            changed += 1
         except UnicodeDecodeError:
             print(f"SKIP unsupported encoding: {path}")
             skipped += 1

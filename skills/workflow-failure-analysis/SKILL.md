@@ -1,14 +1,18 @@
 ---
 name: workflow-failure-analysis
-description: Maps a real process or system workflow and investigates where it breaks, linking observed symptoms to states, handoffs, dependencies, hypotheses, and safe recovery options. Use for incidents that span people, software, operations, or external services.
+description: "Use when an observed incident crosses process steps, systems, teams, queues, or providers. Reconstruct the failing path and evaluate containment, recovery, and prevention."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.0"
+  version: "0.2.1"
   maturity: beta
 ---
 
 # Workflow Failure Analysis
+
+## Start here
+
+Trace one affected record alongside a successful one, then locate the earliest supported divergence. Before replay or retries, establish duplicate prevention and how partial outcomes will be reconciled.
 
 ## Mission
 
@@ -64,12 +68,6 @@ Ask one focused question only when a missing fact changes safe investigation or 
 - Do not replay, retry, roll back, or change live systems without clear authorization and an understood impact.
 - Preserve exact event times and time zones; do not infer missing events or causality from sequence alone.
 - Use Mermaid or a table when it clarifies the flow. Diagrams must distinguish observed, expected, and inferred paths.
-
-## Tool and environment adaptability
-
-- Prefer read-only evidence collection first. Use scripts for deterministic parsing or timeline extraction when beneficial; document the input format and limits.
-- Do not claim to have inspected telemetry, reproduced an incident, or validated a fix unless it happened.
-- If evidence access is incomplete, provide a bounded diagnosis with the next useful evidence request.
 
 ## Supporting resources
 

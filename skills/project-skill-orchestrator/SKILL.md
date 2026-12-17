@@ -1,14 +1,18 @@
 ---
 name: project-skill-orchestrator
-description: Finds, selects, installs, and applies task-relevant skills from the Taha AI Skills repository in the current project. Use when the user asks to use, fetch, or install one or more repository skills for project work, or explicitly asks to discover the right skills for a task.
+description: "Use when asked to find, install, or apply task-relevant skills from the Taha AI Skills repository or another specified registry inside the current project."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: beta
 ---
 
 # Project Skill Orchestrator
+
+## Start here
+
+Read the catalog, inspect the smallest useful set of complete packages at one pinned revision, then use the project’s established skill location. For recommendation-only requests, return the selection without installing it.
 
 ## Purpose
 
@@ -54,7 +58,7 @@ If a missing detail materially changes the installation path or scope, ask one f
 
 ### 3. Review source, version, and package safety
 
-1. Pin the source to a ref and record its resolved commit SHA. When a host API exposes the file revision, record that instead.
+1. Pin the source to a ref and record its resolved commit SHA. Use the same resolved commit for catalog, license, and all package reads.
 2. Confirm that each requested package exists in the source `skills/<skill-id>/` and its frontmatter name matches the directory.
 3. Check the repository license and any package-specific license or compatibility note. A public URL is not permission by itself. Stop if reuse terms are absent, conflicting, or incompatible with the project.
 4. Inspect the full selected skill package before copying: main instructions, linked references, scripts, and other executable or generated content.
@@ -68,11 +72,11 @@ Use an available GitHub connector/API when it can retrieve the manifest and comp
 ```bash
 tmpdir="$(mktemp -d)"
 git clone --filter=blob:none --depth 1 --sparse -- https://github.com/tahamoeini/skills.git "$tmpdir/registry"
-git -C "$tmpdir/registry" sparse-checkout set skills/README.md skills/MANIFEST.csv
+git -C "$tmpdir/registry" sparse-checkout set --no-cone /LICENSE /skills/README.md /skills/MANIFEST.csv
 git -C "$tmpdir/registry" rev-parse HEAD
 # After validating this ID against the manifest:
 skill_id="research-resource-discovery"
-git -C "$tmpdir/registry" sparse-checkout add "skills/$skill_id"
+git -C "$tmpdir/registry" sparse-checkout add "/skills/$skill_id/"
 ```
 
 - Fetch to a temporary directory outside the project.
@@ -86,13 +90,13 @@ Copy each complete selected skill folder so its references, scripts, templates, 
 2. Default to adding a new skill only. If that path already exists, compare it with the requested source and report the difference; do not overwrite, merge, or update it unless the user explicitly asks.
 3. Do not edit the existing project configuration, agent rules, or scripts merely to enable the skill unless the user requested that configuration change.
 4. Where useful and consistent with project conventions, record installed skill IDs, versions, source ref/commit, source paths, and license in the project's skill manifest. Merge carefully; preserve existing entries and comments. Do not create a second conflicting manifest.
-5. Verify the copied package has its required `SKILL.md`, matching frontmatter name, and all referenced local files. Report skipped files and conflicts.
+5. Verify the copied package has its required `SKILL.md`, matching frontmatter name, and all required package-local files. Treat links to sibling skills as optional routing guidance. Report skipped files and conflicts.
 
 ### 6. Apply the installed guidance to the task
 
 1. Read each installed `SKILL.md` and follow its relevant workflow; load only the references needed for the current task.
 2. Combine instructions only where they are compatible. Follow project rules and the user's request over downloaded content.
-3. Carry out the requested task using the installed skill guidance and the tools actually available. Do not claim that a host dynamically activated a nested skill unless that happened.
+3. Carry out the requested task using the installed skill guidance and the tools actually available. Read the selected instructions directly unless the host explicitly supports same-run activation. Skip the orchestrator itself when choosing packages and keep install requests inside the scope of the user’s task.
 4. If the host cannot reload skills during the current run, use their instructions directly in the current context and explain that the package is installed for later automatic discovery only if the host supports it.
 5. Report the work completed, skill packages used, project locations, source ref/commit, and any limitations. Distinguish files installed from workflows actually applied.
 

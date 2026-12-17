@@ -1,14 +1,18 @@
 ---
 name: document-revision-integrity-manager
-description: Combines long-document editing with version comparison to plan, apply, and audit changes across books, reports, manuals, and manuscripts. Use when a substantial document must be revised while preserving structure, meaning, and a traceable change record.
+description: "Use when a long document must be edited and then audited against its baseline. Deliver the revised copy, before/after ledger, and checks for structure and rendering."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.0"
+  version: "0.2.1"
   maturity: beta
 ---
 
 # Document Revision Integrity Manager
+
+## Start here
+
+Save the baseline and agree on the edit scope, then compare the finished copy against that baseline. For a comparison of two existing versions without an editing request, use `document-diff-auditor` when available.
 
 ## Mission
 
@@ -61,13 +65,6 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Do not claim a search was exhaustive, a source was verified, a file was changed, or a test was run unless that happened.
 - Protect originals; disclose assumptions, tool limitations, and meaningful uncertainty.
 - Use only capabilities and commands actually available. Explain alternatives when a needed parser, API, or renderer is unavailable.
-
-## Tool and environment adaptability
-
-- Prefer deterministic scripts for repeatable transformations, parsing, validation, and comparisons; prefer explicit reasoning for ambiguous judgments.
-- Inspect bundled scripts and their help before use. Review dependencies and file scope before running them.
-- Use dry-run, bounded paths, backups, and rollback for operations that modify files.
-- If the agent platform cannot perform an action, return a portable checklist, template, or command that the user can review.
 
 ## Supporting resources
 

@@ -2,20 +2,30 @@
 
 This repository contains **23 independently installable beta skills**. Copy a complete selected folder into the directory supported by your agent; tool access and script policies vary.
 
+## Choose by task
+
+| If you need… | Start with… |
+|---|---|
+| A source list, an appraisal, or manuscript changes | [Discovery](research-resource-discovery/SKILL.md), [appraisal](evidence-synthesis-and-appraisal/SKILL.md), or [research-backed revision](research-to-document-enricher/SKILL.md), respectively |
+| A citation or bibliography audit | [Metadata verification](reference-record-verifier/SKILL.md), [citation matching](citation-consistency-auditor/SKILL.md), or [both in one workflow](reference-recovery-citation-auditor/SKILL.md) |
+| Document comparison, editing, or Word RTL repair | [Diff audit](document-diff-auditor/SKILL.md), [revision plus audit](document-revision-integrity-manager/SKILL.md), or [Persian and RTL formatting](persian-document-formatter-qa/SKILL.md) |
+| A batch operation | [Exact text replacement](safe-batch-text-replacement/SKILL.md), [file organization](safe-file-batch-organizer/SKILL.md), or [a mixed workflow](safe-batch-file-text-automator/SKILL.md) |
+| Help selecting and installing skills | [Project skill orchestrator](project-skill-orchestrator/SKILL.md) |
+
 ## Original skills
 
 | Skill | Purpose |
 |---|---|
-| `ai-model-workflow-benchmark-selector` | Designs fair task-specific evaluations of AI models and workflows against quality, latency, cost, hardware, and operational constraints. |
-| `complex-workflow-mapper` | Maps business, technical, operational, and personal processes into clear workflows, states, dependencies, exceptions, and handoffs. |
-| `document-diff-auditor` | Compares text or extracted document versions and reports changes with traceable evidence. |
-| `evidence-driven-document-enricher` | Finds evidence gaps in an existing document, researches targeted questions, and integrates verified findings while preserving argument and structure. |
-| `evidence-driven-technical-troubleshooter` | Diagnoses software, system, configuration, and workflow failures through evidence collection, hypothesis testing, minimal changes, and regression checks. |
-| `evidence-to-infographic` | Turns documents, research, datasets, and complex explanations into accurate, accessible infographic plans and production-ready visual briefs. |
-| `experience-to-skill-extractor` | Turns a person's repeatable work process into a portable, documented, testable AI Agent Skill. |
-| `long-document-integrity-editor` | Edits, restructures, and formats long reports, books, manuals, and manuscripts while preserving meaning, structure, and traceability. |
-| `reference-recovery-citation-auditor` | Extracts, verifies, repairs, deduplicates, and formats references while checking citation consistency. |
-| `safe-batch-file-text-automator` | Plans repeatable mixed batch file and text operations with dry runs, backups, validation, and rollback. |
+| [ai-model-workflow-benchmark-selector](ai-model-workflow-benchmark-selector/SKILL.md) | Use to choose or benchmark AI models, local runtimes, or hosted workflows against representative tasks, output quality, latency, cost, and hardware limits. |
+| [complex-workflow-mapper](complex-workflow-mapper/SKILL.md) | Use to map how a process or system works, including handoffs, decision branches, state transitions, and exception paths. Return a diagram and ownership or recovery notes as needed. |
+| [document-diff-auditor](document-diff-auditor/SKILL.md) | Use to compare two existing text or document versions and produce a change ledger covering additions, deletions, edits, moves, and supported structure or layout differences. |
+| [evidence-driven-document-enricher](evidence-driven-document-enricher/SKILL.md) | Use to fill specific evidence gaps in an existing report, article, or manuscript and integrate verified findings while preserving the original argument and scope. |
+| [evidence-driven-technical-troubleshooter](evidence-driven-technical-troubleshooter/SKILL.md) | Use to diagnose a software, configuration, dependency, or runtime failure with logs, competing hypotheses, and the smallest reversible fix. |
+| [evidence-to-infographic](evidence-to-infographic/SKILL.md) | Use to turn supplied facts or curated data into an infographic, visual explainer, poster, or production brief with accurate labels, source links, and accessible reading order. |
+| [experience-to-skill-extractor](experience-to-skill-extractor/SKILL.md) | Use to convert a repeatable workflow, playbook, or solved task into a portable Agent Skill with clear triggers, decision rules, reusable resources, and measurable outcomes. |
+| [long-document-integrity-editor](long-document-integrity-editor/SKILL.md) | Use to edit, restructure, or format a long report, manuscript, book, or manual while preserving content, styles, tables, references, and layout. |
+| [reference-recovery-citation-auditor](reference-recovery-citation-auditor/SKILL.md) | Use when a manuscript needs both bibliographic verification or repair and in-text citation reconciliation. Deliver corrected records, links to authorities, and a mismatch ledger. |
+| [safe-batch-file-text-automator](safe-batch-file-text-automator/SKILL.md) | Use to plan a mixed batch workflow that combines file operations with text changes, conversion, or extraction. Preview the scope and keep backups and a recovery record. |
 
 ## Focused skills
 
@@ -23,13 +33,13 @@ These retain the original packages while giving distinct stages tighter activati
 
 | Skill | Purpose |
 |---|---|
-| `research-resource-discovery` | Atlas Research: discovers academic, scientific, technical, policy, business, market, patent, book, dataset, and institutional resources across available search engines, public APIs, repositories, and connected tools; expands through citations and related works; records provenance, publication status, access, and verification limits. |
-| `evidence-synthesis-and-appraisal` | Appraises and synthesizes retrieved research and primary sources into a traceable evidence matrix. |
-| `reference-record-verifier` | Verifies bibliographic metadata against publisher, DOI registry, repository, or institutional records. |
-| `citation-consistency-auditor` | Checks citation-to-reference coverage, uncited entries, mismatches, identifier links, and requested style rules. |
-| `safe-batch-text-replacement` | Plans and performs bounded multi-file exact-text replacements with encoding checks, dry runs, backups, and rollback guidance. |
-| `safe-file-batch-organizer` | Plans and validates bulk file renames, moves, folder organization, and safe archive extraction. |
-| `persian-document-formatter-qa` | Audits and safely formats Persian, Arabic, and mixed RTL/LTR DOCX files; includes Unicode diagnostics, Word VBA helpers, and visual QA guidance. |
+| [research-resource-discovery](research-resource-discovery/SKILL.md) | Use to find papers, preprints, books, datasets, patents, standards, or business and policy evidence. Search relevant indexes and official sources, expand from seed works, and return a deduplicated inventory with provenance and access status. |
+| [evidence-synthesis-and-appraisal](evidence-synthesis-and-appraisal/SKILL.md) | Use to appraise a supplied or retrieved set of sources and synthesize what supports, contradicts, or leaves a claim unresolved. Produce a traceable evidence matrix. |
+| [reference-record-verifier](reference-record-verifier/SKILL.md) | Use to verify or repair bibliographic identity and metadata, including broken DOIs, missing fields, editions, duplicate candidates, corrections, and publication status. |
+| [citation-consistency-auditor](citation-consistency-auditor/SKILL.md) | Use to match manuscript citations to bibliography entries and flag missing, unused, ambiguous, or inconsistent citations, numbering, and style. |
+| [safe-batch-text-replacement](safe-batch-text-replacement/SKILL.md) | Use to preview and apply exact, case-sensitive replacements across multiple UTF-8 text files, with scoped globs, backups, and change counts. |
+| [safe-file-batch-organizer](safe-file-batch-organizer/SKILL.md) | Use to plan bulk file renames, moves, grouping, or controlled extraction. Preview destination paths, collisions, and file boundaries before taking action. |
+| [persian-document-formatter-qa](persian-document-formatter-qa/SKILL.md) | Use to audit or format Persian, Arabic, and mixed RTL/LTR Word DOCX files. Check language runs, ZWNJ, numerals, punctuation, tables, headings, and page layout. برای اصلاح قالب و راست‌به‌چپ سند ورد. |
 
 ## Integrated workflows
 
@@ -37,12 +47,12 @@ Use these when the work spans several stages and a joined output is useful. They
 
 | Skill | Purpose |
 |---|---|
-| `research-to-document-enricher` | Runs a complete evidence-to-document workflow from scoped discovery and appraisal through verified citations and controlled revision. |
-| `document-revision-integrity-manager` | Combines long-document editing with version comparison to plan, apply, and audit changes. |
-| `evidence-to-visual-publication` | Turns verified evidence into an accurate infographic or visual explainer with claim-level source traceability. |
-| `ai-model-evaluation-troubleshooter` | Combines task-specific AI model benchmarking with diagnosis of model, workflow, and runtime failures. |
-| `workflow-failure-analysis` | Maps a real workflow and investigates where it breaks, linking evidence to states, handoffs, hypotheses, and recovery. |
-| `project-skill-orchestrator` | Finds, selects, installs, and applies task-relevant skills from the curated registry inside the current project. |
+| [research-to-document-enricher](research-to-document-enricher/SKILL.md) | Use when a report or manuscript needs an end-to-end research-backed revision, including source discovery, appraisal, verified references, citation reconciliation, and edits. |
+| [document-revision-integrity-manager](document-revision-integrity-manager/SKILL.md) | Use when a long document must be edited and then audited against its baseline. Deliver the revised copy, before/after ledger, and checks for structure and rendering. |
+| [evidence-to-visual-publication](evidence-to-visual-publication/SKILL.md) | Use when an evidence set needs to be synthesized and turned into a public-facing visual or publication handoff with claim provenance, captions, and accessibility checks. |
+| [ai-model-evaluation-troubleshooter](ai-model-evaluation-troubleshooter/SKILL.md) | Use when an AI model or pipeline is failing or regressing and you need to diagnose the cause and compare models or configurations under the same conditions. |
+| [workflow-failure-analysis](workflow-failure-analysis/SKILL.md) | Use when an observed incident crosses process steps, systems, teams, queues, or providers. Reconstruct the failing path and evaluate containment, recovery, and prevention. |
+| [project-skill-orchestrator](project-skill-orchestrator/SKILL.md) | Use when asked to find, install, or apply task-relevant skills from the Taha AI Skills repository or another specified registry inside the current project. |
 
 ## Repository notes
 

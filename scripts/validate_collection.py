@@ -1,9 +1,59 @@
 #!/usr/bin/env python3
 """Check repository skill structure and optionally run isolated utility smoke checks."""
-import argparse, json, re, subprocess, sys, tempfile
+import argparse, csv, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+def description_text(raw):
+    """Read the repository's plain or JSON-quoted single-line YAML scalar."""
+    value = raw.strip()
+    if value.startswith('"'):
+        value = json.loads(value)
+    return value
+
+
+def inspect_manifest(skills, directories):
+    manifest = skills / 'MANIFEST.csv'
+    if not manifest.is_file():
+        return [f"{manifest}: missing"]
+    errors = []
+    packages = {path.name: path for path in directories}
+    seen = set()
+    with manifest.open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        required = {'skill_id', 'description', 'version', 'maturity', 'main_file'}
+        if not required.issubset(reader.fieldnames or []):
+            return [f"{manifest}: missing required columns"]
+        for row in reader:
+            skill_id = row['skill_id']
+            if skill_id in seen:
+                errors.append(f"{manifest}: duplicate skill {skill_id}")
+            seen.add(skill_id)
+            expected = f'{skill_id}/SKILL.md'
+            if skill_id not in packages or row['main_file'] != expected:
+                errors.append(f"{manifest}: unknown skill or incorrect entry point for {skill_id}")
+                continue
+            main = packages[skill_id] / 'SKILL.md'
+            if not main.is_file():
+                continue
+            front = main.read_text(encoding='utf-8').split('---', 2)
+            if len(front) != 3:
+                continue
+            desc = re.search(r"(?m)^description:[ \t]*(.+)$", front[1])
+            try:
+                if desc and row['description'] != description_text(desc.group(1)):
+                    errors.append(f"{manifest}: description differs for {skill_id}")
+            except ValueError:
+                continue  # entry point validation reports malformed metadata
+            for field in ('version', 'maturity'):
+                match = re.search(rf"(?m)^  {field}:[ \t]*(.+)$", front[1])
+                if match and row[field] != match.group(1).strip().strip('"'):
+                    errors.append(f"{manifest}: {field} differs for {skill_id}")
+    for skill_id in sorted(packages.keys() - seen):
+        errors.append(f"{manifest}: missing {skill_id}")
+    return errors
+
 
 def inspect_skill(path):
     errors=[]
@@ -22,10 +72,16 @@ def inspect_skill(path):
         errors.append(f"{main}: missing valid name")
     elif name_match.group(1) != path.name or not NAME.fullmatch(name_match.group(1)) or len(name_match.group(1)) > 64:
         errors.append(f"{main}: name must be a <=64 character kebab-case directory match")
-    if not desc_match or not desc_match.group(1).strip():
-        errors.append(f"{main}: missing description")
-    elif len(desc_match.group(1)) > 1024:
-        errors.append(f"{main}: description exceeds 1024 characters")
+    try:
+        description = description_text(desc_match.group(1)) if desc_match else ''
+    except ValueError:
+        description = ''
+    if not description or len(description) > 1024:
+        errors.append(f"{main}: description must contain 1–1024 characters")
+    for href in re.findall(r"\]\(([^\s)]+)\)", '\n'.join(lines[end + 1:])):
+        local = href.split('#', 1)[0]
+        if local and ':' not in local and not (path / local).exists():
+            errors.append(f"{main}: missing linked file {local}")
     if len(lines)>500:
         errors.append(f"{main}: exceeds 500 lines")
     eval_file=path/'evals'/'test-cases.md'
@@ -93,6 +149,7 @@ def main():
     errors=[]
     for path in dirs: errors.extend(inspect_skill(path))
     if not dirs: errors.append('No skill packages found.')
+    errors.extend(inspect_manifest(skills, dirs))
     results=[]
     if args.run_tests and not errors:
         try: results=run_smoke_tests(root)

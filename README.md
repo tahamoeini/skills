@@ -10,7 +10,7 @@ The repository contains **23 independently installable beta skills** for researc
 
 Browse the [skill catalog](skills/README.md). Each package lives under `skills/<skill-id>/` and contains a `SKILL.md` plus only the references, templates, scripts, assets, and designed evaluation cases it needs.
 
-Focused companion skills and integrated workflows preserve their original skills. See the catalog for selection guidance.
+The catalog’s task guide helps you choose between focused and integrated workflows. Start with one skill that covers the main deliverable.
 
 ## Use a skill
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Collection maintenance — 2026-12-17
+
+- Revised all 23 skill descriptions and added a task-specific starting point to each skill.
+- Aligned frontmatter, catalog, and manifest. Moved detailed Atlas search procedures into an on-demand reference.
+- Added helper commands where needed and tightened batch replacement and file move-plan handling.
+- Clarified revision pinning, selective fetches, optional companion links, and project installation behavior.
+
 ## 0.2.2 — 2026-12-17
 
 - Added `persian-document-formatter-qa` with a read-only DOCX audit utility, Word VBA helpers, Unicode/RTL references, a formatting profile, report template, and designed evaluation cases.
