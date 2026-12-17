@@ -2,18 +2,18 @@
 
 **A collection of practical AI skills by Taha.**
 
-This repository contains ten portable, independently installable beta skills for research, writing, documents, workflow mapping, model evaluation, and safe file operations.
+This repository contains eleven portable, independently installable beta skills for research, writing, documents, workflow mapping, model evaluation, and safe file operations.
 
 > **TAHA GENERATED** — authored and maintained by Taha. AI assistance may be used; each package's status and evaluation limits are documented.
 
 ## Skills
 
-See the [skill catalog](skills/README.md) for all ten packages and their purposes. Each skill is under `skills/<skill-id>/` and includes its main `SKILL.md` plus relevant references, templates, scripts, assets, and evaluation cases.
+See the [skill catalog](skills/README.md) for all eleven packages and their purposes. Each skill is under skills/{skill-id}/ and includes its main SKILL.md plus relevant references, templates, scripts, assets, and evaluation cases.
 
 ## Use a skill
 
 1. Choose a package from [the catalog](skills/README.md).
-2. Read its `SKILL.md` and compatibility notes.
+2. Read its SKILL.md and compatibility notes.
 3. Copy the whole skill folder into the directory supported by your agent.
 4. Review dependencies and permissions before running scripts.
 5. Treat evaluation cases as designed scenarios unless a package documents actual model-evaluation results.

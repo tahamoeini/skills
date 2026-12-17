@@ -1,0 +1,1365 @@
+{
+  "schema_version": "1.0.0",
+  "last_reviewed": "2026-12-17",
+  "purpose": "Curated discovery map. This is not an exhaustive census or a guarantee of access, API availability, or current service status.",
+  "maintenance_policy": "Recheck official service and API documentation before automation. Do not scrape services that prohibit it. Preserve access and verification caveats.",
+  "sources": [
+    {
+      "id": "google-search",
+      "name": "Google Search",
+      "category": "web-search",
+      "url": "https://www.google.com/",
+      "access": "public",
+      "automation": "native_search_or_browser",
+      "resource_types": [
+        "web pages",
+        "reports",
+        "institutional publications"
+      ],
+      "notes": "Use through an authorized native search/browser. No assumption of unrestricted automated scraping.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "bing-search",
+      "name": "Bing Search",
+      "category": "web-search",
+      "url": "https://www.bing.com/",
+      "access": "public",
+      "automation": "native_search_or_browser",
+      "resource_types": [
+        "web pages",
+        "reports",
+        "company and policy sources"
+      ],
+      "notes": "Use native search/browser or a currently documented authorized API; verify API availability and terms.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "duckduckgo",
+      "name": "DuckDuckGo",
+      "category": "web-search",
+      "url": "https://duckduckgo.com/",
+      "access": "public",
+      "automation": "native_search_or_browser",
+      "resource_types": [
+        "web pages",
+        "news",
+        "documents"
+      ],
+      "notes": "Use interactive/native search; do not assume a stable public search API.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "brave-search",
+      "name": "Brave Search",
+      "category": "web-search",
+      "url": "https://search.brave.com/",
+      "access": "public",
+      "automation": "native_search_or_browser",
+      "resource_types": [
+        "web pages",
+        "technical sources",
+        "news"
+      ],
+      "notes": "Use interactive/native search; verify API pricing and terms before programmatic integration.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "google-scholar",
+      "name": "Google Scholar",
+      "category": "scholarly-search",
+      "url": "https://scholar.google.com/",
+      "access": "public",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "articles",
+        "books",
+        "theses",
+        "preprints",
+        "reports",
+        "patents"
+      ],
+      "notes": "Broad scholarly discovery. Respect robots.txt; Google states it does not provide bulk access and limits results per query. Do not scrape.",
+      "api_docs": "https://scholar.google.com/intl/us/scholar/help.html",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "semantic-scholar",
+      "name": "Semantic Scholar",
+      "category": "scholarly-index",
+      "url": "https://www.semanticscholar.org/",
+      "access": "public_with_api_limits",
+      "automation": "public_api_optional_key",
+      "resource_types": [
+        "papers",
+        "authors",
+        "citations",
+        "references"
+      ],
+      "notes": "Academic Graph API uses x-api-key when provided; shared limits apply without a key.",
+      "api_docs": "https://api.semanticscholar.org/api-docs",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex",
+      "category": "scholarly-index",
+      "url": "https://openalex.org/",
+      "access": "free_tier_api_usage_pricing",
+      "automation": "public_api_optional_key",
+      "resource_types": [
+        "works",
+        "authors",
+        "institutions",
+        "sources",
+        "topics",
+        "citations"
+      ],
+      "notes": "Broad open scholarly knowledge graph. Check current free allowance, key requirements, query syntax, and pricing.",
+      "api_docs": "https://help.openalex.org/api/",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref",
+      "category": "doi-metadata",
+      "url": "https://www.crossref.org/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "DOI metadata",
+        "articles",
+        "books",
+        "conference proceedings"
+      ],
+      "notes": "Public REST API requires no registration. Include a real mailto contact for the polite pool, cache, and back off on 429.",
+      "api_docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "openaire",
+      "name": "OpenAIRE Graph",
+      "category": "scholarly-graph",
+      "url": "https://explore.openaire.eu/",
+      "access": "public_api_with_limits",
+      "automation": "public_api",
+      "resource_types": [
+        "publications",
+        "datasets",
+        "software",
+        "projects",
+        "organizations",
+        "persons"
+      ],
+      "notes": "Graph API documents V3 stable parameter queries and V4 filter queries; check current version and limits.",
+      "api_docs": "https://graph.openaire.eu/docs/access/",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "base",
+      "name": "BASE",
+      "category": "scholarly-index",
+      "url": "https://www.base-search.net/",
+      "access": "public_search_api_conditions_variable",
+      "automation": "manual_or_registered_api",
+      "resource_types": [
+        "repository records",
+        "articles",
+        "theses",
+        "books"
+      ],
+      "notes": "Academic search engine for repository content; verify current API access and registration conditions.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "core",
+      "name": "CORE",
+      "category": "open_access_aggregator",
+      "url": "https://core.ac.uk/",
+      "access": "public_search_api_key",
+      "automation": "public_search_api_key",
+      "resource_types": [
+        "open-access papers",
+        "repository copies",
+        "full text"
+      ],
+      "notes": "Search interface is public; programmatic API requires registration/API key. Do not assume anonymous API access.",
+      "api_docs": "https://core.ac.uk/services/api",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "lens",
+      "name": "The Lens",
+      "category": "scholarly-and-patent-index",
+      "url": "https://www.lens.org/",
+      "access": "freemium_or_subscription",
+      "automation": "manual_or_account_api",
+      "resource_types": [
+        "scholarly works",
+        "patents",
+        "citations"
+      ],
+      "notes": "Free and paid capabilities vary; verify API eligibility and terms.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "dimensions",
+      "name": "Dimensions",
+      "category": "scholarly-and-research-intelligence",
+      "url": "https://www.dimensions.ai/",
+      "access": "freemium_or_subscription",
+      "automation": "manual_or_subscription",
+      "resource_types": [
+        "publications",
+        "grants",
+        "patents",
+        "clinical trials",
+        "citations"
+      ],
+      "notes": "Access and export features vary by plan and institution.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "scopus",
+      "name": "Scopus",
+      "category": "scholarly-index",
+      "url": "https://www.scopus.com/",
+      "access": "institutional_or_subscription",
+      "automation": "licensed_platform",
+      "resource_types": [
+        "journal articles",
+        "conference papers",
+        "citations"
+      ],
+      "notes": "Subscription database; use only through authorized institutional or individual access.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "web-of-science",
+      "name": "Web of Science",
+      "category": "scholarly-index",
+      "url": "https://www.webofscience.com/",
+      "access": "institutional_or_subscription",
+      "automation": "licensed_platform",
+      "resource_types": [
+        "articles",
+        "conference proceedings",
+        "citations"
+      ],
+      "notes": "Subscription database; use only through authorized access.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "doaj",
+      "name": "Directory of Open Access Journals",
+      "category": "open_access_directory",
+      "url": "https://doaj.org/",
+      "access": "public",
+      "automation": "public_search_feeds_oai_pmh_api_conditions",
+      "resource_types": [
+        "open-access journals",
+        "article metadata"
+      ],
+      "notes": "Public search, feeds, CSV, and OAI-PMH are available; API key requirements vary by API function.",
+      "api_docs": "https://doaj.org/docs/faq/",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "doab",
+      "name": "Directory of Open Access Books",
+      "category": "open_access_books",
+      "url": "https://www.doabooks.org/",
+      "access": "public",
+      "automation": "manual_or_metadata_harvest",
+      "resource_types": [
+        "open-access books",
+        "monographs",
+        "edited volumes"
+      ],
+      "notes": "Check the book-level license and publisher record.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "oapen",
+      "name": "OAPEN Library",
+      "category": "open_access_books",
+      "url": "https://www.oapen.org/",
+      "access": "public",
+      "automation": "manual_or_metadata_harvest",
+      "resource_types": [
+        "academic books",
+        "chapters"
+      ],
+      "notes": "Verify each title's license and version.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv",
+      "category": "preprint-repository",
+      "url": "https://arxiv.org/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "preprints",
+        "papers",
+        "versions"
+      ],
+      "notes": "Public Atom API; arXiv requests at least a three-second delay between consecutive API calls.",
+      "api_docs": "https://github.com/arXiv/arxiv-docs/blob/develop/source/help/api/user-manual.md",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "biorxiv",
+      "name": "bioRxiv",
+      "category": "preprint-repository",
+      "url": "https://www.biorxiv.org/",
+      "access": "public",
+      "automation": "native_search_or_documented_api",
+      "resource_types": [
+        "life-sciences preprints"
+      ],
+      "notes": "Preprints are not peer reviewed by default; check current API and reuse terms.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "medrxiv",
+      "name": "medRxiv",
+      "category": "preprint-repository",
+      "url": "https://www.medrxiv.org/",
+      "access": "public",
+      "automation": "native_search_or_documented_api",
+      "resource_types": [
+        "health and medical preprints"
+      ],
+      "notes": "Preprints are not peer reviewed by default; apply extra caution to clinical claims.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "ssrn",
+      "name": "SSRN",
+      "category": "working-paper-repository",
+      "url": "https://www.ssrn.com/",
+      "access": "mixed",
+      "automation": "manual_or_platform_search",
+      "resource_types": [
+        "working papers",
+        "preprints",
+        "law",
+        "economics",
+        "business"
+      ],
+      "notes": "Submission and access conditions vary; do not infer peer review.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "repec",
+      "name": "RePEc / IDEAS",
+      "category": "subject-repository",
+      "url": "https://ideas.repec.org/",
+      "access": "public",
+      "automation": "manual_or_metadata_services",
+      "resource_types": [
+        "economics working papers",
+        "articles",
+        "books",
+        "software"
+      ],
+      "notes": "Economics-focused distributed bibliographic service; verify the publisher or repository record.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "hal",
+      "name": "HAL Open Science",
+      "category": "institutional-repository",
+      "url": "https://hal.science/",
+      "access": "public",
+      "automation": "public_search_or_api_verify",
+      "resource_types": [
+        "articles",
+        "preprints",
+        "theses",
+        "reports",
+        "datasets"
+      ],
+      "notes": "French and international institutional repository; verify version and deposit rights.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "zenodo",
+      "name": "Zenodo",
+      "category": "research-output-repository",
+      "url": "https://zenodo.org/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "papers",
+        "datasets",
+        "software",
+        "reports",
+        "supplementary files"
+      ],
+      "notes": "Check record version, license, DOI, and associated community.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "osf",
+      "name": "Open Science Framework",
+      "category": "research-repository",
+      "url": "https://osf.io/",
+      "access": "mixed",
+      "automation": "public_search_api_verify",
+      "resource_types": [
+        "preprints",
+        "registrations",
+        "projects",
+        "materials",
+        "data"
+      ],
+      "notes": "Public content and API access depend on project privacy and service policy.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "figshare",
+      "name": "Figshare",
+      "category": "research-output-repository",
+      "url": "https://figshare.com/",
+      "access": "mixed",
+      "automation": "public_api_verify",
+      "resource_types": [
+        "datasets",
+        "papers",
+        "figures",
+        "supplementary files"
+      ],
+      "notes": "Public API and institutional instances differ; check record-level license.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "europe-pmc",
+      "name": "Europe PMC",
+      "category": "biomedical-index",
+      "url": "https://europepmc.org/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "biomedical articles",
+        "preprints",
+        "full text",
+        "citations"
+      ],
+      "notes": "REST service covers multiple sources and provides metadata, abstracts, full-text links, references, and citation information.",
+      "api_docs": "https://dev.europepmc.org/RestfulWebService",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "pubmed",
+      "name": "PubMed",
+      "category": "biomedical-index",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "biomedical citations",
+        "abstracts",
+        "clinical literature"
+      ],
+      "notes": "E-utilities use documented rate limits: 3 requests/second by default, higher with an API key.",
+      "api_docs": "https://eutilities.github.io/site/API_Key/usageandkey/",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "pmc",
+      "name": "PubMed Central",
+      "category": "open_access_repository",
+      "url": "https://pmc.ncbi.nlm.nih.gov/",
+      "access": "public",
+      "automation": "public_api_and_bulk",
+      "resource_types": [
+        "full-text biomedical articles"
+      ],
+      "notes": "Full text availability and reuse license vary by article.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "eric",
+      "name": "ERIC",
+      "category": "subject-index",
+      "url": "https://eric.ed.gov/",
+      "access": "public",
+      "automation": "manual_or_api_verify",
+      "resource_types": [
+        "education research",
+        "reports",
+        "conference papers",
+        "theses"
+      ],
+      "notes": "Education-specific index; inspect descriptors and publication type.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "opencitations",
+      "name": "OpenCitations",
+      "category": "citation-index",
+      "url": "https://opencitations.net/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "citation links",
+        "references",
+        "citation counts"
+      ],
+      "notes": "Use identifier-based citation and reference endpoints; citation coverage is not universal.",
+      "api_docs": "https://api.opencitations.net/index/v2/",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "datacite",
+      "name": "DataCite",
+      "category": "doi-metadata",
+      "url": "https://datacite.org/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "datasets",
+        "software",
+        "reports",
+        "research outputs",
+        "DOIs"
+      ],
+      "notes": "Public API retrieves findable DOI metadata without authentication; member API is for authenticated record management.",
+      "api_docs": "https://support.datacite.org/docs/rest-api",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "unpaywall",
+      "name": "Unpaywall",
+      "category": "open_access_resolver",
+      "url": "https://unpaywall.org/",
+      "access": "public_with_email_parameter",
+      "automation": "doi_lookup_api_only",
+      "resource_types": [
+        "DOI open-access locations"
+      ],
+      "notes": "Use DOI lookup with a valid email. The general search endpoint was retired on 2026-09-18; use OpenAlex for broad search.",
+      "api_docs": "https://unpaywall.org/products/api",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "orcid",
+      "name": "ORCID",
+      "category": "researcher-identity",
+      "url": "https://orcid.org/",
+      "access": "public_with_api_conditions",
+      "automation": "public_api",
+      "resource_types": [
+        "researcher identifiers",
+        "works",
+        "affiliations"
+      ],
+      "notes": "Use public records and API according to current terms; author identity matching requires care.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "ror",
+      "name": "Research Organization Registry",
+      "category": "organization-identity",
+      "url": "https://ror.org/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "research organizations",
+        "institution identifiers"
+      ],
+      "notes": "Public API; documented rate limits apply. For large-scale use, prefer the data dump.",
+      "api_docs": "https://ror.readme.io/docs/rest-api",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "worldcat",
+      "name": "WorldCat",
+      "category": "library-catalog",
+      "url": "https://www.worldcat.org/",
+      "access": "public_search_api_restricted",
+      "automation": "manual_or_library_api",
+      "resource_types": [
+        "books",
+        "editions",
+        "journals",
+        "library holdings"
+      ],
+      "notes": "Public catalog search; API access may require institutional or partner authorization.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "open-library",
+      "name": "Open Library",
+      "category": "book-catalog",
+      "url": "https://openlibrary.org/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "books",
+        "editions",
+        "authors"
+      ],
+      "notes": "Public catalog/API; check borrowing eligibility and record quality.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "google-books",
+      "name": "Google Books",
+      "category": "book-discovery",
+      "url": "https://books.google.com/",
+      "access": "mixed",
+      "automation": "native_search_or_api",
+      "resource_types": [
+        "books",
+        "book previews",
+        "bibliographic records"
+      ],
+      "notes": "Preview and full-view availability depend on rights and region; API quotas may apply.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "internet-archive",
+      "name": "Internet Archive",
+      "category": "digital-library",
+      "url": "https://archive.org/",
+      "access": "mixed",
+      "automation": "manual_or_documented_api",
+      "resource_types": [
+        "books",
+        "archived web",
+        "audio",
+        "video",
+        "documents"
+      ],
+      "notes": "Some works are public domain; controlled digital lending and other items have access restrictions.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "hathitrust",
+      "name": "HathiTrust",
+      "category": "digital-library",
+      "url": "https://www.hathitrust.org/",
+      "access": "mixed",
+      "automation": "institutional_or_manual",
+      "resource_types": [
+        "digitized books",
+        "journals"
+      ],
+      "notes": "Full-view access depends on rights, location, and membership.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "world-bank",
+      "name": "World Bank Open Data",
+      "category": "official-data",
+      "url": "https://data.worldbank.org/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "indicators",
+        "country data",
+        "projects",
+        "reports"
+      ],
+      "notes": "Public data APIs; check indicator definitions, revisions, and country coverage.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "oecd",
+      "name": "OECD Data",
+      "category": "official-data",
+      "url": "https://www.oecd.org/en/data.html",
+      "access": "public_or_subscription_by_product",
+      "automation": "api_or_download_verify",
+      "resource_types": [
+        "statistics",
+        "policy reports",
+        "working papers"
+      ],
+      "notes": "Some datasets and publications have different access routes; verify current API and license.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "imf",
+      "name": "IMF Data",
+      "category": "official-data",
+      "url": "https://www.imf.org/en/Data",
+      "access": "public",
+      "automation": "api_or_download_verify",
+      "resource_types": [
+        "macroeconomic statistics",
+        "country reports",
+        "working papers"
+      ],
+      "notes": "Check dataset version, metadata, and SDMX access details.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "ecb",
+      "name": "European Central Bank Data Portal",
+      "category": "official-data",
+      "url": "https://data.ecb.europa.eu/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "financial statistics",
+        "monetary data",
+        "research and reports"
+      ],
+      "notes": "Use official metadata and series definitions; check revisions.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "eurostat",
+      "name": "Eurostat",
+      "category": "official-data",
+      "url": "https://ec.europa.eu/eurostat",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "European statistics",
+        "datasets",
+        "metadata"
+      ],
+      "notes": "Public API and bulk download; check methodology and revision notes.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "sec-edgar",
+      "name": "SEC EDGAR",
+      "category": "company-filings",
+      "url": "https://www.sec.gov/edgar",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "company filings",
+        "financial statements",
+        "disclosures"
+      ],
+      "notes": "Use official submissions/companyfacts APIs and SEC fair-access policy; identify filing date and form.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "companies-house",
+      "name": "UK Companies House",
+      "category": "company-registry",
+      "url": "https://find-and-update.company-information.service.gov.uk/",
+      "access": "public_with_api_key",
+      "automation": "public_api_key",
+      "resource_types": [
+        "company records",
+        "filings",
+        "officers"
+      ],
+      "notes": "Public search; API requires a registered key and has usage limits.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "opencorporates",
+      "name": "OpenCorporates",
+      "category": "company-registry",
+      "url": "https://opencorporates.com/",
+      "access": "freemium_or_subscription",
+      "automation": "api_key_or_manual",
+      "resource_types": [
+        "company records",
+        "corporate networks"
+      ],
+      "notes": "Free and paid/API limits vary; verify jurisdiction and source registry.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "wipo-patentscope",
+      "name": "WIPO PATENTSCOPE",
+      "category": "patent-search",
+      "url": "https://patentscope.wipo.int/",
+      "access": "public_search",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "PCT applications",
+        "patents",
+        "non-patent literature"
+      ],
+      "notes": "Search UI covers PCT and participating national/regional offices; data acquisition may be restricted.",
+      "api_docs": "https://www.wipo.int/en/web/patentscope",
+      "status": "primary-docs-checked"
+    },
+    {
+      "id": "espacenet",
+      "name": "Espacenet",
+      "category": "patent-search",
+      "url": "https://worldwide.espacenet.com/",
+      "access": "public_search_api_conditions",
+      "automation": "manual_or_official_ops_api",
+      "resource_types": [
+        "patent documents",
+        "patent families",
+        "citations"
+      ],
+      "notes": "Use official European Patent Office routes and verify OPS API access/terms.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "google-patents",
+      "name": "Google Patents",
+      "category": "patent-search",
+      "url": "https://patents.google.com/",
+      "access": "public",
+      "automation": "native_search_or_browser",
+      "resource_types": [
+        "patents",
+        "prior art",
+        "non-patent literature"
+      ],
+      "notes": "Discovery interface; verify legal status and family data with official patent offices.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "uspto",
+      "name": "USPTO Patent Public Search",
+      "category": "patent-search",
+      "url": "https://ppubs.uspto.gov/pubwebapp/",
+      "access": "public",
+      "automation": "manual_or_official_api",
+      "resource_types": [
+        "US patent applications",
+        "patents"
+      ],
+      "notes": "Use official USPTO sources for US records and legal status.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "nist",
+      "name": "NIST",
+      "category": "standards-and-technical",
+      "url": "https://www.nist.gov/publications",
+      "access": "public",
+      "automation": "manual_or_documented_api",
+      "resource_types": [
+        "technical reports",
+        "standards guidance",
+        "cybersecurity publications"
+      ],
+      "notes": "Official US standards and technical research publications.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "ietf",
+      "name": "IETF",
+      "category": "standards-and-technical",
+      "url": "https://www.ietf.org/standards/",
+      "access": "public",
+      "automation": "public_repository",
+      "resource_types": [
+        "RFCs",
+        "internet standards",
+        "drafts"
+      ],
+      "notes": "Distinguish published RFCs from Internet-Drafts and note document status.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "w3c",
+      "name": "W3C",
+      "category": "standards-and-technical",
+      "url": "https://www.w3.org/standards/",
+      "access": "public",
+      "automation": "public_repository",
+      "resource_types": [
+        "web standards",
+        "technical specifications"
+      ],
+      "notes": "Distinguish standards-track recommendations from drafts and notes.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "iso",
+      "name": "ISO",
+      "category": "standards-and-technical",
+      "url": "https://www.iso.org/standards.html",
+      "access": "mixed_or_paid",
+      "automation": "manual_or_subscription",
+      "resource_types": [
+        "international standards"
+      ],
+      "notes": "Catalog metadata may be public; standards text is commonly sold or licensed. Do not redistribute.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "sid",
+      "name": "Scientific Information Database (SID)",
+      "category": "regional-academic",
+      "url": "https://sid.ir/",
+      "access": "mixed",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "Iranian scholarly articles",
+        "Persian research"
+      ],
+      "notes": "Regional Persian-language source; verify journal and article metadata independently.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "magiran",
+      "name": "Magiran",
+      "category": "regional-academic",
+      "url": "https://www.magiran.com/",
+      "access": "mixed_or_subscription",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "Iranian journals",
+        "Persian articles"
+      ],
+      "notes": "Access varies by publication and account; verify publisher and issue metadata.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "noormags",
+      "name": "Noormags",
+      "category": "regional-academic",
+      "url": "https://www.noormags.ir/",
+      "access": "mixed_or_subscription",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "Persian humanities",
+        "social sciences",
+        "religious studies"
+      ],
+      "notes": "Access and full text vary; do not infer peer review from platform presence.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "irandoc",
+      "name": "IranDoc / Ganj",
+      "category": "thesis-repository",
+      "url": "https://ganj.irandoc.ac.ir/",
+      "access": "mixed",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "Iranian theses",
+        "dissertations",
+        "research records"
+      ],
+      "notes": "Check access and metadata visibility for each record.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "isc",
+      "name": "Islamic World Science Citation Center",
+      "category": "regional-academic",
+      "url": "https://isc.ac/",
+      "access": "mixed",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "regional journals",
+        "citation records"
+      ],
+      "notes": "Coverage and access may vary; use as an additional regional index.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "civilica",
+      "name": "Civilica",
+      "category": "regional-academic",
+      "url": "https://civilica.com/",
+      "access": "mixed",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "Iranian conference papers",
+        "articles",
+        "events"
+      ],
+      "notes": "Conference publication status varies; verify proceedings and review process.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "econstor",
+      "name": "EconStor",
+      "category": "subject-repository",
+      "url": "https://www.econstor.eu/",
+      "access": "public",
+      "automation": "repository_search",
+      "resource_types": [
+        "economics working papers",
+        "articles",
+        "reports"
+      ],
+      "notes": "Economics repository; distinguish working papers from peer-reviewed journal versions.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "ssoar",
+      "name": "SSOAR",
+      "category": "subject-repository",
+      "url": "https://www.ssoar.info/",
+      "access": "public",
+      "automation": "repository_search",
+      "resource_types": [
+        "social-science publications",
+        "reports"
+      ],
+      "notes": "Social-science repository; inspect item type and deposit version.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "scielo",
+      "name": "SciELO",
+      "category": "regional-scholarly",
+      "url": "https://scielo.org/",
+      "access": "public",
+      "automation": "search_and_collection_apis",
+      "resource_types": [
+        "Latin American journals",
+        "articles"
+      ],
+      "notes": "Regional open-access network; search relevant country collections.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "redalyc",
+      "name": "Redalyc",
+      "category": "regional-scholarly",
+      "url": "https://www.redalyc.org/",
+      "access": "public",
+      "automation": "manual_or_metadata_harvest",
+      "resource_types": [
+        "Latin American journals",
+        "articles"
+      ],
+      "notes": "Regional scholarly index; verify journal metadata and license.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "ajol",
+      "name": "African Journals Online",
+      "category": "regional-scholarly",
+      "url": "https://www.ajol.info/",
+      "access": "mixed",
+      "automation": "manual_or_platform_search",
+      "resource_types": [
+        "African scholarly journals",
+        "articles"
+      ],
+      "notes": "Coverage and full-text access vary by journal.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "jstage",
+      "name": "J-STAGE",
+      "category": "regional-scholarly",
+      "url": "https://www.jstage.jst.go.jp/",
+      "access": "public",
+      "automation": "search_and_api_verify",
+      "resource_types": [
+        "Japanese scholarly journals",
+        "conference papers"
+      ],
+      "notes": "Search original Japanese titles and keywords where possible.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "cinii",
+      "name": "CiNii Research",
+      "category": "regional-scholarly",
+      "url": "https://cir.nii.ac.jp/",
+      "access": "public",
+      "automation": "search_and_api_verify",
+      "resource_types": [
+        "Japanese papers",
+        "books",
+        "dissertations",
+        "researchers"
+      ],
+      "notes": "Search Japanese-language metadata and institutional repositories.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "kci",
+      "name": "Korea Citation Index",
+      "category": "regional-scholarly",
+      "url": "https://www.kci.go.kr/",
+      "access": "mixed",
+      "automation": "manual_or_platform_search",
+      "resource_types": [
+        "Korean journals",
+        "citations"
+      ],
+      "notes": "Use Korean terminology and verify item-level review status.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "cnki",
+      "name": "China National Knowledge Infrastructure (CNKI)",
+      "category": "regional-scholarly",
+      "url": "https://www.cnki.net/",
+      "access": "institutional_or_subscription",
+      "automation": "licensed_platform",
+      "resource_types": [
+        "Chinese journals",
+        "theses",
+        "conference papers",
+        "books"
+      ],
+      "notes": "Often requires institutional or paid access; use Chinese-language queries.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "open-doar",
+      "name": "OpenDOAR",
+      "category": "repository-directory",
+      "url": "https://v2.sherpa.ac.uk/opendoar/",
+      "access": "public",
+      "automation": "directory_search",
+      "resource_types": [
+        "institutional repositories",
+        "subject repositories"
+      ],
+      "notes": "Directory of repositories, not itself a full-text index; follow relevant repositories.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "roar",
+      "name": "Registry of Open Access Repositories (ROAR)",
+      "category": "repository-directory",
+      "url": "https://roar.eprints.org/",
+      "access": "public",
+      "automation": "directory_search",
+      "resource_types": [
+        "institutional repositories",
+        "repository platforms"
+      ],
+      "notes": "Repository directory; check current activity and repository coverage.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "harvard-dataverse",
+      "name": "Harvard Dataverse",
+      "category": "dataset-repository",
+      "url": "https://dataverse.harvard.edu/",
+      "access": "public_or_restricted_by_record",
+      "automation": "public_api",
+      "resource_types": [
+        "datasets",
+        "codebooks",
+        "replication files"
+      ],
+      "notes": "Dataset access and reuse license are record-specific.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "dryad",
+      "name": "Dryad",
+      "category": "dataset-repository",
+      "url": "https://datadryad.org/",
+      "access": "public",
+      "automation": "public_api_or_repository_search",
+      "resource_types": [
+        "research datasets",
+        "supplementary files"
+      ],
+      "notes": "Check data license and linked publication.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "data-gov",
+      "name": "Data.gov",
+      "category": "government-data",
+      "url": "https://data.gov/",
+      "access": "public",
+      "automation": "catalog_api",
+      "resource_types": [
+        "US government datasets",
+        "official statistics"
+      ],
+      "notes": "Catalog metadata links to multiple agencies; check dataset owner and update date.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "eu-open-data",
+      "name": "EU Open Data Portal",
+      "category": "government-data",
+      "url": "https://data.europa.eu/",
+      "access": "public",
+      "automation": "catalog_api",
+      "resource_types": [
+        "European datasets",
+        "official reports"
+      ],
+      "notes": "Check dataset source, license, update date, and national origin.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "nber",
+      "name": "NBER",
+      "category": "business-and-economics-research",
+      "url": "https://www.nber.org/",
+      "access": "mixed",
+      "automation": "manual_or_subscription_by_item",
+      "resource_types": [
+        "working papers",
+        "economics research"
+      ],
+      "notes": "Many working papers are discoverable; full text/access conditions vary.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "hbr",
+      "name": "Harvard Business Review",
+      "category": "business-practitioner",
+      "url": "https://hbr.org/",
+      "access": "subscription_or_limited_free",
+      "automation": "manual_or_subscription",
+      "resource_types": [
+        "management articles",
+        "business commentary"
+      ],
+      "notes": "Practitioner publication; not equivalent to peer-reviewed empirical research.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "mckinsey",
+      "name": "McKinsey Insights",
+      "category": "business-practitioner",
+      "url": "https://www.mckinsey.com/featured-insights",
+      "access": "public_or_account_limited",
+      "automation": "manual_or_native_search",
+      "resource_types": [
+        "consulting reports",
+        "industry insights"
+      ],
+      "notes": "Capture methodology, sample, sponsor, and commercial context.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "bcg",
+      "name": "BCG Publications",
+      "category": "business-practitioner",
+      "url": "https://www.bcg.com/publications",
+      "access": "public_or_account_limited",
+      "automation": "manual_or_native_search",
+      "resource_types": [
+        "consulting reports",
+        "industry insights"
+      ],
+      "notes": "Practitioner evidence; inspect methods and commercial context.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "wef",
+      "name": "World Economic Forum Publications",
+      "category": "business-and-policy",
+      "url": "https://www.weforum.org/publications/",
+      "access": "public",
+      "automation": "manual_or_native_search",
+      "resource_types": [
+        "global reports",
+        "industry surveys",
+        "policy research"
+      ],
+      "notes": "Check underlying survey/sample, sponsor, and methodology.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "gartner",
+      "name": "Gartner",
+      "category": "business-analyst",
+      "url": "https://www.gartner.com/",
+      "access": "subscription",
+      "automation": "licensed_platform",
+      "resource_types": [
+        "market analysis",
+        "technology research"
+      ],
+      "notes": "Most detailed research is licensed; do not imply access to gated reports.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "idc",
+      "name": "IDC",
+      "category": "business-analyst",
+      "url": "https://www.idc.com/",
+      "access": "subscription",
+      "automation": "licensed_platform",
+      "resource_types": [
+        "market forecasts",
+        "technology research"
+      ],
+      "notes": "Most detailed research is licensed; check access and methodology.",
+      "api_docs": null,
+      "status": "candidate"
+    }
+  ]
+}
