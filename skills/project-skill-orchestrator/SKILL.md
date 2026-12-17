@@ -65,6 +65,19 @@ If a missing detail materially changes the installation path or scope, ask one f
 
 Use an available GitHub connector/API when it can retrieve the manifest and complete package tree. Otherwise use Git with sparse checkout or an equivalent supported method:
 
+For Git-capable environments, a Bash example for this public source is:
+
+```bash
+tmpdir="$(mktemp -d)"
+git clone --filter=blob:none --depth 1 --sparse -- https://github.com/tahamoeini/skills.git "$tmpdir/registry"
+git -C "$tmpdir/registry" sparse-checkout set skills/README.md skills/MANIFEST.csv
+git -C "$tmpdir/registry" rev-parse HEAD
+# After selecting and validating IDs:
+git -C "$tmpdir/registry" sparse-checkout add skills/<validated-skill-id>
+```
+
+Adapt syntax to the available shell and configured source/ref; validate each ID against the manifest before using it in a path. Prefer the connected GitHub API when Git or outbound access is unavailable.
+
 - Fetch the registry to a temporary directory outside the project.
 - Retrieve only the catalog/manifest needed for selection, then add only the selected `skills/<skill-id>/` paths.
 - Record the resolved source commit; avoid embedding credentials in URLs or logs.
