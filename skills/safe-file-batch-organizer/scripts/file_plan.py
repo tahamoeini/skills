@@ -8,7 +8,7 @@ from pathlib import Path
 def inside(path, root):
     return path == root or root in path.parents
 
-def main():
+def has_symlink_component(path, root):\n    current = root\n    for part in path.relative_to(root).parts:\n        current = current / part\n        if current.is_symlink():\n            return True\n    return False\n\ndef main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path, help="Authorized source/destination root.")
     parser.add_argument("--plan", required=True, type=Path, help="JSON file containing {"moves":[{"src":"...","dst":"..."}]} using relative paths.")
@@ -33,19 +33,20 @@ def main():
             src_rel, dst_rel = Path(item["src"]), Path(item["dst"])
             if src_rel.is_absolute() or dst_rel.is_absolute() or ".." in src_rel.parts or ".." in dst_rel.parts:
                 raise ValueError("paths must be relative and cannot contain '..'")
-            src, dst = (root / src_rel).resolve(), (root / dst_rel).resolve()
+            raw_src, raw_dst = root / src_rel, root / dst_rel
+            if has_symlink_component(raw_src, root) or has_symlink_component(raw_dst, root):
+                raise ValueError("symlink source or destination path is not allowed")
+            src, dst = raw_src.resolve(), raw_dst.resolve()
             if not inside(src, root) or not inside(dst, root):
                 raise ValueError("resolved path escapes authorized root")
-            if src.is_symlink() or dst.is_symlink():
-                raise ValueError("symlink source or destination is not allowed")
             if not src.is_file():
                 raise ValueError("source is not an existing regular file")
             if src in sources:
                 raise ValueError("source appears more than once")
-            if dst in targets:
+            if str(dst).casefold() in targets:
                 raise ValueError("multiple sources target the same path")
             sources.add(src)
-            targets.add(dst)
+            targets.add(str(dst).casefold())
             rows.append((src_rel.as_posix(), dst_rel.as_posix(), src, dst))
         except Exception as exc:
             issues.append(f"move {i}: {exc}")
