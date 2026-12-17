@@ -31,7 +31,7 @@ def inspect_skill(path):
     eval_file=path/'evals'/'test-cases.md'
     if eval_file.is_file():
         eval_text=eval_file.read_text(encoding='utf-8')
-        starts=list(re.finditer(r"(?m)^### Case \\d+: .+$",eval_text))
+        starts=list(re.finditer(r"(?m)^### Case \d+: .+$",eval_text))
         if len(starts)<2:
             errors.append(f"{eval_file}: include at least two meaningful cases when an eval file is present")
         if not starts:
