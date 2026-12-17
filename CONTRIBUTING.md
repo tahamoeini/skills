@@ -23,4 +23,4 @@ Use stable lowercase kebab-case skill IDs. Keep original skills when adding focu
 
 ## Licensing
 
-Do not add a license or imply reuse permissions without maintainer authorization. Until a license is selected, all rights remain reserved by default.
+The MIT License applies to skills, scripts, documentation, and examples. The `branding/` directory is excluded and remains all rights reserved; do not broaden its reuse rights or imply endorsement.
