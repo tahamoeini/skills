@@ -1,6 +1,7 @@
 ---
 name: research-to-document-enricher
 description: Runs a complete evidence-to-document workflow: scoped source discovery, appraisal, reference verification, citation reconciliation, and controlled manuscript enrichment. Use when a report or manuscript needs research-backed expansion from question through edited text.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
