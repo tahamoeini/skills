@@ -1,6 +1,7 @@
 ---
 name: evidence-driven-document-enricher
 description: Finds evidence gaps in an existing document, researches targeted questions, and integrates verified findings while preserving the document's argument and structure. Use when expanding reports, books, articles, proposals, or research manuscripts with additional sources and substantiated content.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
