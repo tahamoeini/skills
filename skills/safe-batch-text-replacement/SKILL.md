@@ -69,7 +69,7 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 ## Bundled helper
 
-Run `python scripts/safe_replace.py --help` from the skill folder. For a preview, use `python scripts/safe_replace.py --root <folder> --glob '*.md' --find 'old term' --replace 'new term' --show-diff`. Apply only after reviewing scope and backup space, by adding `--apply --backup-dir <external-backup-folder>`. Replace placeholders with paths you control. The script accepts an explicit root and glob, limits input to small UTF-8 `.txt`, `.md`, `.csv`, and `.log` files, skips hidden paths and symlinks, and defaults to dry-run. `--apply` requires a backup directory outside the target root; inspect scope and backup space first. The helper is deliberately exact-match only and does not parse Office/PDF files.
+Run `python scripts/safe_replace.py --help` from the skill folder. For a preview, use `python scripts/safe_replace.py --root 'your-folder' --glob '*.md' --find 'old term' --replace 'new term' --show-diff`. Apply only after reviewing scope and backup space, by adding `--apply --backup-dir 'external-backup-folder'`. Replace placeholders with paths you control. The script accepts an explicit root and glob, limits input to small UTF-8 `.txt`, `.md`, `.csv`, and `.log` files, skips hidden paths and symlinks, and defaults to dry-run. `--apply` requires a backup directory outside the target root; inspect scope and backup space first. The helper is deliberately exact-match only and does not parse Office/PDF files.
 
 ## Supporting resources
 
