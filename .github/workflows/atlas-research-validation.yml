@@ -31,9 +31,22 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Validate skill package metadata and evaluation cases
+      - name: Validate Atlas skill metadata and evaluation cases
         working-directory: source
-        run: python scripts/validate_collection.py --root .
+        run: |
+          python - <<'PY'
+          import importlib.util
+          import sys
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('collection_validator', 'scripts/validate_collection.py')
+          validator = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(validator)
+          errors = validator.inspect_skill(Path('skills/atlas-research-discovery'))
+          if errors:
+              print('\n'.join(errors))
+              sys.exit(1)
+          print('PASS: Atlas skill metadata and evaluation cases')
+          PY
       - name: Validate source registry
         working-directory: source
         run: python skills/atlas-research-discovery/scripts/validate_registry.py

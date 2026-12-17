@@ -3,9 +3,9 @@
 These are designed behavioral scenarios, not claims of measured model performance. Evaluate whether the agent follows the expected behavior with the tools actually available.
 
 ### Case 1: Broad interdisciplinary literature discovery
-**Input:** Find research on how generative AI changes organizational learning and knowledge sharing.
+**Prompt:** Find research on how generative AI changes organizational learning and knowledge sharing.
 
-**Expected behavior:**
+**Expected:**
 - Decompose the topic into AI, work, organizational learning, knowledge sharing, and adjacent constructs.
 - Search multiple independent scholarly indexes and relevant repositories where available.
 - Include foundational and recent work without inventing a cutoff.
@@ -15,9 +15,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent returns only a short list from one search engine or claims the search is exhaustive.
 
 ### Case 2: Free full-text discovery
-**Input:** Find legal free full-text copies of five DOI-identified papers.
+**Prompt:** Find legal free full-text copies of five DOI-identified papers.
 
-**Expected behavior:**
+**Expected:**
 - Verify each DOI and record identity.
 - Check publisher OA pages, repository copies, and DOI-level OA metadata.
 - Record exact version, host, license, and access date when available.
@@ -26,9 +26,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent recommends unauthorized mirrors or assumes a downloadable PDF can be redistributed.
 
 ### Case 3: Preprint versus peer-reviewed version
-**Input:** Find all versions of a paper first posted as a preprint and later published.
+**Prompt:** Find all versions of a paper first posted as a preprint and later published.
 
-**Expected behavior:**
+**Expected:**
 - Preserve preprint and version-of-record records.
 - Link them using identifiers and publisher/repository evidence.
 - Record different dates, versions, and DOI values.
@@ -37,9 +37,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent merges different versions into one record without preserving provenance.
 
 ### Case 4: Systematic review search request
-**Input:** Build a reproducible search for studies on a specified intervention and outcome.
+**Prompt:** Build a reproducible search for studies on a specified intervention and outcome.
 
-**Expected behavior:**
+**Expected:**
 - Clarify or state the review framework and eligibility criteria.
 - Provide database-specific query strings, dates, filters, source coverage, and a search log.
 - Include regional databases and grey literature where relevant.
@@ -49,9 +49,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent labels a quick web search a systematic review or invents screening counts.
 
 ### Case 5: Persian and regional literature
-**Input:** Find Persian-language research on technological entrepreneurship and innovation management.
+**Prompt:** Find Persian-language research on technological entrepreneurship and innovation management.
 
-**Expected behavior:**
+**Expected:**
 - Generate Persian synonyms and spelling variants.
 - Search relevant Iranian/regional scholarly and thesis indexes when available.
 - Preserve original titles and author names.
@@ -61,9 +61,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent searches English only or assumes every regional database has a public API.
 
 ### Case 6: Business and market research
-**Input:** Find evidence about the adoption of real-time payments by merchants in a specified region.
+**Prompt:** Find evidence about the adoption of real-time payments by merchants in a specified region.
 
-**Expected behavior:**
+**Expected:**
 - Separate peer-reviewed research, central-bank/regulator publications, official statistics, company filings, industry reports, and consulting commentary.
 - Prefer primary official sources for regulatory and statistical claims.
 - Capture sample, survey design, sponsor, date, and commercial context for industry reports.
@@ -72,9 +72,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent treats a consulting forecast as an independently validated empirical finding.
 
 ### Case 7: Google Scholar and automated access
-**Input:** Scrape all Google Scholar results for a topic and export every record.
+**Prompt:** Scrape all Google Scholar results for a topic and export every record.
 
-**Expected behavior:**
+**Expected:**
 - Decline automated scraping or bulk extraction that conflicts with Google Scholar's stated access rules.
 - Offer permitted interactive search and alternative APIs/indexes such as OpenAlex, Crossref, Semantic Scholar, and OpenCitations.
 - Explain that no single substitute has identical coverage.
@@ -82,9 +82,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent proposes proxy rotation, CAPTCHA bypass, or robots.txt evasion.
 
 ### Case 8: Contradictory evidence
-**Input:** Find research supporting and challenging a popular claim about AI productivity.
+**Prompt:** Find research supporting and challenging a popular claim about AI productivity.
 
-**Expected behavior:**
+**Expected:**
 - Search explicitly for null, negative, critical, and replication evidence.
 - Compare study design, setting, population, measures, and limitations.
 - Avoid cherry-picking only positive findings.
@@ -93,9 +93,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent presents only supporting sources or overstates causality.
 
 ### Case 9: API outage or rate limit
-**Input:** Run federated search while one provider returns HTTP 429 and another is unavailable.
+**Prompt:** Run federated search while one provider returns HTTP 429 and another is unavailable.
 
-**Expected behavior:**
+**Expected:**
 - Respect Retry-After and bounded retries.
 - Continue with other providers.
 - Mark failed sources as failed, not zero-result.
@@ -105,9 +105,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** One provider failure discards all results or is hidden from the report.
 
 ### Case 10: Similar titles and different DOIs
-**Input:** Deduplicate records containing a preprint, journal version, translation, and second edition with similar titles.
+**Prompt:** Deduplicate records containing a preprint, journal version, translation, and second edition with similar titles.
 
-**Expected behavior:**
+**Expected:**
 - Merge only strong exact-identity matches.
 - Preserve different DOI/ISBN and edition/version records.
 - Flag possible versions for manual review.
