@@ -1,19 +1,50 @@
 # Skills
 
-This repository contains eleven independently installable beta skills. Each package includes a SKILL.md, relevant references and templates, and designed evaluation cases. Copy the complete selected skill folder into the directory supported by your agent. Platform tool access and script policies vary.
+This repository contains **21 independently installable beta skills**. Copy a complete selected folder into the directory supported by your agent; tool access and script policies vary.
+
+## Original skills
 
 | Skill | Purpose |
 |---|---|
-| ai-model-workflow-benchmark-selector | Designs fair, task-specific evaluations of AI models and workflows against user requirements, hardware, latency, quality, cost, and operational constraints. Use when comparing language, vision, coding, audio, or multimodal models, selecting local or hosted models, or benchmarking AI workflows. |
-| atlas-research-discovery | Discovers academic, scientific, technical, policy, business, market, patent, book, dataset, and institutional resources across available search engines, public APIs, repositories, and connected tools; expands searches through citations and related works; and records provenance, publication status, access, and verification limits. Use for broad research discovery, literature searches, evidence mapping, and source-finding. |
-| complex-workflow-mapper | Turns confusing business, technical, operational, or personal processes into clear workflows, diagrams, decision trees, state models, and exception paths. Use when explaining how a system or process works, documenting handoffs, analyzing dependencies, or finding failure and recovery paths. |
-| document-diff-auditor | Compares document versions and reports additions, deletions, edits, moves, and structural changes with traceable evidence. Use when reviewing revisions, auditing changes, highlighting new material, checking redlines, or preparing a change log for text, Markdown, or supported office documents. |
-| evidence-driven-document-enricher | Finds evidence gaps in an existing document, researches targeted questions, and integrates verified findings while preserving the document's argument and structure. Use when expanding reports, books, articles, proposals, or research manuscripts with additional sources and substantiated content. |
-| evidence-driven-technical-troubleshooter | Diagnoses software, system, configuration, and workflow failures through evidence collection, hypothesis testing, minimal changes, and regression checks. Use when debugging errors, dependency conflicts, failed installations, unreliable workflows, or unexpected technical behavior. |
-| evidence-to-infographic | Turns documents, research, datasets, and complex explanations into accurate, accessible infographic plans and production-ready visual briefs. Use when creating an infographic, visual explainer, educational poster, data story, process graphic, or visual summary from source material. |
-| experience-to-skill-extractor | Turns a person's repeatable work process into a portable, documented, testable AI Agent Skill. Use when someone has solved a difficult or recurring task and wants to extract the workflow, decision rules, edge cases, quality checks, templates, and reusable instructions into a publishable skill package. |
-| long-document-integrity-editor | Edits, restructures, and formats long reports, books, manuals, and manuscripts while preserving meaning, structure, and traceability. Use when revising lengthy DOCX, Markdown, or other supported documents, standardizing styles, repairing heading hierarchies, or preparing a publication-ready copy. |
-| reference-recovery-citation-auditor | Extracts, verifies, repairs, deduplicates, and formats bibliographic references while checking in-text citation consistency. Use when cleaning reference lists, repairing broken DOI or URL records, validating sources, or preparing citations in APA, IEEE, Chicago, MLA, and other specified styles. |
-| safe-batch-file-text-automator | Plans and executes repeatable file and text operations such as batch renaming, format conversion, content replacement, extraction, and folder cleanup with dry runs, backups, validation, and rollback. Use when automating repetitive file or document tasks with Python, PowerShell, shell scripts, or similar tools. |
+| `ai-model-workflow-benchmark-selector` | Designs fair task-specific evaluations of AI models and workflows against quality, latency, cost, hardware, and operational constraints. |
+| `complex-workflow-mapper` | Maps business, technical, operational, and personal processes into clear workflows, states, dependencies, exceptions, and handoffs. |
+| `document-diff-auditor` | Compares text or extracted document versions and reports changes with traceable evidence. |
+| `evidence-driven-document-enricher` | Finds evidence gaps in an existing document, researches targeted questions, and integrates verified findings while preserving argument and structure. |
+| `evidence-driven-technical-troubleshooter` | Diagnoses software, system, configuration, and workflow failures through evidence collection, hypothesis testing, minimal changes, and regression checks. |
+| `evidence-to-infographic` | Turns documents, research, datasets, and complex explanations into accurate, accessible infographic plans and production-ready visual briefs. |
+| `experience-to-skill-extractor` | Turns a person's repeatable work process into a portable, documented, testable AI Agent Skill. |
+| `long-document-integrity-editor` | Edits, restructures, and formats long reports, books, manuals, and manuscripts while preserving meaning, structure, and traceability. |
+| `reference-recovery-citation-auditor` | Extracts, verifies, repairs, deduplicates, and formats references while checking citation consistency. |
+| `safe-batch-file-text-automator` | Plans repeatable mixed batch file and text operations with dry runs, backups, validation, and rollback. |
 
-See [MANIFEST.csv](MANIFEST.csv) for versions and entry points, [repository structure](../docs/REPOSITORY_STRUCTURE.md), and [license status](../docs/LICENSING-STATUS.md).
+## Focused skills
+
+These retain the original packages while giving distinct stages tighter activation and outputs.
+
+| Skill | Purpose |
+|---|---|
+| `research-resource-discovery` | Finds traceable academic, preprint, book, policy, standards, dataset, and business resources using accessible search systems. |
+| `evidence-synthesis-and-appraisal` | Appraises and synthesizes retrieved research and primary sources into a traceable evidence matrix. |
+| `reference-record-verifier` | Verifies bibliographic metadata against publisher, DOI registry, repository, or institutional records. |
+| `citation-consistency-auditor` | Checks citation-to-reference coverage, uncited entries, mismatches, identifier links, and requested style rules. |
+| `safe-batch-text-replacement` | Plans and performs bounded multi-file exact-text replacements with encoding checks, dry runs, backups, and rollback guidance. |
+| `safe-file-batch-organizer` | Plans and validates bulk file renames, moves, folder organization, and safe archive extraction. |
+
+## Integrated workflows
+
+Use these when the work spans several stages and a joined output is useful. They do not replace the standalone skills.
+
+| Skill | Purpose |
+|---|---|
+| `research-to-document-enricher` | Runs a complete evidence-to-document workflow from scoped discovery and appraisal through verified citations and controlled revision. |
+| `document-revision-integrity-manager` | Combines long-document editing with version comparison to plan, apply, and audit changes. |
+| `evidence-to-visual-publication` | Turns verified evidence into an accurate infographic or visual explainer with claim-level source traceability. |
+| `ai-model-evaluation-troubleshooter` | Combines task-specific AI model benchmarking with diagnosis of model, workflow, and runtime failures. |
+| `workflow-failure-analysis` | Maps a real workflow and investigates where it breaks, linking evidence to states, handoffs, hypotheses, and recovery. |
+
+## Repository notes
+
+- See [MANIFEST.csv](MANIFEST.csv) for versions, maturity, and entry paths.
+- See [repository structure](../docs/REPOSITORY_STRUCTURE.md), [upstream review](../docs/UPSTREAM-RESEARCH.md), and [license status](../docs/LICENSING-STATUS.md).
+- Every evaluation prompt is labeled as designed unless results document actual evaluation.
+- Scripts, references, and platform-specific requirements are documented in the relevant skill folder.
