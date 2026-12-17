@@ -1,9 +1,9 @@
 ---
 name: document-diff-auditor
-description: Compares document versions and reports additions, deletions, edits, moves, and structural changes with traceable evidence. Use when reviewing revisions, auditing changes, highlighting new material, checking redlines, or preparing a change log for text, Markdown, or supported office documents.
+description: Compares text or extracted document versions and reports additions, deletions, edits, moves, and structural changes with traceable evidence. Use for text/Markdown comparisons, or office-document auditing when a format-aware extractor is available.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -33,6 +33,10 @@ Produce a reliable, explainable account of what changed between two versions wit
 - Preferred output: summary, detailed ledger, highlighted copy, machine-readable report.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+Use [document-revision-integrity-manager](../document-revision-integrity-manager/SKILL.md) when editing and auditing a long document end to end. The bundled `compare_text.py` helper compares extracted UTF-8 text/Markdown; it does not parse DOCX/PDF or compare layout. Use format-aware extraction/rendering for those formats and disclose conversion limits.
 
 ## Workflow
 
