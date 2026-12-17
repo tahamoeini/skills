@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2026-12-17
+
+- Added `project-skill-orchestrator` to discover, select, safely install, and apply task-relevant repository skills in a project.
+- Expanded the skill catalog and manifest to 22 packages.
+
+
 ## 0.2.0 — 2026-12-17
 
 - Upgraded the original ten skills with explicit scope boundaries and routing guidance.
