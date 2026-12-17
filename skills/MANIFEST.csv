@@ -21,3 +21,4 @@ evidence-to-visual-publication,"Turns verified evidence into an accurate infogra
 ai-model-evaluation-troubleshooter,"Combines task-specific AI model benchmarking with diagnosis of model, workflow, and runtime failures.",0.2.0,beta,ai-model-evaluation-troubleshooter/SKILL.md
 workflow-failure-analysis,"Maps a real workflow and investigates where it breaks, linking evidence to states, handoffs, hypotheses, and recovery.",0.2.0,beta,workflow-failure-analysis/SKILL.md
 project-skill-orchestrator,"Finds, selects, installs, and applies task-relevant skills from the curated registry inside the current project.",0.1.0,beta,project-skill-orchestrator/SKILL.md
+persian-document-formatter-qa,"Audits and safely formats Persian, Arabic, and mixed RTL/LTR DOCX files, including Unicode diagnostics, Word VBA helpers, and document quality assurance.",0.1.0,beta,persian-document-formatter-qa/SKILL.md

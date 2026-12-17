@@ -1,0 +1,63 @@
+{
+  "profile_name": "conservative-persian-docx",
+  "status": "example-only; confirm before applying",
+  "languages": {
+    "persian": "fa-IR",
+    "english": "en-US",
+    "arabic_quoted_text": "preserve-existing",
+    "unknown": "preserve-existing"
+  },
+  "unicode": {
+    "normalization": "NFC-only-if-requested",
+    "map_arabic_yeh_to_persian": false,
+    "map_arabic_kaf_to_persian": false,
+    "preserve_zwnj_u200c": true,
+    "preserve_zwj_u200d": true,
+    "preserve_diacritics": true,
+    "preserve_tatweel": true,
+    "preserve_bidi_controls_until-reviewed": true
+  },
+  "numerals": {
+    "persian_prose": "preserve-existing",
+    "english_references": "preserve-existing",
+    "dates_and_legal_articles": "context-specific",
+    "doi_urls_identifiers_formulas": "preserve-exactly"
+  },
+  "direction": {
+    "persian_paragraphs": "rtl-when-confirmed",
+    "english_paragraphs": "ltr-when-confirmed",
+    "mixed_paragraphs": "preserve-and-review",
+    "run_direction": "set-only-when-required-and-verified",
+    "table_column_direction": "preserve-existing"
+  },
+  "fonts": {
+    "rtl_font": null,
+    "latin_font": null,
+    "body_size_pt": null,
+    "policy": "preserve-existing-unless-explicitly-specified"
+  },
+  "paragraphs": {
+    "alignment": "preserve-existing-unless-specified",
+    "line_spacing": "preserve-existing-unless-specified",
+    "before_after_spacing": "preserve-existing-unless-specified",
+    "indentation": "preserve-existing-unless-specified"
+  },
+  "tables": {
+    "text_alignment": "preserve-existing-unless-specified",
+    "vertical_alignment": "preserve-existing-unless-specified",
+    "table_direction": "preserve-existing",
+    "width_and_column_sizes": "preserve-existing",
+    "repeat_header_rows": "preserve-existing"
+  },
+  "styles": {
+    "heading_hierarchy": "preserve-and-audit",
+    "numbering": "preserve-existing",
+    "table_of_contents": "refresh-after-approved-style-changes"
+  },
+  "page_layout": {
+    "paper_size": "preserve-existing",
+    "margins": "preserve-existing",
+    "headers_footers": "preserve-existing",
+    "page_numbering": "preserve-existing"
+  }
+}

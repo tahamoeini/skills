@@ -1,6 +1,6 @@
 # Skills
 
-This repository contains **22 independently installable beta skills**. Copy a complete selected folder into the directory supported by your agent; tool access and script policies vary.
+This repository contains **23 independently installable beta skills**. Copy a complete selected folder into the directory supported by your agent; tool access and script policies vary.
 
 ## Original skills
 
@@ -29,6 +29,7 @@ These retain the original packages while giving distinct stages tighter activati
 | `citation-consistency-auditor` | Checks citation-to-reference coverage, uncited entries, mismatches, identifier links, and requested style rules. |
 | `safe-batch-text-replacement` | Plans and performs bounded multi-file exact-text replacements with encoding checks, dry runs, backups, and rollback guidance. |
 | `safe-file-batch-organizer` | Plans and validates bulk file renames, moves, folder organization, and safe archive extraction. |
+| `persian-document-formatter-qa` | Audits and safely formats Persian, Arabic, and mixed RTL/LTR DOCX files; includes Unicode diagnostics, Word VBA helpers, and visual QA guidance. |
 
 ## Integrated workflows
 
