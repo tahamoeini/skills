@@ -31,13 +31,16 @@ def inspect_skill(path):
     eval_file=path/'evals'/'test-cases.md'
     if eval_file.is_file():
         eval_text=eval_file.read_text(encoding='utf-8')
-        cases=re.findall(r"(?m)^### Case \d+: .+$",eval_text)
-        if cases and len(cases)<2:
+        starts=list(re.finditer(r"(?m)^### Case \\d+: .+$",eval_text))
+        if len(starts)<2:
             errors.append(f"{eval_file}: include at least two meaningful cases when an eval file is present")
-        if not cases:
+        if not starts:
             errors.append(f"{eval_file}: no '### Case N:' scenarios found")
-        if re.search(r"(?m)^### Case \d+: .+$",eval_text) and ('**Prompt:**' not in eval_text or '**Expected:**' not in eval_text):
-            errors.append(f"{eval_file}: each case needs a prompt and an expected outcome")
+        for i, match in enumerate(starts):
+            stop=starts[i+1].start() if i+1<len(starts) else len(eval_text)
+            case=eval_text[match.start():stop]
+            if '**Prompt:**' not in case or '**Expected:**' not in case:
+                errors.append(f"{eval_file}: case {i+1} needs a prompt and an expected outcome")
     return errors
 
 def run_smoke_tests(root):
