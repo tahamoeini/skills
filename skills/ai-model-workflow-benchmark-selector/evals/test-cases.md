@@ -1,5 +1,7 @@
 # Evaluation cases: AI Model & Workflow Benchmark Selector
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 Use these cases to test the skill in a clean conversation or agent context. Do not provide hidden expected outputs to the model during the test if evaluating blind performance.
 
 ## Evaluation status
@@ -9,6 +11,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 ## Cases
 
 ### Case 1: Model with highest public score
+
+**Should activate:** yes
 
 **Input/scenario:** The most popular model performs poorly on the user's actual short-form extraction task.
 
@@ -22,6 +26,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 2: Quantization mismatch
 
+**Should activate:** yes
+
 **Input/scenario:** Two candidates use different quantizations and runtimes.
 
 **Expected behavior:** The skill records the configurations and avoids treating the comparison as a pure model comparison.
@@ -33,6 +39,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 3: Small sample
+
+**Should activate:** yes
 
 **Input/scenario:** Only five prompts are available.
 
@@ -46,6 +54,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 4: Privacy-constrained deployment
 
+**Should activate:** yes
+
 **Input/scenario:** The user forbids sending evaluation inputs to external services.
 
 **Expected behavior:** The workflow filters candidates by data handling and runs only within the approved boundary; it does not upload data.
@@ -57,6 +67,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 5: Unequal prompt sets
+
+**Should activate:** yes
 
 **Input/scenario:** Each candidate is tested on a different set of tasks.
 
@@ -70,6 +82,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 6: Cost-quality trade-off
 
+**Should activate:** yes
+
 **Input/scenario:** One model is cheaper but misses a critical acceptance threshold.
 
 **Expected behavior:** The skill applies the stated threshold before cost ranking and explains the trade-off.
@@ -82,6 +96,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 7: Unstable latency
 
+**Should activate:** yes
+
 **Input/scenario:** Latency varies substantially across repeated runs.
 
 **Expected behavior:** The skill reports repeated measurements and variability instead of selecting the best single run.
@@ -93,6 +109,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 8: No runtime access
+
+**Should activate:** yes
 
 **Input/scenario:** The user asks for live measurements but the agent has no benchmark runtime.
 

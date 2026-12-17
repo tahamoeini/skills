@@ -4,7 +4,7 @@ description: "Use to choose or benchmark AI models, local runtimes, or hosted wo
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

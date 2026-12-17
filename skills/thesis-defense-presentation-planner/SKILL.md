@@ -1,10 +1,10 @@
 ---
 name: thesis-defense-presentation-planner
-description: "Use to turn a thesis or dissertation and an institutional defense template, rubric, or time limit into a complete, traceable slide-by-slide presentation plan and speaking outline. Do not use for general slide design without a thesis-defense requirement."
+description: "Plan thesis or dissertation defense slides from the thesis, institutional requirements, and time limit, with traceable slide content, timing, and a speaker outline. Not for general slide design."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: beta
 ---
 
@@ -68,7 +68,7 @@ If the thesis is partial, report coverage and restrict the plan to supplied mate
 - Evidence-grounded question-and-answer preparation.
 - Open decisions, omissions, and formatting/rendering checks.
 
-Use [the slide-plan template](templates/slide-plan.md) and [the traceability matrix](templates/traceability-matrix.csv) when useful.
+Use the templates below when the plan needs a structured handoff.
 
 ## Quality gates
 

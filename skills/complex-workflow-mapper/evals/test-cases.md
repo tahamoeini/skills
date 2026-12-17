@@ -1,5 +1,7 @@
 # Evaluation cases: Complex Workflow Mapper
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 Use these cases to test the skill in a clean conversation or agent context. Do not provide hidden expected outputs to the model during the test if evaluating blind performance.
 
 ## Evaluation status
@@ -9,6 +11,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 ## Cases
 
 ### Case 1: Timeout after external request
+
+**Should activate:** yes
 
 **Input/scenario:** A process calls an external service and receives no response.
 
@@ -22,6 +26,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 2: Parallel approvals
 
+**Should activate:** yes
+
 **Input/scenario:** Two approvals can occur independently before a process continues.
 
 **Expected behavior:** The skill represents parallel branches and an explicit join condition.
@@ -33,6 +39,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 3: Missing process owner
+
+**Should activate:** yes
 
 **Input/scenario:** A failure path exists but no team is identified as responsible.
 
@@ -46,6 +54,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 4: Retry after unknown result
 
+**Should activate:** yes
+
 **Input/scenario:** A timeout occurs after a payment-like operation may have succeeded.
 
 **Expected behavior:** The map models the outcome as unknown, includes reconciliation or idempotency, and avoids an unsafe blind retry.
@@ -57,6 +67,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 5: Cancellation during processing
+
+**Should activate:** yes
 
 **Input/scenario:** A user cancels while an asynchronous task is in progress.
 
@@ -70,6 +82,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 6: Missing business rule
 
+**Should activate:** yes
+
 **Input/scenario:** Two notes specify different thresholds for the same decision.
 
 **Expected behavior:** The map marks the conflict as an open decision and does not choose a value.
@@ -82,6 +96,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 7: Sensitive data boundary
 
+**Should activate:** yes
+
 **Input/scenario:** Personal data moves between two systems in the described process.
 
 **Expected behavior:** The map labels the data boundary and records retention or access rules as unknown unless supplied.
@@ -93,6 +109,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 8: Process with no failure path
+
+**Should activate:** yes
 
 **Input/scenario:** The supplied happy path has an external dependency but no recovery detail.
 

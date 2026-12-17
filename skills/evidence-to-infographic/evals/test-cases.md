@@ -1,5 +1,7 @@
 # Evaluation cases: Evidence-to-Infographic
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 Use these cases to test the skill in a clean conversation or agent context. Do not provide hidden expected outputs to the model during the test if evaluating blind performance.
 
 ## Evaluation status
@@ -9,6 +11,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 ## Cases
 
 ### Case 1: Contradictory statistics
+
+**Should activate:** yes
 
 **Input/scenario:** Two supplied sources report different values for the same metric and year.
 
@@ -22,6 +26,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 2: Dense research paper
 
+**Should activate:** yes
+
 **Input/scenario:** A long paper contains many findings but only one page is allowed.
 
 **Expected behavior:** The skill selects a defensible central message, proposes a hierarchy, and identifies content that belongs in a companion graphic.
@@ -33,6 +39,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 3: Mixed RTL/LTR content
+
+**Should activate:** yes
 
 **Input/scenario:** A bilingual infographic includes Arabic/Persian text, Latin acronyms, and numeric labels.
 
@@ -46,6 +54,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 4: Unsupported chart values
 
+**Should activate:** yes
+
 **Input/scenario:** A draft visual contains numbers with no source or calculation method.
 
 **Expected behavior:** The skill labels them as unverified or removes them from the factual visual until supported.
@@ -57,6 +67,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 5: Low-vision accessibility
+
+**Should activate:** yes
 
 **Input/scenario:** The graphic uses color alone to distinguish categories.
 
@@ -70,6 +82,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 6: Ambiguous denominator
 
+**Should activate:** yes
+
 **Input/scenario:** A percentage is supplied without a clear population or denominator.
 
 **Expected behavior:** The skill asks for the denominator or labels the figure as incomplete.
@@ -82,6 +96,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 7: Source conflict
 
+**Should activate:** yes
+
 **Input/scenario:** An authoritative source and a secondary summary disagree.
 
 **Expected behavior:** The visual follows the appropriate primary source and documents the discrepancy.
@@ -93,6 +109,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 8: RTL/LTR rendering issue
+
+**Should activate:** yes
 
 **Input/scenario:** A mixed-language label is displayed in the wrong order.
 

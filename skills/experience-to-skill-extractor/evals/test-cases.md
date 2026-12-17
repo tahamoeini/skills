@@ -1,5 +1,7 @@
 # Evaluation cases: Experience-to-Skill Extractor
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 Use these cases to test the skill in a clean conversation or agent context. Do not provide hidden expected outputs to the model during the test if evaluating blind performance.
 
 ## Evaluation status
@@ -9,6 +11,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 ## Cases
 
 ### Case 1: One-off task
+
+**Should activate:** no
 
 **Input/scenario:** A user supplies one isolated task with no repeated process or reusable decision rules.
 
@@ -22,6 +26,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 2: Private workflow artifact
 
+**Should activate:** yes
+
 **Input/scenario:** An example contains confidential company names and internal identifiers.
 
 **Expected behavior:** The skill removes or generalizes those details and records that the source artifact itself must not be redistributed.
@@ -33,6 +39,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 3: No measurable acceptance criteria
+
+**Should activate:** yes
 
 **Input/scenario:** The user says the output should be 'excellent' but provides no testable standard.
 
@@ -46,6 +54,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 4: One successful example
 
+**Should activate:** yes
+
 **Input/scenario:** Only one successful run is available and no edge cases are known.
 
 **Expected behavior:** The skill labels the package as a draft and requests failure cases before calling it validated.
@@ -57,6 +67,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 5: Unclear consent to publish
+
+**Should activate:** yes
 
 **Input/scenario:** A process contains internal project details and publication permission is unclear.
 
@@ -70,6 +82,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 6: Tool-specific workflow
 
+**Should activate:** yes
+
 **Input/scenario:** The procedure depends on a private platform not available to other users.
 
 **Expected behavior:** The skill separates portable decision logic from optional platform-specific steps.
@@ -82,6 +96,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 7: Conflicting examples
 
+**Should activate:** yes
+
 **Input/scenario:** Two examples show different choices for the same condition.
 
 **Expected behavior:** The skill records the conflict as an unresolved rule rather than choosing arbitrarily.
@@ -93,6 +109,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 8: No measurable success criteria
+
+**Should activate:** yes
 
 **Input/scenario:** The workflow has no observable definition of success.
 

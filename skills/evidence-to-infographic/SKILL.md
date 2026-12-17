@@ -4,7 +4,7 @@ description: "Use to turn supplied facts or curated data into an infographic, vi
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

@@ -1,5 +1,5 @@
 name: Skill proposal
-description: Propose a new public skill
+description: Propose a practical, reusable public skill
 title: "[Skill proposal]: "
 labels: [skill-proposal]
 body:
@@ -7,19 +7,29 @@ body:
     id: problem
     attributes:
       label: Problem and intended users
-      description: Describe the practical task this skill should help with.
+      description: Describe the repeatable task, who needs it, and why existing skills do not cover it.
+    validations:
+      required: true
+  - type: textarea
+    id: activation
+    attributes:
+      label: Example prompts and boundaries
+      description: Give one or two prompts that should activate the skill and, where useful, a nearby prompt that should not. State any non-goals.
     validations:
       required: true
   - type: textarea
     id: workflow
     attributes:
       label: Proposed workflow and expected outputs
+      description: Include important decisions, inputs, outputs, failure cases, and tool dependencies.
     validations:
       required: true
   - type: checkboxes
-    id: privacy
+    id: reuse
     attributes:
-      label: Privacy confirmation
+      label: Rights and privacy
       options:
-        - label: This proposal contains no secrets, personal records, or confidential information.
+        - label: This proposal is original or identifies compatible reuse rights for any included material.
+          required: true
+        - label: It contains no secrets, personal contact data, private records, employer/client details, internal names, or local-machine paths.
           required: true

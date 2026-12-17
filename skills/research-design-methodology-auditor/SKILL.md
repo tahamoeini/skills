@@ -1,10 +1,10 @@
 ---
 name: research-design-methodology-auditor
-description: "Use to audit an academic study, thesis, proposal, or research design for alignment among its problem, questions, theory, constructs, methods, evidence, analysis, and claims. Do not use only to search for sources or synthesize an already defined source set."
+description: "Audit a study, thesis, or proposal for alignment among its question, theory, constructs, methods, evidence, analysis, and claims. Use other skills for source discovery or evidence synthesis."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: beta
 ---
 
@@ -63,7 +63,7 @@ Use whatever is provided: research problem, questions, objectives, theoretical f
 - Assumptions, limits, and open decisions.
 - Optional revised question, hypothesis, method, or analysis plan only when requested; mark it as a proposal.
 
-Use [the audit report template](templates/audit-report.md) and [the alignment matrix](templates/alignment-matrix.csv) when useful.
+Use the templates below when a structured review handoff helps.
 
 ## Quality gates
 

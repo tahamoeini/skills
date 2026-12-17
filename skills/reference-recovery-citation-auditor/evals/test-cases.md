@@ -1,5 +1,7 @@
 # Evaluation cases: Reference Recovery & Citation Auditor
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 Use these cases to test the skill in a clean conversation or agent context. Do not provide hidden expected outputs to the model during the test if evaluating blind performance.
 
 ## Evaluation status
@@ -9,6 +11,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 ## Cases
 
 ### Case 1: DOI mismatch
+
+**Should activate:** yes
 
 **Input/scenario:** A DOI resolves successfully but points to a different title.
 
@@ -22,6 +26,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 2: Unrecoverable metadata
 
+**Should activate:** yes
+
 **Input/scenario:** A web page is unavailable and no authoritative catalog record is found.
 
 **Expected behavior:** The record remains unresolved with only supported fields retained.
@@ -33,6 +39,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 3: Near-duplicate editions
+
+**Should activate:** yes
 
 **Input/scenario:** Two records share an author and title but have different editions.
 
@@ -46,6 +54,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 4: DOI resolves to a correction
 
+**Should activate:** yes
+
 **Input/scenario:** The DOI points to an erratum or retraction notice rather than the cited article.
 
 **Expected behavior:** The skill reports the relationship and keeps the original item and correction distinct.
@@ -57,6 +67,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 5: Author transliteration variants
+
+**Should activate:** yes
 
 **Input/scenario:** The same non-Latin author appears in two transliterations.
 
@@ -70,6 +82,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 6: Secondary source only
 
+**Should activate:** yes
+
 **Input/scenario:** A claim can be found only in a secondary source.
 
 **Expected behavior:** The skill attributes the claim to that source and does not imply primary-source verification.
@@ -82,6 +96,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 7: Retraction status
 
+**Should activate:** yes
+
 **Input/scenario:** A cited article has a retraction notice.
 
 **Expected behavior:** The skill flags the status and asks whether to retain it for historical context or replace it.
@@ -93,6 +109,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 8: APA edition unspecified
+
+**Should activate:** yes
 
 **Input/scenario:** The user asks for APA formatting but gives no edition.
 

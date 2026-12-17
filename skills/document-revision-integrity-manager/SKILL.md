@@ -4,7 +4,7 @@ description: "Use when a long document must be edited and then audited against i
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

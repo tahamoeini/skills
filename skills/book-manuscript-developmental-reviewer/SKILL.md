@@ -1,10 +1,10 @@
 ---
 name: book-manuscript-developmental-reviewer
-description: "Use to review a partial or complete book manuscript at the structural and developmental level: central promise, argument or narrative, chapter sequence, continuity, pacing, voice, audience fit, and revision priorities. Do not use for proofreading or to silently rewrite the manuscript."
+description: "Review book manuscripts developmentally: structure, argument or narrative, chapter order, continuity, pacing, voice, reader fit, and revision priorities. Not for proofreading or rewriting."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: beta
 ---
 
@@ -63,7 +63,7 @@ Use available materials such as manuscript files, outline, proposal, intended re
 - Ordered revision plan.
 - Optional chapter-by-chapter notes when requested.
 
-Use [the review report template](templates/review-report.md) and [the coverage log](templates/coverage-log.csv) when useful.
+Use the templates below when a structured review handoff helps.
 
 ## Quality gates
 

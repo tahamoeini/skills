@@ -4,7 +4,7 @@ description: "Use to appraise a supplied or retrieved set of sources and synthes
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

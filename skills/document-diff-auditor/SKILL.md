@@ -4,7 +4,7 @@ description: "Use to compare two existing text or document versions and produce 
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

@@ -4,7 +4,7 @@ description: "Use when an observed incident crosses process steps, systems, team
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

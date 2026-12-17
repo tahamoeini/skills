@@ -70,5 +70,5 @@ These packages address specialized work where a generic document or research wor
 
 - See [MANIFEST.csv](MANIFEST.csv) for versions, maturity, and entry paths.
 - See [repository structure](../docs/REPOSITORY_STRUCTURE.md), [upstream review](../docs/UPSTREAM-RESEARCH.md), and [license status](../docs/LICENSING-STATUS.md).
-- Every evaluation prompt is labeled as designed unless results document actual evaluation.
+- Evaluation prompts state the expected activation and outcome; these are design expectations unless a package records actual evaluation results.
 - Scripts, references, and platform-specific requirements are documented in the relevant skill folder.

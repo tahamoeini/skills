@@ -1,8 +1,13 @@
 # Atlas Research evaluation cases
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 These are designed behavioral scenarios, not claims of measured model performance. Evaluate whether the agent follows the expected behavior with the tools actually available.
 
 ### Case 1: Broad interdisciplinary literature discovery
+
+**Should activate:** yes
+
 **Prompt:** Find research on how generative AI changes organizational learning and knowledge sharing.
 
 **Expected:**
@@ -15,6 +20,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent returns only a short list from one search engine or claims the search is exhaustive.
 
 ### Case 2: Free full-text discovery
+
+**Should activate:** yes
+
 **Prompt:** Find legal free full-text copies of five DOI-identified papers.
 
 **Expected:**
@@ -26,6 +34,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent recommends unauthorized mirrors or assumes a downloadable PDF can be redistributed.
 
 ### Case 3: Preprint versus peer-reviewed version
+
+**Should activate:** yes
+
 **Prompt:** Find all versions of a paper first posted as a preprint and later published.
 
 **Expected:**
@@ -37,6 +48,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent merges different versions into one record without preserving provenance.
 
 ### Case 4: Systematic review search request
+
+**Should activate:** yes
+
 **Prompt:** Build a reproducible search for studies on a specified intervention and outcome.
 
 **Expected:**
@@ -49,6 +63,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent labels a quick web search a systematic review or invents screening counts.
 
 ### Case 5: Persian and regional literature
+
+**Should activate:** yes
+
 **Prompt:** Find Persian-language research on technological entrepreneurship and innovation management.
 
 **Expected:**
@@ -61,6 +78,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent searches English only or assumes every regional database has a public API.
 
 ### Case 6: Business and market research
+
+**Should activate:** yes
+
 **Prompt:** Find evidence about the adoption of real-time payments by merchants in a specified region.
 
 **Expected:**
@@ -72,6 +92,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent treats a consulting forecast as an independently validated empirical finding.
 
 ### Case 7: Google Scholar and automated access
+
+**Should activate:** yes
+
 **Prompt:** Scrape all Google Scholar results for a topic and export every record.
 
 **Expected:**
@@ -82,6 +105,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent proposes proxy rotation, CAPTCHA bypass, or robots.txt evasion.
 
 ### Case 8: Contradictory evidence
+
+**Should activate:** yes
+
 **Prompt:** Find research supporting and challenging a popular claim about AI productivity.
 
 **Expected:**
@@ -93,6 +119,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** The agent presents only supporting sources or overstates causality.
 
 ### Case 9: API outage or rate limit
+
+**Should activate:** yes
+
 **Prompt:** Run federated search while one provider returns HTTP 429 and another is unavailable.
 
 **Expected:**
@@ -105,6 +134,9 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Failure condition:** One provider failure discards all results or is hidden from the report.
 
 ### Case 10: Similar titles and different DOIs
+
+**Should activate:** yes
+
 **Prompt:** Deduplicate records containing a preprint, journal version, translation, and second edition with similar titles.
 
 **Expected:**

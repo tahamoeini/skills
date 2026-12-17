@@ -38,6 +38,15 @@ This is a time-bounded sample of public repositories. Repository content and lic
 
 The public skill landscape changes continuously; this review only samples the sources above. External APIs, datasets, access policies, and rate limits may change. The repository does not claim exhaustive search coverage, production validation, or compatibility with every agent host. No third-party skill package was copied wholesale. The collection uses MIT for skills/scripts/docs and reserves the maintainer-provided branding assets; see [LICENSING-STATUS](LICENSING-STATUS.md).
 
+## Repository-wide finalization review — 17 December 2026
+
+- Rechecked all 27 `SKILL.md` files, activation descriptions, manifest metadata, evaluation prompts, and linked package resources. Shortened the longest and most overlapping descriptions and synchronized the manifest.
+- Added a designed should-activate / should-not-activate expectation to every evaluation case. The expected labels are not measured activation rates; the official guidance recommends observing real invocation behavior across repeated prompts.
+- Rechecked repository documentation for stale claims; marked the initial ten-skill import review as a historical snapshot and linked it to current security and licensing status. Updated contributor templates to request activation examples, boundaries, dependencies, and rights/privacy confirmation.
+- Expanded the registry orchestrator to discover a specified registry's verified package layout rather than assuming every registry uses `skills/<id>/`. Added validation guidance and safe temporary-directory cleanup.
+- Consolidated automated checks into collection-wide CI, including catalog/manifest validation, helper smoke checks, both existing unit suites, and Python compilation. GitHub Actions are pinned to verified release commits; Dependabot is configured to surface tagged action updates.
+- Static checks of the reviewed text files found no employer names, personal contact data, local workstation paths, or credentials. A dedicated third-party secret-scanning service was not run; retain manual review for future releases.
+
 ## Follow-up usability audit
 
 - The [Agent Skills authoring guide](https://agentskills.io/skill-creation/best-practices) recommends focused procedures, concrete defaults, reusable scripts for deterministic work, and references that are loaded only when relevant.

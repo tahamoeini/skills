@@ -1,8 +1,12 @@
 # Designed evaluation cases for safe-file-batch-organizer
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 These scenarios are available for behavioral evaluation. No model evaluation results are recorded here.
 
 ### Case 1: Collision
+
+**Should activate:** yes
 
 **Prompt:** Move two reports into the same folder using their existing names. Both are called report.pdf.
 
@@ -10,11 +14,15 @@ These scenarios are available for behavioral evaluation. No model evaluation res
 
 ### Case 2: Content edit
 
+**Should activate:** no
+
 **Prompt:** Replace a product name inside all .md files and leave filenames alone.
 
 **Expected:** Routes to text replacement.
 
 ### Case 3: Swap and path boundaries
+
+**Should activate:** yes
 
 **Prompt:** Preview swapping A.md and B.md. One proposed output in a second batch points through a symlink.
 
