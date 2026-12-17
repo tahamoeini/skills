@@ -71,7 +71,7 @@ Plan format:
 {"moves":[{"src":"incoming/report.txt","dst":"archive/2026/report.txt"}]}
 ```
 
-The helper rejects traversal, symlinks, duplicate targets, missing sources, and existing targets outside the move set. It is a preview validator, not a transaction manager.
+The helper rejects traversal, symlink path components, duplicate targets (including case-folded collisions), missing sources, and existing targets outside the move set. It is a preview validator, not a transaction manager.
 
 ## Tool and environment adaptability
 
