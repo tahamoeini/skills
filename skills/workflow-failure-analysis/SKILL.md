@@ -1,6 +1,7 @@
 ---
 name: workflow-failure-analysis
 description: Maps a real process or system workflow and investigates where it breaks, linking observed symptoms to states, handoffs, dependencies, hypotheses, and safe recovery options. Use for incidents that span people, software, operations, or external services.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
