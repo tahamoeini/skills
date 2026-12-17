@@ -1,6 +1,7 @@
 ---
 name: safe-batch-file-text-automator
 description: Plans repeatable mixed batch file and text operations with dry runs, backups, validation, and rollback. Use for cross-file workflows; use the focused companion skills for text replacement alone or file organization alone.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
