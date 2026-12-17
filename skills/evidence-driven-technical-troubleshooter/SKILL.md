@@ -1,6 +1,7 @@
 ---
 name: evidence-driven-technical-troubleshooter
 description: Diagnoses software, system, configuration, and workflow failures through evidence collection, hypothesis testing, minimal changes, and regression checks. Use when debugging errors, dependency conflicts, failed installations, unreliable workflows, or unexpected technical behavior.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
