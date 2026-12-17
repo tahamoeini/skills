@@ -1,6 +1,7 @@
 ---
 name: ai-model-workflow-benchmark-selector
 description: Designs fair, task-specific evaluations of AI models and workflows against user requirements, hardware, latency, quality, cost, and operational constraints. Use when comparing language, vision, coding, audio, or multimodal models, selecting local or hosted models, or benchmarking AI workflows.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
