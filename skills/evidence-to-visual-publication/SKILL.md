@@ -1,6 +1,7 @@
 ---
 name: evidence-to-visual-publication
 description: Turns verified evidence into an accurate infographic or visual explainer and a publication-ready content package with claim-level source traceability. Use when research findings must become a visual for public, educational, or business audiences.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
