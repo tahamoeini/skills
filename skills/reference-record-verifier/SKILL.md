@@ -1,6 +1,7 @@
 ---
 name: reference-record-verifier
 description: Verifies bibliographic metadata against publisher, DOI registry, official repository, or institutional records and produces a correction ledger. Use when references may have broken DOIs, incomplete fields, duplicate records, or uncertain publication status.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
