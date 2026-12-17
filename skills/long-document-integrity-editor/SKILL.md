@@ -1,6 +1,7 @@
 ---
 name: long-document-integrity-editor
 description: Edits, restructures, and formats long reports, books, manuals, and manuscripts while preserving meaning, structure, and traceability. Use when revising lengthy DOCX, Markdown, or other supported documents, standardizing styles, repairing heading hierarchies, or preparing a publication-ready copy.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
