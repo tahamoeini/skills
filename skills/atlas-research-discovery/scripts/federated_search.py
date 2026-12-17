@@ -377,10 +377,15 @@ def search_europe_pmc(query: str, limit: int, timeout: int) -> List[Dict[str, An
     return records
 
 
-def search_pubmed(query: str, limit: int, email: Optional[str], timeout: int) -> List[Dict[str, Any]]:
-    common: Dict[str, Any] = {"db": "pubmed", "tool": "AtlasResearchDiscovery", "retmode": "json"}
-    if email:
-        common["email"] = email
+def search_pubmed(query: str, limit: int, timeout: int) -> List[Dict[str, Any]]:
+    common: Dict[str, Any] = {
+        "db": "pubmed",
+        "tool": os.environ.get("NCBI_TOOL", "AtlasResearchDiscovery"),
+        "retmode": "json",
+    }
+    ncbi_email = os.environ.get("NCBI_EMAIL")
+    if ncbi_email:
+        common["email"] = ncbi_email
     api_key = os.environ.get("NCBI_API_KEY")
     if api_key:
         common["api_key"] = api_key
@@ -519,8 +524,10 @@ PROVIDERS: Dict[str, Callable[..., List[Dict[str, Any]]]] = {
 def run_provider(name: str, query: str, limit: int, email: Optional[str], timeout: int) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     started = time.monotonic()
     try:
-        if name in {"openalex", "crossref", "pubmed", "datacite"}:
+        if name in {"openalex", "crossref", "datacite"}:
             records = PROVIDERS[name](query, limit, email, timeout)
+        elif name == "pubmed":
+            records = PROVIDERS[name](query, limit, timeout)
         elif name == "semantic_scholar":
             records = PROVIDERS[name](query, limit, timeout)
         elif name == "europe_pmc":
@@ -557,8 +564,8 @@ def csv_text(records: List[Dict[str, Any]]) -> str:
     fields = [
         "provider", "title", "authors", "year", "publication_date", "document_type",
         "peer_review_status", "version_status", "doi", "url", "landing_page_url",
-        "pdf_url", "venue", "publisher", "citation_count", "open_access", "license",
-        "record_id", "retrieved_at_utc", "verification_status",
+        "pdf_url", "venue", "publisher", "abstract", "citation_count", "open_access", "license",
+        "identifiers", "record_id", "retrieved_at_utc", "verification_status",
     ]
     from io import StringIO
     output = StringIO()
@@ -567,13 +574,14 @@ def csv_text(records: List[Dict[str, Any]]) -> str:
     for record in records:
         row = dict(record)
         row["authors"] = "; ".join(record.get("authors") or [])
+        row["identifiers"] = json.dumps(record.get("identifiers") or {}, ensure_ascii=False)
         writer.writerow(row)
     return output.getvalue()
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--query", required=True, help="Research query; provider syntax differs.")
+    parser.add_argument("--query", required=True, help="Research query. For cross-provider runs, prefer plain text; Boolean syntax is not translated for every API.")
     parser.add_argument("--providers", default=",".join(PROVIDERS), help="Comma-separated providers: " + ",".join(PROVIDERS))
     parser.add_argument("--limit", type=int, default=20, help="Maximum records per provider (1-100).")
     parser.add_argument("--email", default=None, help="Optional monitored contact email for providers that request one.")

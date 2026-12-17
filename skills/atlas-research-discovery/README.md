@@ -32,7 +32,7 @@ Select providers and result limits:
 
 ~~~bash
 python scripts/federated_search.py \
-  --query '"dynamic capabilities" AND artificial intelligence' \
+  --query "dynamic capabilities artificial intelligence" \
   --providers openalex,crossref,semantic_scholar,europe_pmc,arxiv,datacite \
   --limit 25 \
   --format json \
@@ -48,8 +48,10 @@ Optional credentials are read only from explicitly named environment variables:
 | OPENALEX_API_KEY | Optional OpenAlex API key for higher usage allowances |
 | SEMANTIC_SCHOLAR_API_KEY | Optional Semantic Scholar API key |
 | NCBI_API_KEY | Optional NCBI E-utilities API key |
+| NCBI_EMAIL | Optional registered developer contact for NCBI E-utilities |
+| NCBI_TOOL | Registered NCBI tool name; defaults to AtlasResearchDiscovery |
 
-Use --email to provide a contact address where a provider recommends one (for example, Crossref's polite pool). Do not put keys in command history, source files, exported records, or chat messages. The script does not read .env files.
+Use --email to provide a contact address where a provider recommends one (for example, Crossref's polite pool). NCBI uses the separate NCBI_EMAIL and NCBI_TOOL environment variables for registered developer/tool identification; do not substitute an end user's email. Do not put keys in command history, source files, exported records, or chat messages. The script does not read .env files.
 
 Examples:
 

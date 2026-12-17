@@ -33,8 +33,10 @@ The adapter reads only these environment variables:
 - OPENALEX_API_KEY
 - SEMANTIC_SCHOLAR_API_KEY
 - NCBI_API_KEY
+- NCBI_EMAIL (registered developer contact for NCBI E-utilities; optional)
+- NCBI_TOOL (registered tool name for NCBI E-utilities; defaults to AtlasResearchDiscovery)
 
-A contact address can be passed explicitly with --email. Do not hardcode secrets, place them in source control, print them, or write them into result provenance. The script does not load .env files or inspect arbitrary files for credentials.
+A general contact address can be passed explicitly with --email for providers such as Crossref and OpenAlex; it is not used as the NCBI developer email. Do not hardcode secrets, place them in source control, print them, or write them into result provenance. The script does not load .env files or inspect arbitrary files for credentials.
 
 ## Operational behavior
 
@@ -45,7 +47,7 @@ A contact address can be passed explicitly with --email. Do not hardcode secrets
 - The result records include provider and retrieval time, but do not store credential-bearing request URLs.
 - Search result limits are per provider and are clamped to provider-supported limits where known.
 - The script does not crawl full text, download PDFs, or bypass authentication.
-- Provider schemas and quotas change. Verify official documentation before production deployment.
+- Provider schemas and quotas change. Semantic Scholar's paper search accepts plain-text queries rather than general Boolean syntax. Crossref's bibliographic query is relevance matching, not a general database Boolean parser. The script sends the same query string to each adapter; for cross-provider runs prefer plain text, and run precise Boolean strategies separately with provider-specific syntax. Verify official documentation before production deployment.
 
 ## Example
 

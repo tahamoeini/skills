@@ -27,6 +27,20 @@ class FederatedSearchTests(unittest.TestCase):
         self.assertEqual(record["peer_review_status"], "unknown")
         self.assertEqual(record["verification_status"], "index_metadata_not_independent_verification")
 
+    def test_pubmed_uses_registered_environment_identity(self):
+        from unittest.mock import patch
+        with patch.dict(module.os.environ, {"NCBI_EMAIL": "registered@example.org", "NCBI_TOOL": "RegisteredTool"}):
+            with patch.object(module, "fetch_json", side_effect=[
+                {"esearchresult": {"idlist": ["123"]}},
+                {"result": {"uids": ["123"], "123": {"uid": "123", "title": "Example", "pubdate": "2024 Jan", "authors": []}}},
+            ]) as fetch, patch.object(module.time, "sleep"):
+                records = module.search_pubmed("example", 1, 10)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["identifiers"]["pmid"], "123")
+        first_params = fetch.call_args_list[0].args[1]
+        self.assertEqual(first_params["tool"], "RegisteredTool")
+        self.assertEqual(first_params["email"], "registered@example.org")
+
     def test_arxiv_parser_marks_preprint(self):
         xml = """<?xml version="1.0"?>
         <feed xmlns="http://www.w3.org/2005/Atom">
