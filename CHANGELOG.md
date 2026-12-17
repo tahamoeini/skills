@@ -10,4 +10,4 @@
 - Expanded the catalog and manifest to 21 beta skills.
 - Updated collection validation for current metadata and optional designed evaluation cases.
 - Added a documented public-repository and specification review.
-- No third-party skill packages were copied wholesale; the repository still has no selected license.
+- Added MIT licensing for skills, scripts, documentation, and examples while excluding the maintainer's branding assets. No third-party skill packages were copied wholesale.
