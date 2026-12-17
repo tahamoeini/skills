@@ -1,6 +1,6 @@
 # Skills
 
-This repository contains **23 independently installable beta skills**. Copy a complete selected folder into the directory supported by your agent; tool access and script policies vary.
+This repository contains **27 independently installable beta skills**. Copy a complete selected folder into the directory supported by your agent; tool access and script policies vary.
 
 ## Choose by task
 
@@ -9,6 +9,7 @@ This repository contains **23 independently installable beta skills**. Copy a co
 | A source list, an appraisal, or manuscript changes | [Discovery](research-resource-discovery/SKILL.md), [appraisal](evidence-synthesis-and-appraisal/SKILL.md), or [research-backed revision](research-to-document-enricher/SKILL.md), respectively |
 | A citation or bibliography audit | [Metadata verification](reference-record-verifier/SKILL.md), [citation matching](citation-consistency-auditor/SKILL.md), or [both in one workflow](reference-recovery-citation-auditor/SKILL.md) |
 | Document comparison, editing, or Word RTL repair | [Diff audit](document-diff-auditor/SKILL.md), [revision plus audit](document-revision-integrity-manager/SKILL.md), or [Persian and RTL formatting](persian-document-formatter-qa/SKILL.md) |
+| A payment product spec, research design audit, book review, or thesis-defense plan | [Payments](fintech-payments-product-specifier/SKILL.md), [research design](research-design-methodology-auditor/SKILL.md), [book review](book-manuscript-developmental-reviewer/SKILL.md), or [defense plan](thesis-defense-presentation-planner/SKILL.md) |
 | A batch operation | [Exact text replacement](safe-batch-text-replacement/SKILL.md), [file organization](safe-file-batch-organizer/SKILL.md), or [a mixed workflow](safe-batch-file-text-automator/SKILL.md) |
 | Help selecting and installing skills | [Project skill orchestrator](project-skill-orchestrator/SKILL.md) |
 
@@ -53,6 +54,17 @@ Use these when the work spans several stages and a joined output is useful. They
 | [ai-model-evaluation-troubleshooter](ai-model-evaluation-troubleshooter/SKILL.md) | Use when an AI model or pipeline is failing or regressing and you need to diagnose the cause and compare models or configurations under the same conditions. |
 | [workflow-failure-analysis](workflow-failure-analysis/SKILL.md) | Use when an observed incident crosses process steps, systems, teams, queues, or providers. Reconstruct the failing path and evaluate containment, recovery, and prevention. |
 | [project-skill-orchestrator](project-skill-orchestrator/SKILL.md) | Use when asked to find, install, or apply task-relevant skills from the Taha AI Skills repository or another specified registry inside the current project. |
+
+## Domain-focused skills
+
+These packages address specialized work where a generic document or research workflow would miss important domain constraints.
+
+| Skill | Purpose |
+|---|---|
+| [fintech-payments-product-specifier](fintech-payments-product-specifier/SKILL.md) | Define payment product behavior, transaction lifecycles, requirements, controls, recovery, and acceptance criteria without assuming provider or jurisdiction rules. |
+| [research-design-methodology-auditor](research-design-methodology-auditor/SKILL.md) | Audit alignment between a research problem, questions, theory, constructs, methods, evidence, analysis, and claims. |
+| [book-manuscript-developmental-reviewer](book-manuscript-developmental-reviewer/SKILL.md) | Diagnose book-level structure, argument or narrative, continuity, pacing, voice, audience fit, and revision priorities. |
+| [thesis-defense-presentation-planner](thesis-defense-presentation-planner/SKILL.md) | Map a thesis and its defense requirements into a traceable slide-by-slide plan, timing budget, and speaker outline. |
 
 ## Repository notes
 
