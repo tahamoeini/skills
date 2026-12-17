@@ -21,7 +21,6 @@ from lxml import etree
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 NS = {"w": W_NS}
 W = f"{{{W_NS}}}"
-XML_NS = "http://www.w3.org/XML/1998/namespace"
 MAX_COMPRESSED_BYTES = 100 * 1024 * 1024
 MAX_UNCOMPRESSED_BYTES = 500 * 1024 * 1024
 MAX_ZIP_ENTRIES = 5000
@@ -211,7 +210,10 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
 
         for table in tables:
             bidi_visual = table.find("w:tblPr/w:bidiVisual", NS)
-            direction = "rtl_visual" if _is_on(bidi_visual) else "ltr_or_unspecified"
+            if bidi_visual is None:
+                direction = "unspecified"
+            else:
+                direction = "rtl_visual" if _is_on(bidi_visual) else "ltr_visual_explicit"
             table_directions[direction] += 1
 
         for paragraph in paragraphs:
