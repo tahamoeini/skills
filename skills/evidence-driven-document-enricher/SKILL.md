@@ -3,7 +3,7 @@ name: evidence-driven-document-enricher
 description: Finds evidence gaps in an existing document, researches targeted questions, and integrates verified findings while preserving the document's argument and structure. Use when expanding reports, books, articles, proposals, or research manuscripts with additional sources and substantiated content.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -33,6 +33,10 @@ Improve an existing document by adding relevant, verifiable evidence exactly whe
 - Preservation rules and whether new sections may be added.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+Use [research-to-document-enricher](../research-to-document-enricher/SKILL.md) for a full discovery-to-revision lifecycle. For source discovery or appraisal as a distinct task, use [research-resource-discovery](../research-resource-discovery/SKILL.md) or [evidence-synthesis-and-appraisal](../evidence-synthesis-and-appraisal/SKILL.md).
 
 ## Workflow
 
