@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Validate and preview a JSON source-to-destination file move plan; never moves files."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+def inside(path, root):
+    return path == root or root in path.parents
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", required=True, type=Path, help="Authorized source/destination root.")
+    parser.add_argument("--plan", required=True, type=Path, help="JSON file containing {"moves":[{"src":"...","dst":"..."}]} using relative paths.")
+    args = parser.parse_args()
+    root = args.root.expanduser().resolve()
+    if not root.is_dir():
+        print("ERROR: root is not a directory", file=sys.stderr)
+        return 2
+    try:
+        payload = json.loads(args.plan.read_text(encoding="utf-8"))
+        moves = payload["moves"]
+        if not isinstance(moves, list):
+            raise ValueError("'moves' must be a list")
+    except Exception as exc:
+        print(f"ERROR: invalid plan: {exc}", file=sys.stderr)
+        return 2
+
+    sources, targets, issues = set(), set(), []
+    rows = []
+    for i, item in enumerate(moves, 1):
+        try:
+            src_rel, dst_rel = Path(item["src"]), Path(item["dst"])
+            if src_rel.is_absolute() or dst_rel.is_absolute() or ".." in src_rel.parts or ".." in dst_rel.parts:
+                raise ValueError("paths must be relative and cannot contain '..'")
+            src, dst = (root / src_rel).resolve(), (root / dst_rel).resolve()
+            if not inside(src, root) or not inside(dst, root):
+                raise ValueError("resolved path escapes authorized root")
+            if src.is_symlink() or dst.is_symlink():
+                raise ValueError("symlink source or destination is not allowed")
+            if not src.is_file():
+                raise ValueError("source is not an existing regular file")
+            if src in sources:
+                raise ValueError("source appears more than once")
+            if dst in targets:
+                raise ValueError("multiple sources target the same path")
+            sources.add(src)
+            targets.add(dst)
+            rows.append((src_rel.as_posix(), dst_rel.as_posix(), src, dst))
+        except Exception as exc:
+            issues.append(f"move {i}: {exc}")
+
+    for src_rel, dst_rel, src, dst in rows:
+        if dst.exists() and dst not in sources:
+            issues.append(f"target already exists outside the move set: {dst_rel}")
+    report = {
+        "root": str(root),
+        "move_count": len(rows),
+        "moves": [{"src": a, "dst": b} for a, b, _, _ in rows],
+        "issues": issues,
+        "valid": not issues and len(rows) == len(moves),
+        "applied": False
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report["valid"] else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())
