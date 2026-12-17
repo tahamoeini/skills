@@ -3,7 +3,7 @@ name: experience-to-skill-extractor
 description: Turns a person's repeatable work process into a portable, documented, testable AI Agent Skill. Use when someone has solved a difficult or recurring task and wants to extract the workflow, decision rules, edge cases, quality checks, templates, and reusable instructions into a publishable skill package.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -34,6 +34,10 @@ Help people convert practical experience into a reusable capability without copy
 - Publication target, compatibility needs, attribution, and license preference.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+For repository-wide design guidance, read the Agent Skills specification and this repository's contribution guidance; do not copy private workflows or credentials into public packages.
 
 ## Workflow
 
