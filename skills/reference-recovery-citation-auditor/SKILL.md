@@ -3,7 +3,7 @@ name: reference-recovery-citation-auditor
 description: Extracts, verifies, repairs, deduplicates, and formats bibliographic references while checking in-text citation consistency. Use when cleaning reference lists, repairing broken DOI or URL records, validating sources, or preparing citations in APA, IEEE, Chicago, MLA, and other specified styles.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -33,6 +33,10 @@ Make bibliographies more accurate and auditable by verifying metadata against au
 - Rules for handling non-English names, transliteration, institutional authors, and missing dates.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+For distinct stages, use [reference-record-verifier](../reference-record-verifier/SKILL.md) to verify metadata or [citation-consistency-auditor](../citation-consistency-auditor/SKILL.md) to reconcile citations and bibliography. Use [research-to-document-enricher](../research-to-document-enricher/SKILL.md) for evidence-backed manuscript revision.
 
 ## Workflow
 
