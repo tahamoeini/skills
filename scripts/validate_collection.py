@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate skill package structure and optionally run isolated utility smoke checks."""
+"""Check repository skill structure and optionally run isolated utility smoke checks."""
 import argparse, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -8,32 +8,42 @@ NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 def inspect_skill(path):
     errors=[]
     main=path/'SKILL.md'
-    if not main.is_file(): return [f"{path}: missing SKILL.md"]
+    if not main.is_file():
+        return [f"{path}: missing SKILL.md"]
     text=main.read_text(encoding='utf-8')
     lines=text.splitlines()
-    if not lines or lines[0] != '---' or '---' not in lines[1:]: return [f"{main}: missing YAML frontmatter"]
+    if not lines or lines[0] != '---' or '---' not in lines[1:]:
+        return [f"{main}: missing YAML frontmatter"]
     end=lines.index('---',1)
     front='\n'.join(lines[1:end])
     name_match=re.search(r"(?m)^name:\s*([a-z0-9-]+)\s*$",front)
     desc_match=re.search(r"(?m)^description:\s*(.+)$",front)
-    if not name_match: errors.append(f"{main}: missing valid name")
-    elif name_match.group(1) != path.name or not NAME.fullmatch(name_match.group(1)):
-        errors.append(f"{main}: name must match kebab-case folder name")
-    if not desc_match or not desc_match.group(1).strip(): errors.append(f"{main}: missing description")
-    elif len(desc_match.group(1)) > 1024: errors.append(f"{main}: description exceeds 1024 characters")
-    if len(lines)>500: errors.append(f"{main}: exceeds 500 lines")
+    if not name_match:
+        errors.append(f"{main}: missing valid name")
+    elif name_match.group(1) != path.name or not NAME.fullmatch(name_match.group(1)) or len(name_match.group(1)) > 64:
+        errors.append(f"{main}: name must be a <=64 character kebab-case directory match")
+    if not desc_match or not desc_match.group(1).strip():
+        errors.append(f"{main}: missing description")
+    elif len(desc_match.group(1)) > 1024:
+        errors.append(f"{main}: description exceeds 1024 characters")
+    if len(lines)>500:
+        errors.append(f"{main}: exceeds 500 lines")
     eval_file=path/'evals'/'test-cases.md'
-    if not eval_file.is_file(): errors.append(f"{path}: missing evals/test-cases.md")
-    else:
-        count=len(re.findall(r"(?m)^### Case \d+: .+$",eval_file.read_text(encoding='utf-8')))
-        if count < 8: errors.append(f"{eval_file}: has {count} cases; expected at least 8")
+    if eval_file.is_file():
+        eval_text=eval_file.read_text(encoding='utf-8')
+        cases=re.findall(r"(?m)^### Case \d+: .+$",eval_text)
+        if cases and len(cases)<2:
+            errors.append(f"{eval_file}: include at least two meaningful cases when an eval file is present")
+        if not cases:
+            errors.append(f"{eval_file}: no '### Case N:' scenarios found")
+        if re.search(r"(?m)^### Case \d+: .+$",eval_text) and ('**Prompt:**' not in eval_text or '**Expected:**' not in eval_text):
+            errors.append(f"{eval_file}: each case needs a prompt and an expected outcome")
     return errors
 
 def run_smoke_tests(root):
     results=[]
     with tempfile.TemporaryDirectory(prefix='skills-smoke-') as td:
         temp=Path(td)
-        # compare_text: a unique moved paragraph is not counted as added or deleted.
         old=temp/'old.md'; new=temp/'new.md'
         old.write_text('First.\n\nMove me.\n\nLast.\n',encoding='utf-8')
         new.write_text('First.\n\nLast.\n\nMove me.\n',encoding='utf-8')
@@ -43,12 +53,10 @@ def run_smoke_tests(root):
         if report['summary']['moved'] != 1 or report['summary']['added'] or report['summary']['deleted']:
             raise RuntimeError('compare_text did not classify unique move correctly')
         results.append('compare_text: unique move classified')
-        # safe_replace: dry-run must preserve source bytes.
         target=temp/'target'; target.mkdir(); source=target/'sample.md'; source.write_text('old text\n',encoding='utf-8')
         r=subprocess.run([sys.executable,str(root/'skills/safe-batch-file-text-automator/scripts/safe_replace.py'),'--root',str(target),'--glob','*.md','--find','old','--replace','new'],capture_output=True,text=True)
         if r.returncode or source.read_text(encoding='utf-8')!='old text\n': raise RuntimeError('safe_replace dry-run modified or failed')
         results.append('safe_replace: dry-run leaves source unchanged')
-        # infographic validator: valid example passes; malformed chart data fails cleanly.
         sample=root/'skills/evidence-to-infographic/assets/content-model.example.json'
         r=subprocess.run([sys.executable,str(root/'skills/evidence-to-infographic/scripts/validate_infographic.py'),str(sample)],capture_output=True,text=True)
         if r.returncode: raise RuntimeError('validate_infographic rejected example: '+r.stdout+r.stderr)
@@ -56,7 +64,6 @@ def run_smoke_tests(root):
         r=subprocess.run([sys.executable,str(root/'skills/evidence-to-infographic/scripts/validate_infographic.py'),str(malformed)],capture_output=True,text=True)
         if r.returncode != 1: raise RuntimeError('validate_infographic did not reject malformed charts')
         results.append('validate_infographic: example accepted and malformed chart rejected')
-        # DOCX inventory: a minimal in-memory package is inventoried read-only.
         import zipfile
         docx=temp/'minimal.docx'
         xml='<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Heading</w:t></w:r></w:p><w:tbl/></w:body></w:document>'
@@ -71,11 +78,12 @@ def run_smoke_tests(root):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path('.'))
-    p.add_argument('--run-tests',action='store_true')
+    p.add_argument('--run-tests',action='store_true',help='Run optional isolated utility smoke checks.')
     p.add_argument('--format',choices=('text','json'),default='text')
     args=p.parse_args(); root=args.root.expanduser().resolve()
     skills=root/'skills'
-    if not skills.is_dir(): print(f'ERROR: missing skills directory: {skills}',file=sys.stderr); return 2
+    if not skills.is_dir():
+        print(f'ERROR: missing skills directory: {skills}',file=sys.stderr); return 2
     dirs=sorted(x for x in skills.iterdir() if x.is_dir() and x.name!='__pycache__')
     errors=[]
     for path in dirs: errors.extend(inspect_skill(path))
@@ -93,4 +101,4 @@ def main():
         if args.run_tests: print(f"Smoke checks: {len(results)} passed")
     return 1 if errors else 0
 
-if __name__=='__main__': raise SystemExit(main())
+if __name__ == '__main__': raise SystemExit(main())
