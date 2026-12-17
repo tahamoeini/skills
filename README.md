@@ -2,7 +2,7 @@
 
 **A public collection of practical, portable AI skills.**
 
-The repository contains **22 independently installable beta skills** for research, evidence appraisal, writing, documents, workflow analysis, AI evaluation, visual communication, safe file operations, and project skill orchestration.
+The repository contains **23 independently installable beta skills** for research, evidence appraisal, writing, documents, RTL document formatting, workflow analysis, AI evaluation, visual communication, safe file operations, and project skill orchestration.
 
 > **TAHA GENERATED** — authored and maintained by Taha. AI assistance may be used; each package's status and evaluation limits are documented.
 

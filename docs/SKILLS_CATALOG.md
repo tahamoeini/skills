@@ -1,6 +1,6 @@
 # Skills catalog
 
-The repository currently contains 21 independently installable skill packages under skills/{skill-id}/. Each package has its own entry point and supporting material. Package maturity and validation limits are documented in the package itself.
+The repository currently contains 23 independently installable skill packages under skills/{skill-id}/. Each package has its own entry point and supporting material. Package maturity and validation limits are documented in the package itself.
 
 | Skill ID | Display name | Purpose / status |
 |---|---|---|
@@ -12,6 +12,7 @@ The repository currently contains 21 independently installable skill packages un
 | evidence-to-infographic | Evidence-to-Infographic | Evidence-grounded infographic planning and validation; package present, beta 0.2.0. |
 | experience-to-skill-extractor | Experience-to-Skill Extractor | Extraction and packaging of reusable AI skills; package present, beta 0.2.0. |
 | long-document-integrity-editor | Long-Document Integrity Editor | Long-document editing and structural integrity; package present, beta 0.2.0. |
+| persian-document-formatter-qa | Persian Document Formatter & QA | Persian/Arabic and mixed RTL/LTR DOCX formatting; read-only Unicode/structure audit, Word VBA helpers, and QA guidance; package present, beta 0.1.0. |
 | reference-recovery-citation-auditor | Reference Recovery & Citation Auditor | Bibliographic verification, repair, deduplication, and citation reconciliation; package present, beta 0.2.0. |
 | safe-batch-file-text-automator | Safe Batch File & Text Automator | Safe, reversible batch file and text operations; package present, beta 0.2.0. |
 | research-resource-discovery | Atlas Research — Research Resource Discovery & Intelligence | Broad discovery across 96 curated scholarly, open-access, book, business, policy, technical, patent, dataset, and regional sources; seven public API adapters; provenance, access, version, and verification workflows; package present, beta 0.3.0. |
@@ -25,6 +26,7 @@ The repository currently contains 21 independently installable skill packages un
 | evidence-to-visual-publication | Evidence-to-Visual Publication | Evidence-grounded infographic and visual explainer production; package present, beta 0.2.0. |
 | ai-model-evaluation-troubleshooter | AI Model Evaluation Troubleshooter | AI model benchmarking and workflow/runtime diagnosis; package present, beta 0.2.0. |
 | workflow-failure-analysis | Workflow Failure Analysis | Evidence-led workflow failure analysis and recovery; package present, beta 0.2.0. |
+| project-skill-orchestrator | Project Skill Orchestrator | Discovers, selects, installs, and applies task-relevant repository skills in a project; package present, beta 0.1.0. |
 
 See [skills/README.md](../skills/README.md) for activation descriptions, [MANIFEST.csv](../skills/MANIFEST.csv) for versions and entry points, and [repository structure](REPOSITORY_STRUCTURE.md) for package conventions.
 
