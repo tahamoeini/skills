@@ -34,7 +34,8 @@ Keep the activation description specific. Put the main repeatable workflow in `S
 
 ## Specification links
 
-- Open Agent Skills specification: https://openagentskills.dev/docs/specification
-- Microsoft Agent Skills format guide: https://github.com/microsoft/skills/blob/main/.github/docs/skills.md
+- Open Agent Skills specification: https://agentskills.io/specification
+- Authoring guidance: https://agentskills.io/skill-creation/best-practices
+- Trigger descriptions: https://agentskills.io/skill-creation/optimizing-descriptions
 
 The format defines the package structure; it does not guarantee that every agent supports every optional field, script language, or tool integration.

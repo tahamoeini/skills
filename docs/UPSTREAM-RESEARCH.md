@@ -23,3 +23,9 @@ Reviewed on 17 December 2026. This is a sample of public skill repositories and 
 ## Design limits
 
 The public skill landscape changes continuously; this review only samples the sources above. External APIs, datasets, access policies, and rate limits may change. The repository does not claim exhaustive search coverage, production validation, or compatibility with every agent host. No third-party skill package was copied wholesale. The collection uses MIT for skills/scripts/docs and reserves the maintainer-provided branding assets; see [LICENSING-STATUS](LICENSING-STATUS.md).
+
+## Follow-up usability audit
+
+- The [Agent Skills authoring guide](https://agentskills.io/skill-creation/best-practices) recommends focused procedures, concrete defaults, reusable scripts for deterministic work, and references that are loaded only when relevant.
+- The [description guide](https://agentskills.io/skill-creation/optimizing-descriptions) recommends describing user intent directly and evaluating both matches and near misses. This pass updated the trigger text and checked descriptions against neighboring package scope.
+- Community discussions on [catalog size and overlapping triggers](https://www.reddit.com/r/claudeskills/comments/1yi9dxk/whats_the_practical_limit_to_the_number_of_skills/) and [description specificity](https://www.reddit.com/r/ClaudeCode/comments/1qwg1x7/deep_dive_why_your_claude_code_skills_activate_20/) informed the task guide and the narrower activation language. These reports describe individual setups. This collection follows the official naming and metadata specification and makes no activation-rate claim.

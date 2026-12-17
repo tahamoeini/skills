@@ -1,14 +1,18 @@
 ---
 name: research-to-document-enricher
-description: Runs a complete evidence-to-document workflow: scoped source discovery, appraisal, reference verification, citation reconciliation, and controlled manuscript enrichment. Use when a report or manuscript needs research-backed expansion from question through edited text.
+description: "Use when a report or manuscript needs an end-to-end research-backed revision, including source discovery, appraisal, verified references, citation reconciliation, and edits."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.0"
+  version: "0.2.1"
   maturity: beta
 ---
 
 # Research To Document Enricher
+
+## Start here
+
+Link each change to its source and locator in a claim ledger. Use the original document as a baseline for review. Choose the narrower document enricher for targeted evidence gaps when the full lifecycle is out of scope.
 
 ## Mission
 
@@ -63,13 +67,6 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Do not claim a search was exhaustive, a source was verified, a file was changed, or a test was run unless that happened.
 - Protect originals; disclose assumptions, tool limitations, and meaningful uncertainty.
 - Use only capabilities and commands actually available. Explain alternatives when a needed parser, API, or renderer is unavailable.
-
-## Tool and environment adaptability
-
-- Prefer deterministic scripts for repeatable transformations, parsing, validation, and comparisons; prefer explicit reasoning for ambiguous judgments.
-- Inspect bundled scripts and their help before use. Review dependencies and file scope before running them.
-- Use dry-run, bounded paths, backups, and rollback for operations that modify files.
-- If the agent platform cannot perform an action, return a portable checklist, template, or command that the user can review.
 
 ## Supporting resources
 

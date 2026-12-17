@@ -60,6 +60,6 @@ The macros do not disable Track Changes, remove protection, or alter macro secur
 
 ## Package status
 
-Version `0.1.0`, beta. The included audit script has unit tests. VBA helpers are supplied as editable source and should be tested in a disposable copy with the target Word version before operational use.
+Version `0.1.1`, beta. The included audit script has unit tests. VBA helpers are supplied as editable source and should be tested in a disposable copy with the target Word version before operational use.
 
 **TAHA GENERATED** — authored and maintained by Taha. Licensed under MIT; see the repository license.

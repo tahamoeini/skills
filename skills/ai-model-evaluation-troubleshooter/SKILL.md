@@ -1,14 +1,18 @@
 ---
 name: ai-model-evaluation-troubleshooter
-description: Combines task-specific AI model/workflow benchmarking with evidence-led fault diagnosis when models fail, regress, or behave inconsistently. Use when selecting a model or debugging model/runtime quality under real task and deployment constraints.
+description: "Use when an AI model or pipeline is failing or regressing and you need to diagnose the cause and compare models or configurations under the same conditions."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.0"
+  version: "0.2.1"
   maturity: beta
 ---
 
 # Ai Model Evaluation Troubleshooter
+
+## Start here
+
+Compare a known-good run with a failing run using the same inputs. Hold model, retrieval, prompt, and runtime constant except for the factor being isolated. For model selection without a fault investigation, choose `ai-model-workflow-benchmark-selector` if installed.
 
 ## Mission
 
@@ -61,13 +65,6 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Do not claim a search was exhaustive, a source was verified, a file was changed, or a test was run unless that happened.
 - Protect originals; disclose assumptions, tool limitations, and meaningful uncertainty.
 - Use only capabilities and commands actually available. Explain alternatives when a needed parser, API, or renderer is unavailable.
-
-## Tool and environment adaptability
-
-- Prefer deterministic scripts for repeatable transformations, parsing, validation, and comparisons; prefer explicit reasoning for ambiguous judgments.
-- Inspect bundled scripts and their help before use. Review dependencies and file scope before running them.
-- Use dry-run, bounded paths, backups, and rollback for operations that modify files.
-- If the agent platform cannot perform an action, return a portable checklist, template, or command that the user can review.
 
 ## Supporting resources
 

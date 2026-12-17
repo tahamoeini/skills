@@ -1,14 +1,18 @@
 ---
 name: safe-file-batch-organizer
-description: Plans and safely applies bulk file renames, moves, folder organization, and archive extraction with collision detection, dry runs, backups, and containment checks. Use when restructuring many files or directories.
+description: "Use to plan bulk file renames, moves, grouping, or controlled extraction. Preview destination paths, collisions, and file boundaries before taking action."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.0"
+  version: "0.2.1"
   maturity: beta
 ---
 
 # Safe File Batch Organizer
+
+## Start here
+
+Prepare a source-to-destination plan and validate it before moving anything. The bundled helper previews regular-file moves. Archive extraction and applying a plan require separate file tooling.
 
 ## Mission
 
@@ -72,14 +76,7 @@ Plan format:
 {"moves":[{"src":"incoming/report.txt","dst":"archive/2026/report.txt"}]}
 ```
 
-The helper rejects traversal, symlink path components, duplicate targets (including case-folded collisions), missing sources, and existing targets outside the move set. It is a preview validator, not a transaction manager.
-
-## Tool and environment adaptability
-
-- Prefer deterministic scripts for repeatable transformations, parsing, validation, and comparisons; prefer explicit reasoning for ambiguous judgments.
-- Inspect bundled scripts and their help before use. Review dependencies and file scope before running them.
-- Use dry-run, bounded paths, backups, and rollback for operations that modify files.
-- If the agent platform cannot perform an action, return a portable checklist, template, or command that the user can review.
+The helper rejects traversal, symlink path components, duplicate targets (including case-folded collisions), missing sources, and existing targets outside the move set. It rejects cycles and paths blocked by a file. For a chain such as A → B → C, plan the order from the free destination backward. The validator previews the mapping and leaves execution to file tooling.
 
 ## Supporting resources
 

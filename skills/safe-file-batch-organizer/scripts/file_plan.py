@@ -61,9 +61,28 @@ def main():
         except Exception as exc:
             issues.append(f"move {i}: {exc}")
 
+    dependencies = {}
     for src_rel, dst_rel, src, dst in rows:
-        if dst.exists() and dst not in sources:
+        if src == dst:
+            issues.append(f"source and target are identical: {src_rel}")
+        elif dst in sources:
+            dependencies[src] = dst
+        elif dst.exists():
             issues.append(f"target already exists outside the move set: {dst_rel}")
+        if any(parent.exists() and not parent.is_dir() for parent in dst.parents if inside(parent, root)):
+            issues.append(f"target parent is a file: {dst_rel}")
+
+    checked = set()
+    for source in dependencies:
+        chain = set()
+        current = source
+        while current in dependencies and current not in checked:
+            if current in chain:
+                issues.append(f"move cycle requires staging: {current.relative_to(root)}")
+                break
+            chain.add(current)
+            current = dependencies[current]
+        checked.update(chain)
     report = {
         "root": str(root),
         "move_count": len(rows),

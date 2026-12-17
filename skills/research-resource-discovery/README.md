@@ -81,6 +81,7 @@ research-resource-discovery/
 │   ├── source-registry-guide.md
 │   ├── api-integration.md
 │   ├── search-methodology.md
+│   ├── search-workflow.md
 │   ├── verification-and-access.md
 │   └── systematic-search-reporting.md
 ├── scripts/

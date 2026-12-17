@@ -1,14 +1,18 @@
 ---
 name: safe-batch-text-replacement
-description: Plans and performs bounded multi-file text replacements with encoding checks, dry-run diffs, backups, and rollback guidance. Use for exact text edits in text files; do not use for binary documents or general file organization.
+description: "Use to preview and apply exact, case-sensitive replacements across multiple UTF-8 text files, with scoped globs, backups, and change counts."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.0"
+  version: "0.2.1"
   maturity: beta
 ---
 
 # Safe Batch Text Replacement
+
+## Start here
+
+Preview first and read the counts. On apply use an external backup directory and report applied, skipped, and failed files separately. Use a format-aware tool for Office files.
 
 ## Mission
 
@@ -26,8 +30,8 @@ Make predictable text-only bulk edits while proving the intended files and chang
 
 ## Required inputs
 
-- Root directory, include/exclude globs, exact replacement rules; regex rules are not supported by the bundled helper, encoding expectations, and apply/dry-run intent.
-- Collision, backup, newline, case-sensitivity, and regex policy.
+- Root directory, inclusion pattern, exact text to find, and replacement text.
+- Encoding expectations, preview or apply intent, and an external backup location for apply. The helper uses a case-sensitive match.
 
 If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
 
@@ -60,13 +64,6 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Do not claim a search was exhaustive, a source was verified, a file was changed, or a test was run unless that happened.
 - Protect originals; disclose assumptions, tool limitations, and meaningful uncertainty.
 - Use only capabilities and commands actually available. Explain alternatives when a needed parser, API, or renderer is unavailable.
-
-## Tool and environment adaptability
-
-- Prefer deterministic scripts for repeatable transformations, parsing, validation, and comparisons; prefer explicit reasoning for ambiguous judgments.
-- Inspect bundled scripts and their help before use. Review dependencies and file scope before running them.
-- Use dry-run, bounded paths, backups, and rollback for operations that modify files.
-- If the agent platform cannot perform an action, return a portable checklist, template, or command that the user can review.
 
 ## Bundled helper
 

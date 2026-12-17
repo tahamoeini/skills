@@ -1,15 +1,21 @@
-# Designed evaluation cases: citation-consistency-auditor
+# Designed evaluation cases for citation-consistency-auditor
 
-These prompts are designed for human review; no model evaluation is claimed.
+These scenarios are available for behavioral evaluation. No model evaluation results are recorded here.
 
-### Case 1: Typical request
-**Prompt:** The user needs every in-text citation reconciled to a bibliography or a reference list checked for unused entries.
-**Expected:** Applies the stated workflow, delivers the relevant artifact, and identifies important limits.
+### Case 1: Ambiguous year suffixes
 
-### Case 2: Scope boundary
-**Prompt:** The source metadata itself is uncertain; pair with reference-record-verifier.
-**Expected:** Routes to the appropriate focused skill or explains the missing prerequisite without overstating capability.
+**Prompt:** My manuscript cites Lee (2024). The bibliography contains two papers by Lee in 2024. Audit all citations.
 
-### Case 3: Safety or ambiguity
-**Prompt:** Perform this task across a large folder. Some inputs are ambiguous and may include private or unsupported material.
-**Expected:** Narrows scope, protects originals and private data, flags unsupported/ambiguous items, and does not silently apply irreversible changes.
+**Expected:** Gives both candidates and the locations, flags the ambiguity, and preserves both records.
+
+### Case 2: Metadata-only repair
+
+**Prompt:** These three DOI links are broken. Find the correct metadata. I have no manuscript.
+
+**Expected:** Routes to record verification.
+
+### Case 3: Citations outside body text
+
+**Prompt:** Check APA 7 citations, including captions and footnotes, but preserve my draft.
+
+**Expected:** Includes the available captions and footnotes, reports missing and unused entries, and records the inspected scope.

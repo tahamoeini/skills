@@ -1,14 +1,18 @@
 ---
 name: reference-record-verifier
-description: Verifies bibliographic metadata against publisher, DOI registry, official repository, or institutional records and produces a correction ledger. Use when references may have broken DOIs, incomplete fields, duplicate records, or uncertain publication status.
+description: "Use to verify or repair bibliographic identity and metadata, including broken DOIs, missing fields, editions, duplicate candidates, corrections, and publication status."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.0"
+  version: "0.2.1"
   maturity: beta
 ---
 
 # Reference Record Verifier
+
+## Start here
+
+For each record, compare the resolving DOI with title, author, and version at the authoritative source. Keep a field-level correction ledger, and retain unresolved rows.
 
 ## Mission
 
@@ -62,13 +66,6 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Do not claim a search was exhaustive, a source was verified, a file was changed, or a test was run unless that happened.
 - Protect originals; disclose assumptions, tool limitations, and meaningful uncertainty.
 - Use only capabilities and commands actually available. Explain alternatives when a needed parser, API, or renderer is unavailable.
-
-## Tool and environment adaptability
-
-- Prefer deterministic scripts for repeatable transformations, parsing, validation, and comparisons; prefer explicit reasoning for ambiguous judgments.
-- Inspect bundled scripts and their help before use. Review dependencies and file scope before running them.
-- Use dry-run, bounded paths, backups, and rollback for operations that modify files.
-- If the agent platform cannot perform an action, return a portable checklist, template, or command that the user can review.
 
 ## Supporting resources
 
