@@ -80,7 +80,7 @@ Choose a mode from the user's request; do not force a form.
 
 ### 2. Build a source plan
 
-Consult the source-registry.json and source-registry-guide.md references as a starting point, not a closed list.
+Consult the source-registry.json and source-registry-guide.md references as a starting point, not a closed list. Actively look for relevant directories missing from the registry, especially subject-specific indexes, repository registries, national catalogs, grey-literature collections, and regional-language databases. Search for the directory itself, inspect its official scope and access terms, and record it as a candidate before relying on it.
 
 Select sources based on the topic and resource type:
 

@@ -43,6 +43,21 @@ The JSON registry is a discovery map, not a promise that every listed source is 
 7. Treat multiple interfaces over the same underlying corpus as correlated coverage, not fully independent evidence.
 8. Record why a source was not queried: unavailable, restricted, irrelevant, redundant, or outside scope.
 
+## How to discover additional directories
+
+Do not stop at the seeded registry. For each important topic, use available web search and specialist sources to discover additional directories. Useful discovery query patterns include:
+
+- subject-specific bibliographic databases for [discipline or topic]
+- open access repositories and thesis repositories in [country or language]
+- grey literature databases for [sector or policy area]
+- research data repository registries for [discipline]
+- national library catalogs and university repository networks in [region]
+- patent, standards, clinical-trial, grant, and company-record databases for [domain]
+
+Check repository registries such as OpenDOAR, ROAR, and re3data; open-access journal/book directories such as DOAJ and DOAB; and specialist registries such as FAIRsharing where relevant. These are themselves discovery sources that lead to additional repositories and databases.
+
+For every newly found source, verify the official domain, coverage, record types, geographic/language scope, search interface, API or export availability, authentication, rate limits, license, and terms. Add unverified candidates to the working search plan with status candidate; do not silently promote them to a tested integration. Persistent changes to a shared registry should follow the user's repository or project instructions.
+
 ## Search-engine and automation boundaries
 
 The agent may use its native search engine(s), browser, research mode, and authorized connectors. If the environment exposes more than one independent search engine, use more than one for exhaustive discovery and record which engines were actually queried.

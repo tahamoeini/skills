@@ -1360,6 +1360,185 @@
       "notes": "Most detailed research is licensed; check access and methodology.",
       "api_docs": null,
       "status": "candidate"
+    },
+    {
+      "id": "re3data",
+      "name": "re3data Registry of Research Data Repositories",
+      "category": "repository-directory",
+      "url": "https://www.re3data.org/",
+      "access": "public",
+      "automation": "directory_search",
+      "resource_types": [
+        "research data repositories",
+        "disciplinary repositories"
+      ],
+      "notes": "Global registry for discovering research data repositories; inspect each repository's access and terms.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "fairsharing",
+      "name": "FAIRsharing",
+      "category": "research-infrastructure-registry",
+      "url": "https://fairsharing.org/",
+      "access": "public",
+      "automation": "directory_search_api_verify",
+      "resource_types": [
+        "databases",
+        "data standards",
+        "policies",
+        "repositories"
+      ],
+      "notes": "Curated registry of standards, databases, and data policies; useful for domain-specific data infrastructure discovery.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "clinicaltrials-gov",
+      "name": "ClinicalTrials.gov",
+      "category": "clinical-trial-registry",
+      "url": "https://clinicaltrials.gov/",
+      "access": "public",
+      "automation": "public_api",
+      "resource_types": [
+        "clinical trial registrations",
+        "study results",
+        "protocol records"
+      ],
+      "notes": "Official US trial registry with a public API; trial registration is not equivalent to peer-reviewed publication.",
+      "api_docs": "https://clinicaltrials.gov/data-api/about-api",
+      "status": "candidate"
+    },
+    {
+      "id": "who-ictrp",
+      "name": "WHO International Clinical Trials Registry Platform",
+      "category": "clinical-trial-registry",
+      "url": "https://trialsearch.who.int/",
+      "access": "public",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "clinical trial registrations",
+        "international trial records"
+      ],
+      "notes": "Global trial-registry search portal; useful for unpublished, ongoing, and registered studies. Verify current search/export access.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "econbiz",
+      "name": "EconBiz",
+      "category": "subject-index",
+      "url": "https://www.econbiz.de/",
+      "access": "public",
+      "automation": "manual_or_native_browser",
+      "resource_types": [
+        "economics literature",
+        "business literature",
+        "working papers",
+        "books"
+      ],
+      "notes": "Economics and business search portal; use as an additional discovery channel and verify records at publisher/repository.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "dblp",
+      "name": "DBLP Computer Science Bibliography",
+      "category": "subject-index",
+      "url": "https://dblp.org/",
+      "access": "public",
+      "automation": "public_search_api_verify",
+      "resource_types": [
+        "computer science articles",
+        "conference proceedings",
+        "authors",
+        "venues"
+      ],
+      "notes": "Curated computer-science bibliography; useful for venue and author discovery, not full-text access.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "acm-digital-library",
+      "name": "ACM Digital Library",
+      "category": "subject-index",
+      "url": "https://dl.acm.org/",
+      "access": "institutional_or_subscription",
+      "automation": "licensed_platform",
+      "resource_types": [
+        "computer science articles",
+        "conference papers",
+        "proceedings"
+      ],
+      "notes": "Important computing literature source; abstracts and metadata may be discoverable while full text may require subscription.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "ieee-xplore",
+      "name": "IEEE Xplore",
+      "category": "subject-index",
+      "url": "https://ieeexplore.ieee.org/",
+      "access": "institutional_or_subscription",
+      "automation": "licensed_platform",
+      "resource_types": [
+        "engineering articles",
+        "conference papers",
+        "standards"
+      ],
+      "notes": "Important engineering and technology literature source; use authorized institutional access for licensed content.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "jstor",
+      "name": "JSTOR",
+      "category": "scholarly-library",
+      "url": "https://www.jstor.org/",
+      "access": "mixed",
+      "automation": "manual_or_institutional",
+      "resource_types": [
+        "journal articles",
+        "books",
+        "primary sources"
+      ],
+      "notes": "Humanities and social-science archive; free and licensed access vary by title, institution, and user.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "world-bank-ok",
+      "name": "World Bank Open Knowledge Repository",
+      "category": "institutional-repository",
+      "url": "https://openknowledge.worldbank.org/",
+      "access": "public",
+      "automation": "repository_search",
+      "resource_types": [
+        "World Bank research",
+        "policy reports",
+        "working papers",
+        "books"
+      ],
+      "notes": "Official repository for World Bank publications; verify document date, series, and methodology.",
+      "api_docs": null,
+      "status": "candidate"
+    },
+    {
+      "id": "un-ilibrary",
+      "name": "United Nations iLibrary",
+      "category": "institutional-library",
+      "url": "https://www.un-ilibrary.org/",
+      "access": "mixed",
+      "automation": "manual_or_subscription_by_item",
+      "resource_types": [
+        "UN books",
+        "reports",
+        "journals",
+        "statistics"
+      ],
+      "notes": "UN publication platform; access and full text vary by title and institution.",
+      "api_docs": null,
+      "status": "candidate"
     }
   ]
 }
