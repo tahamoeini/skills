@@ -1,6 +1,7 @@
 ---
 name: ai-model-evaluation-troubleshooter
 description: Combines task-specific AI model/workflow benchmarking with evidence-led fault diagnosis when models fail, regress, or behave inconsistently. Use when selecting a model or debugging model/runtime quality under real task and deployment constraints.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
