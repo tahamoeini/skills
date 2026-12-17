@@ -25,7 +25,7 @@ Focused companion skills and integrated workflows preserve their original skills
 - Examples and workflows are written for general use; private records, personal identifiers, employer material, and local-machine paths are not part of the skill content.
 - Scripts use conservative defaults where applicable. Review their scope and output before applying changes.
 - Beta status does not imply production validation or compatibility with every agent platform.
-- No open-source license is selected. See [licensing status](docs/LICENSING-STATUS.md).
+- Skills, scripts, documentation, and examples are MIT licensed; the [branding assets](branding/README.md) are excluded. See [licensing status](docs/LICENSING-STATUS.md).
 
 Read [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), [repository structure](docs/REPOSITORY_STRUCTURE.md), and the [upstream review](docs/UPSTREAM-RESEARCH.md).
 
