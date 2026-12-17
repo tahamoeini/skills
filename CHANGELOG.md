@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.2.0 — 2026-12-17
+
+- Upgraded the original ten skills with explicit scope boundaries and routing guidance.
+- Added eleven focused and integrated skills, preserving the original packages.
+- Added a source map for accessible academic and business resource discovery.
+- Added a dry-run text replacement helper and a move-plan validator with documented limits.
+- Replaced the fixed eight-scenario contribution requirement with a practical, skill-specific 2–5 case recommendation.
+- Expanded the catalog and manifest to 21 beta skills.
+- Updated collection validation for current metadata and optional designed evaluation cases.
+- Added a documented public-repository and specification review.
+- No third-party skill packages were copied wholesale; the repository still has no selected license.
