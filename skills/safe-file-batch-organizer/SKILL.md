@@ -61,6 +61,18 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Protect originals; disclose assumptions, tool limitations, and meaningful uncertainty.
 - Use only capabilities and commands actually available. Explain alternatives when a needed parser, API, or renderer is unavailable.
 
+## Bundled helper
+
+`python scripts/file_plan.py --root <authorized-root> --plan <plan.json>` validates and prints a proposed relative-path move plan. It never moves files. Review its output and perform approved moves with a suitable file manager or separately reviewed script; do not treat a valid plan as authorization to overwrite or delete.
+
+Plan format:
+
+```json
+{"moves":[{"src":"incoming/report.txt","dst":"archive/2026/report.txt"}]}
+```
+
+The helper rejects traversal, symlinks, duplicate targets, missing sources, and existing targets outside the move set. It is a preview validator, not a transaction manager.
+
 ## Tool and environment adaptability
 
 - Prefer deterministic scripts for repeatable transformations, parsing, validation, and comparisons; prefer explicit reasoning for ambiguous judgments.
