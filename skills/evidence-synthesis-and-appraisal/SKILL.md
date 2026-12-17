@@ -1,6 +1,7 @@
 ---
 name: evidence-synthesis-and-appraisal
 description: Appraises and synthesizes retrieved research and primary sources into a traceable evidence matrix, separating study findings from interpretation and uncertainty. Use when comparing studies, assessing support or contradiction, or preparing a defensible evidence summary.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
