@@ -3,7 +3,7 @@ name: long-document-integrity-editor
 description: Edits, restructures, and formats long reports, books, manuals, and manuscripts while preserving meaning, structure, and traceability. Use when revising lengthy DOCX, Markdown, or other supported documents, standardizing styles, repairing heading hierarchies, or preparing a publication-ready copy.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -34,6 +34,10 @@ Improve a long document without silently deleting substantive content, breaking 
 - Known exclusions, such as folders or drafts not to use.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+Use [document-revision-integrity-manager](../document-revision-integrity-manager/SKILL.md) when a long-document edit also requires a full before/after audit and change ledger.
 
 ## Workflow
 
