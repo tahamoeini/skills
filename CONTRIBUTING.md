@@ -3,19 +3,24 @@
 Contributions should improve practical utility, safety, clarity, or testability without introducing private information.
 
 ## Add or update a skill
-1. Create or update `skills/<kebab-case-id>/SKILL.md`.
-2. Follow the current [Agent Skills specification](https://agentskills.io/specification).
-3. Keep the skill self-contained; add references, scripts, assets, templates, and evals only when useful.
-4. Include prerequisites, activation criteria, inputs, outputs, workflow, failure handling, and safety boundaries.
-5. Add at least eight meaningful behavioral scenarios with expected outcomes. Mark scenarios as designed, manually tested, or model-evaluated accurately.
-6. Run collection validation and the skill's own tests.
-7. Complete the privacy and metadata review before opening a pull request.
+
+1. Create or update `skills/<kebab-case-id>/SKILL.md` and follow the current [Agent Skills specification](https://agentskills.io/specification). The frontmatter `name` must match the directory; the description must say what the skill does and when it should activate.
+2. Keep the skill self-contained and use progressive disclosure: keep the main workflow concise; add references, templates, examples, or scripts only when they materially help.
+3. State prerequisites, inputs, outputs, activation boundaries, workflow, failure handling, and safety requirements. Describe actual tool access; never invent agent APIs or assume network availability.
+4. Add code when a task has a repeatable, deterministic operation that benefits from reliable execution (for example parsing, validation, comparison, or bounded batch changes). Prefer reviewable scripts with explicit inputs, safe defaults, dry-run, bounded paths, collision handling, clear errors, and recovery guidance. Include usage examples, dependencies, and limits. Do not add code for a judgment step that is better handled explicitly.
+5. Include 2–5 meaningful evaluation scenarios when useful. Favor realistic trigger, boundary/non-trigger, ambiguity, and failure cases; use fewer when appropriate. Distinguish designed scenarios from manual or model evaluation. Do not claim a scenario passed unless the evaluation was actually performed.
+6. Keep skills original or use material with compatible, documented rights. Learn from public repositories, but do not copy packages wholesale or remove their attribution/license. Link upstream inspiration when it materially informs the design.
+7. Review privacy and security before publication: remove credentials, personal contact data, private records, employer or client details, local machine paths, internal names, and non-public examples. Replace them with generic, synthetic examples. Review code for unsafe path handling and unintended network access.
+8. Update `skills/MANIFEST.csv` and `skills/README.md`; run `python scripts/validate_collection.py` and any relevant skill checks, then report commands and actual results.
 
 ## Pull requests
-Explain the user problem, behavior change, compatibility impact, test commands, actual results, and known limitations. Never claim a test passed unless it was run.
+
+Explain the user problem, behavior change, compatibility impact, required tools/dependencies, test commands, actual results, privacy review, and known limitations. Never claim a test passed unless it was run.
 
 ## Naming and versioning
-Use stable kebab-case skill IDs. Keep each skill independently versionable where practical. Use semantic versioning for stable releases and clearly label experimental work.
+
+Use stable lowercase kebab-case skill IDs. Keep original skills when adding focused splits or integrated workflows. Use semantic versions and mark maturity accurately; beta does not imply production validation or compatibility with every agent platform.
 
 ## Licensing
+
 Do not add a license or imply reuse permissions without maintainer authorization. Until a license is selected, all rights remain reserved by default.
