@@ -1,4 +1,4 @@
-# Atlas Research — Universal Research Discovery & Intelligence
+# Atlas Research — Research Resource Discovery & Intelligence
 
 A portable AI Agent Skill for broad, traceable discovery of academic, scientific, technical, policy, business, market, patent, book, dataset, and institutional resources.
 
@@ -18,7 +18,7 @@ It does **not** promise to search every database or find every publication. Acce
 
 ## Install
 
-Copy this complete atlas-research-discovery directory into the skill directory supported by your agent. The required entry point is SKILL.md. References, templates, scripts, tests, and evaluation cases are supporting material.
+Copy this complete research-resource-discovery directory into the skill directory supported by your agent. The required entry point is SKILL.md. References, templates, scripts, tests, and evaluation cases are supporting material.
 
 ## Optional API search
 
@@ -72,7 +72,7 @@ The script retrieves metadata, not necessarily full text. It does not scrape Goo
 ## Package layout
 
 ~~~text
-atlas-research-discovery/
+research-resource-discovery/
 ├── SKILL.md
 ├── README.md
 ├── CHANGELOG.md

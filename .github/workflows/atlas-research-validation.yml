@@ -3,12 +3,12 @@ name: Atlas Research validation
 on:
   push:
     paths:
-      - "skills/atlas-research-discovery/**"
+      - "skills/research-resource-discovery/**"
       - "scripts/validate_collection.py"
       - ".github/workflows/atlas-research-validation.yml"
   pull_request:
     paths:
-      - "skills/atlas-research-discovery/**"
+      - "skills/research-resource-discovery/**"
       - "scripts/validate_collection.py"
       - ".github/workflows/atlas-research-validation.yml"
   workflow_dispatch:
@@ -41,7 +41,7 @@ jobs:
           spec = importlib.util.spec_from_file_location('collection_validator', 'scripts/validate_collection.py')
           validator = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(validator)
-          errors = validator.inspect_skill(Path('skills/atlas-research-discovery'))
+          errors = validator.inspect_skill(Path('skills/research-resource-discovery'))
           if errors:
               print('\n'.join(errors))
               sys.exit(1)
@@ -49,10 +49,10 @@ jobs:
           PY
       - name: Validate source registry
         working-directory: source
-        run: python skills/atlas-research-discovery/scripts/validate_registry.py
+        run: python skills/research-resource-discovery/scripts/validate_registry.py
       - name: Run unit tests
         working-directory: source
-        run: python -m unittest discover -s skills/atlas-research-discovery/tests -v
+        run: python -m unittest discover -s skills/research-resource-discovery/tests -v
       - name: Compile Python utilities
         working-directory: source
-        run: python -m py_compile skills/atlas-research-discovery/scripts/*.py
+        run: python -m py_compile skills/research-resource-discovery/scripts/*.py

@@ -23,7 +23,7 @@ These retain the original packages while giving distinct stages tighter activati
 
 | Skill | Purpose |
 |---|---|
-| `research-resource-discovery` | Finds traceable academic, preprint, book, policy, standards, dataset, and business resources using accessible search systems. |
+| `research-resource-discovery` | Atlas Research: discovers academic, scientific, technical, policy, business, market, patent, book, dataset, and institutional resources across available search engines, public APIs, repositories, and connected tools; expands through citations and related works; records provenance, publication status, access, and verification limits. |
 | `evidence-synthesis-and-appraisal` | Appraises and synthesizes retrieved research and primary sources into a traceable evidence matrix. |
 | `reference-record-verifier` | Verifies bibliographic metadata against publisher, DOI registry, repository, or institutional records. |
 | `citation-consistency-auditor` | Checks citation-to-reference coverage, uncited entries, mismatches, identifier links, and requested style rules. |
