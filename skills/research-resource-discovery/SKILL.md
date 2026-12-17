@@ -1,6 +1,7 @@
 ---
 name: research-resource-discovery
 description: Discovers academic, scientific, technical, policy, business, market, patent, book, dataset, and institutional resources across available search engines, public APIs, repositories, and connected tools; expands searches through citations and related works; and records provenance, publication status, access, and verification limits. Use for broad research discovery, literature searches, evidence mapping, and source-finding.
+license: MIT
 metadata:
   author: Taha
   version: "0.3.0"
