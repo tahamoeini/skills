@@ -1,6 +1,7 @@
 ---
 name: experience-to-skill-extractor
 description: Turns a person's repeatable work process into a portable, documented, testable AI Agent Skill. Use when someone has solved a difficult or recurring task and wants to extract the workflow, decision rules, edge cases, quality checks, templates, and reusable instructions into a publishable skill package.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
