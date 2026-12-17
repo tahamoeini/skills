@@ -10,6 +10,18 @@ Reviewed on 17 December 2026. This is a sample of public skill repositories and 
 - [GitHub's awesome-copilot contribution guidance](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md): descriptions as the primary discovery interface, portable content, and safety review.
 - [OpenAlex API documentation](https://help.openalex.org/api/), [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/), and [OpenAIRE Graph API](https://graph.openaire.eu/docs/apis/graph-api/): official discovery and metadata routes used as examples for the research discovery source map.
 
+## Additional sampled repositories and guidance
+
+- [Official Agent Skills authoring best practices](https://agentskills.io/skill-creation/best-practices): concise task procedures, progressive disclosure, and direct instructions for when supporting references should load.
+- [Official description optimization guide](https://agentskills.io/skill-creation/optimizing-descriptions): descriptions should identify user intent and be checked against realistic trigger and non-trigger prompts.
+- [Google's skill-reach](https://github.com/google/skill-reach): an open evaluation project focused on skill activation and overlap/collision measurement; treated as an example of a testing problem, not an endorsement of a particular toolchain.
+- [Product-on-Purpose PM Skills](https://github.com/product-on-purpose/pm-skills) and [JPMorgan Payments PDP Skills](https://github.com/jpmorgan-payments/pdp-skills): examples of task-oriented product packages and payment lifecycle / integration guidance. Their organization and domain coverage informed the new generic payment specifier; no proprietary or repository-specific material was copied.
+- [Editorial Skills](https://github.com/brycehamrick/editorial-skills) and [Narrative Skills manuscript review](https://github.com/bladecoder/narrative-skills): examples of separating structural/developmental diagnosis from sentence-level editing and tracking manuscript-wide patterns.
+- [Academic research skills](https://github.com/jjfroehlich/agent-skills-for-academic-research) and [research-methodologist](https://github.com/sakkada-skills/research-methodologist): examples of scoped research-method review and actionable critique.
+- [Academic presentation skill](https://github.com/Gabberflast/academic-pptx-skill) and [thesis-defense-pptx-skill](https://github.com/zouchenzhen/thesis-defense-pptx-skill): examples of content planning, institutional-template mapping, evidence traceability, timing, and rendered-slide QA. This collection's new package remains presentation planning only and does not assume a particular slide generator.
+
+This is a time-bounded sample of public repositories. Repository content and license terms can change; consult current upstream files before adopting any package. The examples informed scope boundaries, handoff artifacts, traceability, and trigger evaluation. They were not copied wholesale.
+
 ## Applied changes
 
 - Kept the original ten skills and upgraded their metadata/version and task boundaries.
@@ -18,6 +30,8 @@ Reviewed on 17 December 2026. This is a sample of public skill repositories and 
 - Added guarded helper scripts for text replacement and move-plan validation; each has documented limits and conservative behavior.
 - Replaced the arbitrary eight-case contribution requirement with a small, task-specific 2–5 case guideline; scenarios are labeled as designed unless actually evaluated.
 - Expanded the manifest and catalog; updated the collection validator to check skill names, descriptions, frontmatter, size, and optional evaluation format.
+- Added four domain-focused skills with applicability boundaries, traceability artifacts, and designed positive/negative prompt cases. No execution scripts were added where the core task is interpretive and a CSV/Markdown template is enough.
+- Repaired the Persian DOCX package's manifest entry point and synchronized current catalog counts.
 - Preserved maintainer attribution and branding while keeping example content general and excluding employer-specific, local-machine, or personal records.
 
 ## Design limits

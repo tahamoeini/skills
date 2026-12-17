@@ -2,6 +2,16 @@
 
 ## Collection maintenance — 2026-12-17
 
+## 0.2.3 — 2026-12-17
+
+- Added four domain-specific beta skills for payment product specifications, research-methodology audits, book developmental reviews, and thesis-defense presentation planning.
+- Added structured handoff templates and three designed trigger/boundary evaluation prompts per new skill.
+- Audited current skill packages and upstream examples; documented the limited public-repository sample and applied design choices.
+- Fixed the Persian DOCX skill's manifest entry point and synchronized package, catalog, and manifest counts at 27.
+- Clarified when scripts are useful: the new packages use reusable tables and templates because their core judgments are interpretive; existing deterministic file and document helpers remain bundled where useful.
+
+## Collection maintenance — 2026-12-17
+
 - Revised all 23 skill descriptions and added a task-specific starting point to each skill.
 - Aligned frontmatter, catalog, and manifest. Moved detailed Atlas search procedures into an on-demand reference.
 - Added helper commands where needed and tightened batch replacement and file move-plan handling.
