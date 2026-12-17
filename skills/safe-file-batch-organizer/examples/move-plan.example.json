@@ -1,0 +1,8 @@
+{
+  "moves": [
+    {
+      "src": "incoming/sample.txt",
+      "dst": "archive/sample.txt"
+    }
+  ]
+}
