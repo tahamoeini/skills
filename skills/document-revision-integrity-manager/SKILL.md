@@ -1,6 +1,7 @@
 ---
 name: document-revision-integrity-manager
 description: Combines long-document editing with version comparison to plan, apply, and audit changes across books, reports, manuals, and manuscripts. Use when a substantial document must be revised while preserving structure, meaning, and a traceable change record.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
