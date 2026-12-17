@@ -1,6 +1,6 @@
 # Skills
 
-This repository contains **21 independently installable beta skills**. Copy a complete selected folder into the directory supported by your agent; tool access and script policies vary.
+This repository contains **22 independently installable beta skills**. Copy a complete selected folder into the directory supported by your agent; tool access and script policies vary.
 
 ## Original skills
 
@@ -41,6 +41,7 @@ Use these when the work spans several stages and a joined output is useful. They
 | `evidence-to-visual-publication` | Turns verified evidence into an accurate infographic or visual explainer with claim-level source traceability. |
 | `ai-model-evaluation-troubleshooter` | Combines task-specific AI model benchmarking with diagnosis of model, workflow, and runtime failures. |
 | `workflow-failure-analysis` | Maps a real workflow and investigates where it breaks, linking evidence to states, handoffs, hypotheses, and recovery. |
+| `project-skill-orchestrator` | Finds, selects, installs, and applies task-relevant skills from the curated registry inside the current project. |
 
 ## Repository notes
 
