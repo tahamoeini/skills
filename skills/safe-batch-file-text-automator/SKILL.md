@@ -1,9 +1,9 @@
 ---
 name: safe-batch-file-text-automator
-description: Plans and executes repeatable file and text operations such as batch renaming, format conversion, content replacement, extraction, and folder cleanup with dry runs, backups, validation, and rollback. Use when automating repetitive file or document tasks with Python, PowerShell, shell scripts, or similar tools.
+description: Plans repeatable mixed batch file and text operations with dry runs, backups, validation, and rollback. Use for cross-file workflows; use the focused companion skills for text replacement alone or file organization alone.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -34,6 +34,10 @@ Automate repetitive file and text work while protecting source data, making chan
 - Backup location, overwrite policy, and validation criteria.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+Use [safe-batch-text-replacement](../safe-batch-text-replacement/SKILL.md) for text-only replacement or [safe-file-batch-organizer](../safe-file-batch-organizer/SKILL.md) for renaming, moving, and extraction. Keep this original skill for mixed batch-operation planning; its `safe_replace.py` script handles only small UTF-8 text files.
 
 ## Workflow
 
