@@ -3,7 +3,7 @@ name: evidence-to-infographic
 description: Turns documents, research, datasets, and complex explanations into accurate, accessible infographic plans and production-ready visual briefs. Use when creating an infographic, visual explainer, educational poster, data story, process graphic, or visual summary from source material.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -33,6 +33,10 @@ Convert source material into a clear visual argument while preserving factual ac
 - Any mandatory facts, figures, labels, disclaimers, or source requirements.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+Use [evidence-to-visual-publication](../evidence-to-visual-publication/SKILL.md) when source appraisal, claim traceability, accessibility, and visual production need to be handled as one publication workflow.
 
 ## Workflow
 
