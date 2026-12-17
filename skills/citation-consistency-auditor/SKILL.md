@@ -1,6 +1,7 @@
 ---
 name: citation-consistency-auditor
 description: Checks citation-to-reference coverage, uncited bibliography entries, author-year mismatches, identifier links, and requested style rules. Use when a manuscript needs citation reconciliation or reference-list consistency review.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
