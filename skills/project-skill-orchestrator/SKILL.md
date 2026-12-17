@@ -63,26 +63,21 @@ If a missing detail materially changes the installation path or scope, ask one f
 
 ### 4. Fetch only selected packages
 
-Use an available GitHub connector/API when it can retrieve the manifest and complete package tree. Otherwise use Git with sparse checkout or an equivalent supported method:
-
-For Git-capable environments, a Bash example for this public source is:
+Use an available GitHub connector/API when it can retrieve the manifest and complete package tree. Otherwise, use Git with sparse checkout; adapt this Bash example to the selected source/ref and environment:
 
 ```bash
 tmpdir="$(mktemp -d)"
 git clone --filter=blob:none --depth 1 --sparse -- https://github.com/tahamoeini/skills.git "$tmpdir/registry"
 git -C "$tmpdir/registry" sparse-checkout set skills/README.md skills/MANIFEST.csv
 git -C "$tmpdir/registry" rev-parse HEAD
-# After selecting and validating IDs:
-git -C "$tmpdir/registry" sparse-checkout add skills/<validated-skill-id>
+# After validating this ID against the manifest:
+skill_id="research-resource-discovery"
+git -C "$tmpdir/registry" sparse-checkout add "skills/$skill_id"
 ```
 
-Adapt syntax to the available shell and configured source/ref; validate each ID against the manifest before using it in a path. Prefer the connected GitHub API when Git or outbound access is unavailable.
-
-- Fetch the registry to a temporary directory outside the project.
-- Retrieve only the catalog/manifest needed for selection, then add only the selected `skills/<skill-id>/` paths.
-- Record the resolved source commit; avoid embedding credentials in URLs or logs.
-- Do not copy the registry's root documentation, unrelated skills, or temporary checkout into the project.
-
+- Fetch to a temporary directory outside the project.
+- Validate each skill ID against the manifest before using it in a path; record the resolved source commit.
+- Avoid credentials in URLs and logs. Do not copy root documentation, unrelated skills, or the temporary checkout into the project.
 Copy each complete selected skill folder so its references, scripts, templates, and assets remain together. Preserve filenames and relative links. Reject paths that escape the package, unexpected symlinks, or files whose contents cannot be inspected.
 
 ### 5. Install without clobbering project content
