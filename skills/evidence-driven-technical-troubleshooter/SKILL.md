@@ -3,7 +3,7 @@ name: evidence-driven-technical-troubleshooter
 description: Diagnoses software, system, configuration, and workflow failures through evidence collection, hypothesis testing, minimal changes, and regression checks. Use when debugging errors, dependency conflicts, failed installations, unreliable workflows, or unexpected technical behavior.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -34,6 +34,10 @@ Find the most likely cause of a technical problem through controlled tests while
 - Constraints on downtime, data loss, network access, and rollback.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+Use [ai-model-evaluation-troubleshooter](../ai-model-evaluation-troubleshooter/SKILL.md) for AI model comparison plus diagnosis, or [workflow-failure-analysis](../workflow-failure-analysis/SKILL.md) when failures cross business and technical process steps.
 
 ## Workflow
 
