@@ -22,4 +22,4 @@ Reviewed on 17 December 2026. This is a sample of public skill repositories and 
 
 ## Design limits
 
-The public skill landscape changes continuously; this review only samples the sources above. External APIs, datasets, access policies, and rate limits may change. The repository does not claim exhaustive search coverage, production validation, or compatibility with every agent host. No third-party skill package was copied wholesale. No license was selected for the collection; see [LICENSING-STATUS](LICENSING-STATUS.md).
+The public skill landscape changes continuously; this review only samples the sources above. External APIs, datasets, access policies, and rate limits may change. The repository does not claim exhaustive search coverage, production validation, or compatibility with every agent host. No third-party skill package was copied wholesale. The collection uses MIT for skills/scripts/docs and reserves the maintainer-provided branding assets; see [LICENSING-STATUS](LICENSING-STATUS.md).
