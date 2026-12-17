@@ -3,7 +3,7 @@ name: complex-workflow-mapper
 description: Turns confusing business, technical, operational, or personal processes into clear workflows, diagrams, decision trees, state models, and exception paths. Use when explaining how a system or process works, documenting handoffs, analyzing dependencies, or finding failure and recovery paths.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -33,6 +33,10 @@ Make complex processes understandable and actionable by defining boundaries, act
 - Preferred diagram syntax or output format.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+Use [workflow-failure-analysis](../workflow-failure-analysis/SKILL.md) when reconstructing a broken process and evaluating recovery options.
 
 ## Workflow
 
