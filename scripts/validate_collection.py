@@ -39,8 +39,10 @@ def inspect_skill(path):
         for i, match in enumerate(starts):
             stop=starts[i+1].start() if i+1<len(starts) else len(eval_text)
             case=eval_text[match.start():stop]
-            if '**Prompt:**' not in case or '**Expected:**' not in case:
-                errors.append(f"{eval_file}: case {i+1} needs a prompt and an expected outcome")
+            has_prompt = '**Prompt:**' in case or '**Input/scenario:**' in case
+            has_expected = '**Expected:**' in case or '**Expected behavior:**' in case
+            if not has_prompt or not has_expected:
+                errors.append(f"{eval_file}: case {i+1} needs an input/prompt and an expected outcome")
     return errors
 
 def run_smoke_tests(root):
