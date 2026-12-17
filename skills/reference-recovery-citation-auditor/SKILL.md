@@ -1,6 +1,7 @@
 ---
 name: reference-recovery-citation-auditor
 description: Extracts, verifies, repairs, deduplicates, and formats bibliographic references while checking in-text citation consistency. Use when cleaning reference lists, repairing broken DOI or URL records, validating sources, or preparing citations in APA, IEEE, Chicago, MLA, and other specified styles.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
