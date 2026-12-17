@@ -1,6 +1,7 @@
 ---
 name: document-diff-auditor
 description: Compares text or extracted document versions and reports additions, deletions, edits, moves, and structural changes with traceable evidence. Use for text/Markdown comparisons, or office-document auditing when a format-aware extractor is available.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
