@@ -3,7 +3,7 @@ name: ai-model-workflow-benchmark-selector
 description: Designs fair, task-specific evaluations of AI models and workflows against user requirements, hardware, latency, quality, cost, and operational constraints. Use when comparing language, vision, coding, audio, or multimodal models, selecting local or hosted models, or benchmarking AI workflows.
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.2.0"
   maturity: beta
 ---
 
@@ -34,6 +34,10 @@ Select AI models based on measured performance on the intended workload and depl
 - Evaluation data and any domain-specific acceptance thresholds.
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+
+## Scope and related skills
+
+Use [ai-model-evaluation-troubleshooter](../ai-model-evaluation-troubleshooter/SKILL.md) when model selection is coupled with runtime or quality fault diagnosis.
 
 ## Workflow
 
