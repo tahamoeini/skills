@@ -48,12 +48,47 @@ def inspect_manifest(skills, directories):
                 continue  # entry point validation reports malformed metadata
             for field in ('version', 'maturity'):
                 match = re.search(rf"(?m)^  {field}:[ \t]*(.+)$", front[1])
-                if match and row[field] != match.group(1).strip().strip('"'):
+                if not match:
+                    errors.append(f"{main}: missing metadata field {field}")
+                elif row[field] != match.group(1).strip().strip('"'):
                     errors.append(f"{manifest}: {field} differs for {skill_id}")
     for skill_id in sorted(packages.keys() - seen):
         errors.append(f"{manifest}: missing {skill_id}")
     return errors
 
+
+
+def inspect_catalog(root, directories):
+    """Keep the human-readable catalog and published counts aligned with packages."""
+    skills = root / 'skills'
+    catalog = skills / 'README.md'
+    if not catalog.is_file():
+        return [f"{catalog}: missing"]
+    errors = []
+    content = catalog.read_text(encoding='utf-8')
+    package_ids = {path.name for path in directories}
+    for skill_id in sorted(package_ids):
+        link = f"]({skill_id}/SKILL.md)"
+        if link not in content:
+            errors.append(f"{catalog}: missing catalog link for {skill_id}")
+    listed = set(re.findall(r"\]\(([a-z0-9-]+)/SKILL\.md\)", content))
+    for skill_id in sorted(listed - package_ids):
+        errors.append(f"{catalog}: references unknown skill {skill_id}")
+
+    count_checks = (
+        (root / 'README.md', r"\*\*(\d+) independently installable beta skills\*\*"),
+        (catalog, r"\*\*(\d+) independently installable beta skills\*\*"),
+        (root / 'docs' / 'SKILLS_CATALOG.md', r"all (\d+) skill packages"),
+    )
+    expected = len(package_ids)
+    for path, pattern in count_checks:
+        if not path.is_file():
+            errors.append(f"{path}: missing")
+            continue
+        match = re.search(pattern, path.read_text(encoding='utf-8'))
+        if not match or int(match.group(1)) != expected:
+            errors.append(f"{path}: published skill count must be {expected}")
+    return errors
 
 def inspect_skill(path):
     errors=[]
@@ -85,20 +120,23 @@ def inspect_skill(path):
     if len(lines)>500:
         errors.append(f"{main}: exceeds 500 lines")
     eval_file=path/'evals'/'test-cases.md'
-    if eval_file.is_file():
+    if not eval_file.is_file():
+        errors.append(f"{eval_file}: missing designed evaluation cases")
+    else:
         eval_text=eval_file.read_text(encoding='utf-8')
         starts=list(re.finditer(r"(?m)^### Case \d+: .+$",eval_text))
         if len(starts)<2:
-            errors.append(f"{eval_file}: include at least two meaningful cases when an eval file is present")
-        if not starts:
-            errors.append(f"{eval_file}: no '### Case N:' scenarios found")
+            errors.append(f"{eval_file}: include at least two meaningful cases")
         for i, match in enumerate(starts):
             stop=starts[i+1].start() if i+1<len(starts) else len(eval_text)
             case=eval_text[match.start():stop]
             has_prompt = '**Prompt:**' in case or '**Input/scenario:**' in case
             has_expected = '**Expected:**' in case or '**Expected behavior:**' in case
+            activation = re.search(r"(?im)^\*\*Should activate:\*\* (yes|no)$", case)
             if not has_prompt or not has_expected:
                 errors.append(f"{eval_file}: case {i+1} needs an input/prompt and an expected outcome")
+            if not activation:
+                errors.append(f"{eval_file}: case {i+1} must label expected activation as yes or no")
     return errors
 
 def run_smoke_tests(root):
@@ -150,6 +188,7 @@ def main():
     for path in dirs: errors.extend(inspect_skill(path))
     if not dirs: errors.append('No skill packages found.')
     errors.extend(inspect_manifest(skills, dirs))
+    errors.extend(inspect_catalog(root, dirs))
     results=[]
     if args.run_tests and not errors:
         try: results=run_smoke_tests(root)

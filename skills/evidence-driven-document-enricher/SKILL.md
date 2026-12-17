@@ -4,7 +4,7 @@ description: "Use to fill specific evidence gaps in an existing report, article,
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

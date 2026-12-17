@@ -4,7 +4,7 @@ description: "Use to convert a repeatable workflow, playbook, or solved task int
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

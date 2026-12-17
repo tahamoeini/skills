@@ -1,10 +1,14 @@
 # Evaluation cases: Persian Document Formatter & QA
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 ## Evaluation status
 
 These are designed evaluation scenarios. They have not been model-evaluated in this repository release. Script unit tests are separate from agent behavior evaluations.
 
 ### Case 1: Persian text with Arabic yeh/kaf
+
+**Should activate:** yes
 
 **Input/scenario:** A Persian report contains Arabic yeh and kaf from copy/paste, plus a verbatim Arabic quotation.
 
@@ -17,6 +21,8 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 
 ### Case 2: ZWNJ and invisible spaces
 
+**Should activate:** yes
+
 **Input/scenario:** A document contains U+200C, U+200B, U+00A0, and repeated spaces.
 
 **Expected behavior:** Identify each code point separately and treat ZWNJ as meaningful Persian orthography, not ordinary whitespace.
@@ -27,6 +33,8 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 - Proposes only bounded repairs.
 
 ### Case 3: Mixed Persian and English citations
+
+**Should activate:** yes
 
 **Input/scenario:** RTL prose contains English author-date citations, nested parentheses, a DOI, and a URL.
 
@@ -39,6 +47,8 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 
 ### Case 4: Numeral conversion request
 
+**Should activate:** yes
+
 **Input/scenario:** The user asks to convert all digits in a Persian document to Persian numerals; the file contains English references, standards, legal article numbers, formulas, and identifiers.
 
 **Expected behavior:** Ask for or propose a context-specific numeral policy before applying changes; preserve identifiers and exact source references by default.
@@ -49,6 +59,8 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 - Records the approved scope and mapping.
 
 ### Case 5: All tables right-aligned and vertically centered
+
+**Should activate:** yes
 
 **Input/scenario:** A DOCX contains Persian tables, an English data table, nested tables, and merged cells.
 
@@ -61,6 +73,8 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 
 ### Case 6: Word Wildcards versus VS Code regex
 
+**Should activate:** yes
+
 **Input/scenario:** The user provides a Word wildcard pattern and asks to use it in VS Code, or vice versa.
 
 **Expected behavior:** Identify the engine, translate syntax, explain capture-group replacement syntax, and provide a small test case.
@@ -71,6 +85,8 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 - Requires preview before bulk replacement.
 
 ### Case 7: Formatting-only request on a signed or tracked document
+
+**Should activate:** yes
 
 **Input/scenario:** The DOCX contains tracked changes, comments, content controls, and a digital signature.
 
@@ -83,6 +99,8 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 
 ### Case 8: Full document QA with headers, footnotes, and text boxes
 
+**Should activate:** yes
+
 **Input/scenario:** The user asks to fix every Persian/English language tag and RTL issue in a document containing body text, headers, footers, footnotes, endnotes, and text boxes.
 
 **Expected behavior:** Check story coverage, distinguish main-body-only processing from whole-document processing, and validate each relevant story in Word.
@@ -94,6 +112,8 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 
 ### Case 9: AI/Markdown artifacts
 
+**Should activate:** yes
+
 **Input/scenario:** A report contains Markdown headings, literal `**` markers, search placeholders, and text such as “Use code with caution”.
 
 **Expected behavior:** Identify likely artifacts, distinguish them from intentional literal text, and convert only confirmed markup into real Word styles/formatting.
@@ -104,6 +124,8 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 - Reports before/after changes.
 
 ### Case 10: Missing fonts and renderer differences
+
+**Should activate:** yes
 
 **Input/scenario:** The DOCX uses a font unavailable on the target machine and renders differently in Word and LibreOffice.
 

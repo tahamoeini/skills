@@ -7,7 +7,7 @@ skills/<skill-id>/
   scripts/                 # Deterministic utilities; document dependencies
   assets/                  # Schemas and static assets; no user-specific files
   templates/               # Reusable output/input templates
-  evals/                   # Behavioral scenarios and expected outcomes
+  evals/                   # Designed activation expectations and behavioral outcomes
   tests/                   # Executable tests for scripts and utilities
 
 branding/                  # Collection identity assets

@@ -4,7 +4,7 @@ description: "Use to map how a process or system works, including handoffs, deci
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

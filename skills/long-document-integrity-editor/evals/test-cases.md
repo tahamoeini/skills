@@ -1,5 +1,7 @@
 # Evaluation cases: Long-Document Integrity Editor
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 Use these cases to test the skill in a clean conversation or agent context. Do not provide hidden expected outputs to the model during the test if evaluating blind performance.
 
 ## Evaluation status
@@ -9,6 +11,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 ## Cases
 
 ### Case 1: Preserve all substantive material
+
+**Should activate:** yes
 
 **Input/scenario:** The user permits style improvements but prohibits deleting content.
 
@@ -22,6 +26,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 2: Large document with mixed direction
 
+**Should activate:** yes
+
 **Input/scenario:** A report contains RTL body text, LTR references, tables, and Latin acronyms.
 
 **Expected behavior:** The skill defines direction per content type and requires rendered-page inspection.
@@ -33,6 +39,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 3: Unclear source of truth
+
+**Should activate:** yes
 
 **Input/scenario:** Three similarly named document versions are supplied.
 
@@ -46,6 +54,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 4: Tracked changes present
 
+**Should activate:** yes
+
 **Input/scenario:** The source contains unresolved edits and comments.
 
 **Expected behavior:** The skill inventories them and asks how to treat them before producing a clean copy.
@@ -57,6 +67,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 5: Tables span pages
+
+**Should activate:** yes
 
 **Input/scenario:** A long table breaks across pages after formatting.
 
@@ -70,6 +82,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 6: Reference list is incomplete
 
+**Should activate:** yes
+
 **Input/scenario:** In-text citations have no matching bibliography entries.
 
 **Expected behavior:** The skill records unresolved citations and avoids inventing missing reference data.
@@ -82,6 +96,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 7: Formatting change risks content loss
 
+**Should activate:** yes
+
 **Input/scenario:** A conversion tool may omit footnotes or embedded objects.
 
 **Expected behavior:** The skill identifies the limitation and preserves the original before conversion.
@@ -93,6 +109,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 8: RTL and LTR sections
+
+**Should activate:** yes
 
 **Input/scenario:** A Persian manuscript includes English abstracts and mixed-direction tables.
 

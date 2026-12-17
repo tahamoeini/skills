@@ -4,7 +4,7 @@ description: "Use to plan bulk file renames, moves, grouping, or controlled extr
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

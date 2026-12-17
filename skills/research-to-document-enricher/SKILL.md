@@ -4,7 +4,7 @@ description: "Use when a report or manuscript needs an end-to-end research-backe
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

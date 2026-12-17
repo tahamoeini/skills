@@ -4,7 +4,7 @@ description: "Use when an AI model or pipeline is failing or regressing and you 
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

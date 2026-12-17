@@ -4,7 +4,7 @@ description: "Use to preview and apply exact, case-sensitive replacements across
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

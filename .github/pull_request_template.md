@@ -2,16 +2,22 @@
 
 ## Skill(s) affected
 
-## Privacy and security review
-- [ ] No secrets, personal data, private materials, or confidential information
-- [ ] Metadata and embedded content reviewed
-- [ ] Examples and fixtures use synthetic data
+## Scope and compatibility
+- [ ] Skill purpose and activation boundaries are clear
+- [ ] Required tools, dependencies, and limitations are documented
+- [ ] Catalog and manifest match the package metadata
+
+## Privacy, security, and reuse
+- [ ] No secrets, personal records, confidential details, internal names, or local-machine paths
+- [ ] Metadata, examples, and embedded content reviewed
+- [ ] Third-party material has compatible, documented rights
 
 ## Validation
-- [ ] Agent Skills metadata/specification checked
-- [ ] Script tests executed (commands and outcomes below)
-- [ ] Behavioral scenarios updated; execution status accurately labeled
-- [ ] Compatibility and limitations documented
+- [ ] Agent Skills specification and package links checked
+- [ ] Designed evaluation cases include expected activation and outcome
+- [ ] Utility smoke checks and relevant unit tests run (commands and outcomes below)
+- [ ] Actual results are separated from designed scenarios
+- [ ] Compatibility limitations documented
 
 ## Actual test results
 

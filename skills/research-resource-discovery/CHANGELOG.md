@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-17
+
+- Added explicit activation expectations to all designed evaluation cases; these are not measured trigger results.
+- Shortened and synchronized the activation description with the collection manifest.
+
 ## 0.3.0 — 2026-12-17
 
 - Expanded the existing Research Resource Discovery skill into Atlas Research, a platform-independent discovery and intelligence workflow.

@@ -1,10 +1,10 @@
 ---
 name: fintech-payments-product-specifier
-description: "Use when defining, reviewing, or improving a fintech or payment product specification, such as a payment flow, merchant integration, transaction lifecycle, requirements, service behavior, or acceptance criteria. Do not use for a generic product brief without payment or financial-service behavior."
+description: "Specify or review payment-product requirements, transaction flows, integrations, exceptions, controls, and acceptance criteria when financial-service behavior is in scope."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: beta
 ---
 
@@ -68,7 +68,7 @@ Choose the smallest set that answers the request. Common outputs:
 - Metrics and rollout plan.
 - Open questions and verification sources.
 
-Use [the product specification template](templates/product-spec.md) when a structured handoff helps. Use [the lifecycle checklist](templates/lifecycle-checklist.md) to check relevant stages without implying that every stage applies.
+Use the templates below for a structured handoff or applicability check.
 
 ## Quality gates
 

@@ -1,10 +1,10 @@
 ---
 name: research-resource-discovery
-description: "Use to find papers, preprints, books, datasets, patents, standards, or business and policy evidence. Search relevant indexes and official sources, expand from seed works, and return a deduplicated inventory with provenance and access status."
+description: "Find scholarly, technical, policy, and business sources across relevant indexes; expand from seed works and return a deduplicated inventory with provenance and access status."
 license: MIT
 metadata:
   author: Taha
-  version: "0.3.1"
+  version: "0.3.2"
   maturity: beta
 ---
 

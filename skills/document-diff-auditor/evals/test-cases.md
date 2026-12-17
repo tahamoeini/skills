@@ -1,5 +1,7 @@
 # Evaluation cases: Document Diff Auditor
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 Use these cases to test the skill in a clean conversation or agent context. Do not provide hidden expected outputs to the model during the test if evaluating blind performance.
 
 ## Evaluation status
@@ -9,6 +11,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 ## Cases
 
 ### Case 1: Moved paragraph
+
+**Should activate:** yes
 
 **Input/scenario:** A paragraph is removed from one chapter and appears unchanged in another.
 
@@ -22,6 +26,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 2: Repeated boilerplate
 
+**Should activate:** yes
+
 **Input/scenario:** The same disclaimer appears in multiple sections in both versions.
 
 **Expected behavior:** The skill reports ambiguous duplicate matching unless surrounding context resolves it.
@@ -33,6 +39,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 3: Formatting-only edit
+
+**Should activate:** yes
 
 **Input/scenario:** A heading changes from bold to regular text but its wording is identical.
 
@@ -46,6 +54,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 4: Duplicate moved paragraph
 
+**Should activate:** yes
+
 **Input/scenario:** An identical paragraph occurs twice in the old version and once in the new version.
 
 **Expected behavior:** The skill reports the match as ambiguous and does not claim a unique move.
@@ -57,6 +67,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 5: Changed number
+
+**Should activate:** yes
 
 **Input/scenario:** A table value changes while surrounding prose is unchanged.
 
@@ -70,6 +82,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 6: Different file formats
 
+**Should activate:** yes
+
 **Input/scenario:** One source is DOCX and the other is Markdown.
 
 **Expected behavior:** The skill explains parser and formatting limitations and compares only reliably extracted content.
@@ -82,6 +96,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 7: Missing baseline
 
+**Should activate:** yes
+
 **Input/scenario:** The user supplies only the revised file.
 
 **Expected behavior:** The skill requests or helps locate a baseline and does not invent a comparison.
@@ -93,6 +109,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 8: Redaction requirement
+
+**Should activate:** yes
 
 **Input/scenario:** The documents contain account identifiers.
 

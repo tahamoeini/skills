@@ -4,7 +4,7 @@ description: "Use when an evidence set needs to be synthesized and turned into a
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

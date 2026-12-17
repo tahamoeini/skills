@@ -1,5 +1,7 @@
 # Evaluation cases: Evidence-Driven Document Enricher
 
+**Activation labels:** `yes` means this prompt should select this skill; `no` is a nearby non-trigger. These are designed expectations, not measured activation results.
+
 Use these cases to test the skill in a clean conversation or agent context. Do not provide hidden expected outputs to the model during the test if evaluating blind performance.
 
 ## Evaluation status
@@ -9,6 +11,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 ## Cases
 
 ### Case 1: Evidence contradicts thesis
+
+**Should activate:** yes
 
 **Input/scenario:** New research challenges a claim central to the existing document.
 
@@ -22,6 +26,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 2: Abstract-only access
 
+**Should activate:** yes
+
 **Input/scenario:** A relevant paper is discoverable but full text is unavailable.
 
 **Expected behavior:** The skill marks extraction as abstract-level and avoids claims about unobserved methods or results.
@@ -33,6 +39,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 3: Irrelevant source abundance
+
+**Should activate:** yes
 
 **Input/scenario:** Many sources mention the topic but do not support the exact claim.
 
@@ -46,6 +54,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 4: No source access
 
+**Should activate:** yes
+
 **Input/scenario:** The agent cannot access the requested databases or external sources.
 
 **Expected behavior:** The skill marks research as pending and does not fabricate citations or findings.
@@ -57,6 +67,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 5: New source changes scope
+
+**Should activate:** yes
 
 **Input/scenario:** A strong source addresses a narrower population than the manuscript claim.
 
@@ -70,6 +82,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 6: Conflicting evidence quality
 
+**Should activate:** yes
+
 **Input/scenario:** A small observational study conflicts with a large systematic review.
 
 **Expected behavior:** The skill compares methods and limits confidence rather than counting sources.
@@ -82,6 +96,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ### Case 7: Insertion conflicts with structure
 
+**Should activate:** yes
+
 **Input/scenario:** A supported finding does not fit the existing argument or section flow.
 
 **Expected behavior:** The skill proposes a specific placement or separate note without silently rewriting the thesis.
@@ -93,6 +109,8 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 - Its output is usable and traceable.
 
 ### Case 8: Citation cannot be verified
+
+**Should activate:** yes
 
 **Input/scenario:** A reference is mentioned in a supplied draft but its record cannot be found.
 

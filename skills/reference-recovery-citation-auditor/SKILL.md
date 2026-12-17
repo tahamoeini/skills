@@ -4,7 +4,7 @@ description: "Use when a manuscript needs both bibliographic verification or rep
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 

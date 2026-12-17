@@ -1,11 +1,11 @@
 ---
 name: persian-document-formatter-qa
-description: "Use to audit or format Persian, Arabic, and mixed RTL/LTR Word DOCX files. Check language runs, ZWNJ, numerals, punctuation, tables, headings, and page layout. برای اصلاح قالب و راست‌به‌چپ سند ورد."
+description: "Use to audit or format Persian, Arabic, and mixed-script RTL/LTR Word DOCX files: language, ZWNJ, numerals, punctuation, tables, headings, and layout. برای اصلاح اسناد ورد فارسی و راست‌به‌چپ."
 license: MIT
 compatibility: Microsoft Word desktop for VBA helpers; Python with lxml for the read-only DOCX audit script.
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 

@@ -2,6 +2,17 @@
 
 ## Collection maintenance — 2026-12-17
 
+## 0.2.4 — 2026-12-17
+
+- Completed a repository-wide review of all 27 skill entry points, evaluation cases, linked resources, manifests, and supporting documentation.
+- Added explicit should-activate / should-not-activate expectations to all skill evaluation cases; labels remain designed expectations, not measured trigger results.
+- Applied patch-version updates across the 27 packages and synchronized every manifest row.
+- Shortened and disambiguated the longest activation descriptions; synchronized description and version metadata in the manifest.
+- Expanded the project skill orchestrator to discover verified package roots in other registries and clean up its temporary checkout safely.
+- Added collection-wide CI for catalog/manifest validation, helper smoke checks, package unit tests, and Python compilation; pinned GitHub Actions to verified release commits.
+- Updated proposal and PR templates to capture activation boundaries, tool needs, privacy, and reuse rights.
+- Clarified that the initial review document is a historical snapshot and linked it to current security and license status.
+
 ## 0.2.3 — 2026-12-17
 
 - Added four domain-specific beta skills for payment product specifications, research-methodology audits, book developmental reviews, and thesis-defense presentation planning.

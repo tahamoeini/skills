@@ -4,7 +4,7 @@ description: "Use to plan a mixed batch workflow that combines file operations w
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.1"
+  version: "0.2.2"
   maturity: beta
 ---
 
