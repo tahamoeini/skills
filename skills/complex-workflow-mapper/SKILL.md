@@ -1,6 +1,7 @@
 ---
 name: complex-workflow-mapper
 description: Turns confusing business, technical, operational, or personal processes into clear workflows, diagrams, decision trees, state models, and exception paths. Use when explaining how a system or process works, documenting handoffs, analyzing dependencies, or finding failure and recovery paths.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
