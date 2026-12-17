@@ -8,10 +8,19 @@ from pathlib import Path
 def inside(path, root):
     return path == root or root in path.parents
 
-def has_symlink_component(path, root):\n    current = root\n    for part in path.relative_to(root).parts:\n        current = current / part\n        if current.is_symlink():\n            return True\n    return False\n\ndef main():
+def has_symlink_component(path, root):
+    current = root
+    for part in path.relative_to(root).parts:
+        current = current / part
+        if current.is_symlink():
+            return True
+    return False
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True, type=Path, help="Authorized source/destination root.")
-    parser.add_argument("--plan", required=True, type=Path, help="JSON file containing {"moves":[{"src":"...","dst":"..."}]} using relative paths.")
+    parser.add_argument("--plan", required=True, type=Path,
+                        help='JSON file with {"moves":[{"src":"...","dst":"..."}]} using relative paths.')
     args = parser.parse_args()
     root = args.root.expanduser().resolve()
     if not root.is_dir():
@@ -43,10 +52,11 @@ def has_symlink_component(path, root):\n    current = root\n    for part in path
                 raise ValueError("source is not an existing regular file")
             if src in sources:
                 raise ValueError("source appears more than once")
-            if str(dst).casefold() in targets:
+            target_key = str(dst).casefold()
+            if target_key in targets:
                 raise ValueError("multiple sources target the same path")
             sources.add(src)
-            targets.add(str(dst).casefold())
+            targets.add(target_key)
             rows.append((src_rel.as_posix(), dst_rel.as_posix(), src, dst))
         except Exception as exc:
             issues.append(f"move {i}: {exc}")
@@ -57,7 +67,7 @@ def has_symlink_component(path, root):\n    current = root\n    for part in path
     report = {
         "root": str(root),
         "move_count": len(rows),
-        "moves": [{"src": a, "dst": b} for a, b, _, _ in rows],
+        "moves": [{"src": src_name, "dst": dst_name} for src_name, dst_name, _, _ in rows],
         "issues": issues,
         "valid": not issues and len(rows) == len(moves),
         "applied": False
