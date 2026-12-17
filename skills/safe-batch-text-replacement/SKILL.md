@@ -1,6 +1,6 @@
 ---
 name: safe-batch-text-replacement
-description: Plans and performs bounded multi-file text replacements with encoding checks, dry-run diffs, backups, and rollback guidance. Use for exact or regex-based edits in text files; do not use for binary documents or general file organization.
+description: Plans and performs bounded multi-file text replacements with encoding checks, dry-run diffs, backups, and rollback guidance. Use for exact text edits in text files; do not use for binary documents or general file organization.
 metadata:
   author: Taha
   version: "0.2.0"
@@ -25,7 +25,7 @@ Make predictable text-only bulk edits while proving the intended files and chang
 
 ## Required inputs
 
-- Root directory, include/exclude globs, exact replacement rules, encoding expectations, and apply/dry-run intent.
+- Root directory, include/exclude globs, exact replacement rules; regex rules are not supported by the bundled helper, encoding expectations, and apply/dry-run intent.
 - Collision, backup, newline, case-sensitivity, and regex policy.
 
 If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
@@ -35,7 +35,7 @@ If a missing detail materially changes the result, ask one focused question. Oth
 1. Constrain the operation to an explicit root; resolve paths and reject traversal outside it.
 2. Inventory candidate files, symlinks, file sizes, encodings, and counts; exclude binary or undecodable files.
 3. Validate replacement rules for empty patterns, regex hazards, overlapping rules, and accidental cascading.
-4. Generate a dry-run report with per-file occurrence counts and contextual diff; make no modifications in preview mode.
+4. Run the bundled `scripts/safe_replace.py` in default dry-run mode to review counts; add `--show-diff` to print changed text (which may expose sensitive content in the terminal). The helper supports exact UTF-8 text replacement only. Make no modifications in preview mode.
 5. On apply, write to temporary sibling files, preserve metadata where feasible, then atomically replace originals only if the preview matched the approved plan.
 6. Keep backups outside the target tree or create a recovery manifest; never overwrite a backup silently.
 7. Reopen and validate changed files, record hashes and outcomes, and stop on partial failure with a clear recovery path.
@@ -66,6 +66,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Inspect bundled scripts and their help before use. Review dependencies and file scope before running them.
 - Use dry-run, bounded paths, backups, and rollback for operations that modify files.
 - If the agent platform cannot perform an action, return a portable checklist, template, or command that the user can review.
+
+## Bundled helper
+
+Run `python scripts/safe_replace.py --help` from the skill folder. The script accepts an explicit root and glob, limits input to small UTF-8 `.txt`, `.md`, `.csv`, and `.log` files, skips hidden paths and symlinks, and defaults to dry-run. `--apply` requires a backup directory outside the target root; inspect scope and backup space first. The helper is deliberately exact-match only and does not parse Office/PDF files.
 
 ## Supporting resources
 
