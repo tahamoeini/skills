@@ -1,6 +1,7 @@
 ---
 name: evidence-to-infographic
 description: Turns documents, research, datasets, and complex explanations into accurate, accessible infographic plans and production-ready visual briefs. Use when creating an infographic, visual explainer, educational poster, data story, process graphic, or visual summary from source material.
+license: MIT
 metadata:
   author: Taha
   version: "0.2.0"
