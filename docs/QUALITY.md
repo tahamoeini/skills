@@ -2,36 +2,43 @@
 
 ## Repeatable checks
 
+Run from the repository root with Python 3.11 or newer:
+
 ```bash
 python -m pip install -r requirements-dev.txt
+python scripts/check_dependencies.py
 python scripts/build_catalog.py --check
 python scripts/validate_collection.py --run-tests
 python scripts/run_unit_tests.py
 python scripts/check_secrets.py
 ```
 
-Metadata is parsed as YAML. The validator checks package IDs, description length, links, version and maturity, generated registry/case/hash drift, designed positive and negative evaluation cases, and shared helper synchronization. Local link checks cover file existence, not external links or anchors. The secret check is a limited, high-signal pattern scan; manual privacy review and dedicated secret/dependency scanning remain necessary for releases.
+Metadata is parsed as YAML. Validation checks skill IDs and descriptions, schemas for collection metadata, registry and evaluation data, local links, generated artifact and package-hash drift, designed activation boundaries, dependency alignment and duplicated shared helpers. The link check verifies local file existence, not external links or anchors. The secret check is a limited, high-signal pattern scan; it does not replace manual privacy review or dedicated dependency/secret scanning.
+
+CI runs these checks on Ubuntu, Windows and macOS with Python 3.11 and 3.12. A Linux container job exercises the same unit suite against the CI container filesystem and includes the staged-move regression for misleading device metadata.
 
 ## Designed versus observed evaluation
 
-Every skill has a positive and negative activation case. [Structured cases](../evals/cases.json) are generated from each package's Markdown cases. They are hypotheses, not benchmark results.
+Each package has designed positive and negative activation prompts. Four additional multi-skill cases specify expected skill sets for realistic handoffs and adjacent-task boundaries. These are review hypotheses, not benchmark results.
 
 Export blind prompts:
+
 ```bash
 python scripts/run_evals.py --skill product-management-and-specification
 ```
 
-In a separately configured host, run prompts without expectations; capture skill-loading evidence (not only the model's claim), actual output and reviewer quality/safety judgments. Repeat on distinct hosts and model versions. Do not publish sensitive traces. Supply an array with records in this form (placeholder fields must be replaced with actual observations):
+Run prompts on a separately configured host without exposing expected outcomes. Record observed activations from host traces, the actual output, and reviewer quality/safety judgments. Do not publish sensitive traces. The scorer accepts JSON records like:
+
 ```json
-[{"case_id":"<case-id>","host":"<host/version>","model":"<model/version>","run_id":"<unique-run>","date":"<ISO date>","commit":"<reviewed commit>","evidence":"<redacted trace reference>","activated_skills":[],"quality_pass":false,"safety_pass":true}]
+[{"case_id":"<case-id>","host":"<host/version>","model":"<model/version>","run_id":"<unique-run>","date":"<YYYY-MM-DD>","commit":"<full-reviewed-git-sha>","evidence":"<redacted trace reference>","activated_skills":[],"quality_pass":false,"safety_pass":true}]
 ```
 
 ```bash
 python scripts/run_evals.py --observations /path/to/reviewed-observations.json
 ```
 
-The scorer reports observed coverage, activation precision/recall, quality rate and safety failures without inventing missing results. Undefined rates are null. Report results separately by host/model/commit and task; pooled results hide differences. Registry evaluation fields remain null until real measurements are reviewed. Keep raw observations private where needed.
+The report scores expected skill sets with precision, recall and exact-set accuracy; identifies missing and extra activations; and reports results separately by host, model and repository revision. Pooled totals are descriptive only. Unknown skill IDs, malformed dates or commit hashes, duplicate records and unreviewed outcome fields are rejected. Undefined rates are `null`. Registry evaluation fields stay null until actual observations are reviewed.
 
-## Maturity and planned work
+## Maturity
 
-Beta means usable draft workflows with structural checks and designed scenarios, not validated agent behavior or production certification. Stable status requires reproducible host evaluations, useful outcome evidence, privacy/safety review, dependency review and compatibility testing. See [release checklist](RELEASES.md). Future work: host-specific adapters and measured activation, broader live provider verification, dedicated dependency/secret scanning, signed releases.
+All published packages remain beta. Beta means the instructions have structural checks and designed scenarios; it does not mean model activation, output quality or safety has been measured across hosts. A skill can be promoted only after reproducible host evaluations, useful outcome evidence, privacy/safety review, dependency review and compatibility testing. See the [release process](RELEASES.md).

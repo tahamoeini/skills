@@ -54,7 +54,7 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 ## Practical decision rules
 
-Use file_plan.py to preview and plan_apply.py for explicitly authorized staged moves. Cycles can be previewed with --allow-cycles; --case-sensitive only for verified filesystems. Require an independent backup and quiescent tree; the executor retains a journal and hard-linked staged originals, which share content and are not an independent backup. Never overwrite existing names or assume crash-atomicity. If interrupted, preserve staging and recover verified files manually; use the reverse plan only after checking current paths and hashes. Archive extraction and cross-filesystem moves are not supported by this executor.
+Use file_plan.py to preview and plan_apply.py for explicitly authorized staged moves. Cycles can be previewed with --allow-cycles; --case-sensitive only for verified filesystems. Require an independent backup and quiescent tree; the executor retains a journal and hard-linked staged originals, which share content and are not an independent backup. Never overwrite existing names or assume crash-atomicity. If interrupted, preserve staging and recover verified files manually; use the reverse plan only after checking current paths and hashes. Archive extraction and cross-filesystem moves are not supported by this executor; the actual hard-link operation determines whether the selected paths are on one compatible filesystem.
 
 ## Quality gates
 
@@ -72,7 +72,7 @@ Use file_plan.py to preview and plan_apply.py for explicitly authorized staged m
 
 ## Bundled helper
 
-`python scripts/file_plan.py --root <authorized-root> --plan <plan.json>` validates and prints a proposed relative-path move plan. It never moves files. Preview staged execution with `python scripts/plan_apply.py --root <authorized-root> --plan <plan.json>`; add `--apply` only for an authorized, backed-up, quiescent tree. The staged executor does not overwrite existing destinations. Retain its journal and staged originals until verified.
+`python scripts/file_plan.py --root <authorized-root> --plan <plan.json>` validates and prints a proposed relative-path move plan. It never moves files. Preview staged execution with `python scripts/plan_apply.py --root <authorized-root> --plan <plan.json>`; add `--apply` only for an authorized, backed-up, quiescent tree. The staged executor does not overwrite existing destinations. It checks cross-device compatibility through the actual hard-link operation and reports an OS-confirmed error; it does not infer a failure from `st_dev` values. Retain its journal and staged originals until verified.
 
 Plan format:
 

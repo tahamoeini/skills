@@ -1,15 +1,21 @@
-# Review resolution — 2026-12-18
+# Review resolution — v0.4.0
 
-Three independent review reports were used as improvement inputs, not as proof that a defect exists. The existing skill IDs and specialist workflows were retained.
+The 18 December review reports were used as testable design input. Existing package IDs and specialist scopes are preserved. This resolution records the implemented changes; it does not claim measured model quality or universal host compatibility.
 
-| Area | Implemented response |
-|---|---|
-| Generalization | Added generic product, presentation and multilingual/RTL packages; retained payments, academic defense and Persian specialists. |
-| Coverage gaps | Added business analysis, software requirements, API review, experiment planning, agent architecture, data quality, AI security/privacy and copy editing. |
-| Activation and discoverability | Revised all original descriptions and decision points, added nearby negatives, generated registry and relationships with optional handoffs. |
-| Tool correctness | Hardened DOCX inventory, text comparison, batch replacement, move-plan validation and staged execution, infographic schema validation and research response/retry handling. |
-| Testability | Generated structured cases and offline observation scoring, added regression checks, expanded CI. No fabricated model scores. |
-| Distribution | Reviewed clean-checkout installation, complete-packet checksums, standalone archives and explicit compatibility/safety limits. |
-| Governance | Updated contribution, release, versioning, security and quality guidance; preserved original licensing and branding. |
+| Finding | Resolution in this release | Verification |
+|---|---|---|
+| OverlayFS false rejection in both staged-move helpers | Removed the `st_dev` precheck. The actual hard-link operation determines compatibility; only its `EXDEV` result is reported as cross-device. | Regression test simulates differing device metadata while exercising a real same-filesystem move; Linux container CI runs the suite. |
+| macOS installer rejects `/var`-style aliases | Canonicalized ancestor aliases, rejected a symlink at the explicit destination, and rechecked target/package paths before writes. | Tests cover an ancestor directory alias and direct destination symlink where the OS permits creating symlinks. |
+| Partial multi-package installs | Verify all packages in staging before publishing; record a journal and provenance manifest; roll back only package directories the installer created and can verify as unchanged. | Injected second-package publish failure verifies both destinations are removed while the recovery stage is retained. |
+| Windows checksum drift | Sort package paths by POSIX-relative name; preserve the VBA module's CRLF bytes with `*.bas -text`; report per-file checksum drift. | Cross-platform CI runs generated-artifact checks; a regression checks the CRLF byte contract and drift diagnostics. |
+| Dependabot package-file changes leave stale checksums | Align root and standalone constraints and add a restricted requirements-only Dependabot workflow that regenerates artifacts with trusted base tooling, validates them, pushes the generated update and dispatches the full workflow. | Workflow is limited to Dependabot PRs from this repository and rejects changes outside requirements files. Its run result is recorded in the release report. |
+| Evaluations miss collateral activations and mix host/model results | Score expected sets, precision/recall, exact-set accuracy, missing/extra skills, reviewed quality/safety outcomes and per-skill/configuration summaries. Validate IDs, dates, commit hashes and duplicate run records. | Regression tests cover multi-skill cases, extra/missing selection, configuration separation, malformed IDs and duplicate records. |
+| Lexical discovery has weak tags and no explanation | Use curated bilingual tags/synonyms/tool terms, stable aliases, intent selection, filters and matched-field explanations; label results as lexical shortlists. | Regression tests cover tag-only matches, tool intent and legacy aliases. |
+| Eleven newer skills need deeper operating methods | Added on-demand methodological references for product management, business analysis, analytics, software requirements, API protocols, agent patterns, AI threat assessment, data profiling, multilingual QA, presentation profiles and editing modes. Added reusable decision/traceability templates. | All local links and package metadata are checked by the collection validator. |
+| Data-quality skill lacks a deterministic first-pass tool | Added a standard-library CSV structure profiler that reports headers, row-width defects and missing-cell counts without printing cell values. | Unit tests cover BOM/CRLF, ragged rows, explicit null tokens, duplicate/blank headers and invalid input. |
+| Missing schemas and alias lifecycle guidance | Added collection/registry schemas and a skill-ID/deprecation policy. Discovery metadata is now sourced from `skills/collection.json`. | Validator checks collection, registry and evaluation schemas plus generator drift. |
+| Supply-chain review is too narrow | CI adds Gitleaks history scanning and pip-audit over declared requirements; the local high-signal scanner remains a fast check. | CI security job output is included in the release report. |
 
-The incoming recommendations are not all equivalent. Real cross-host execution, live scholarly-provider checks, additional provider integrations, signed releases, dependency lockfiles and comprehensive security scanner adoption require separate verification or infrastructure. They are not represented as delivered or passed. Existing Dependabot, changelog and CI were improved rather than recreated.
+## Maturity and evidence limits
+
+All 38 packages remain beta. No host/model activation run was performed as part of this repository maintenance, so evaluation metadata remains null and designed prompts remain unmeasured. Python CI verifies repository utilities across supported operating systems; it does not prove that every agent host loads or follows every skill correctly. See [quality and evaluation](QUALITY.md), [compatibility](COMPATIBILITY.md), and the [v0.4.0 release report](RELEASE-REPORT-0.4.0.md).

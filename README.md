@@ -2,6 +2,8 @@
 
 **A public collection of practical, portable AI skills.**
 
+**Current collection release: v0.4.0 (beta).** All 38 packages remain beta because model activation and output quality have not been empirically measured across hosts.
+
 The repository contains **38 independently installable beta skills** for research, evidence appraisal, writing, documents, RTL document formatting, workflow analysis, AI evaluation, visual communication, safe file operations, general and fintech product specification, software requirements, API integration, analytics, data quality, agent workflow architecture, AI security and privacy, research design review, book development, and thesis-defense planning.
 
 > **TAHA GENERATED** — authored and maintained by Taha. AI assistance may be used; each package's status and evaluation limits are documented.
@@ -20,7 +22,7 @@ The [routing guide](docs/SKILL_RELATIONSHIPS.md) helps you choose between focuse
 4. Review scripts and permissions before running code. Bundled tools are opt-in and document their limits.
 5. Treat evaluation scenarios as designed prompts unless a package documents that actual model evaluation occurred.
 
-See [installation and packaging](docs/INSTALL.md), [host compatibility](docs/COMPATIBILITY.md), and [evaluation and quality](docs/QUALITY.md). The [machine-readable registry](skills/REGISTRY.json) supports discovery; the generated checksums validate complete package contents.
+See [installation and packaging](docs/INSTALL.md), [host compatibility](docs/COMPATIBILITY.md), and [evaluation and quality](docs/QUALITY.md). The [machine-readable registry](skills/REGISTRY.json) supports discovery; the generated checksums validate complete package contents. Curated routing terms, tags and relationships are maintained in [`skills/collection.json`](skills/collection.json).
 
 ## Quality, privacy, and safety
 
@@ -29,7 +31,7 @@ See [installation and packaging](docs/INSTALL.md), [host compatibility](docs/COM
 - Beta status does not imply production validation or compatibility with every agent platform.
 - Skills, scripts, documentation, and examples are MIT licensed; the [branding assets](branding/README.md) are excluded. See [licensing status](docs/LICENSING-STATUS.md).
 
-Read [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), [repository structure](docs/REPOSITORY_STRUCTURE.md), and the [upstream review](docs/UPSTREAM-RESEARCH.md).
+Run the [quality checks](docs/QUALITY.md) before contributing. CI includes cross-platform tests, history secret scanning and dependency vulnerability auditing. Read [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), the [skill ID and deprecation policy](docs/DEPRECATION.md), [repository structure](docs/REPOSITORY_STRUCTURE.md), and the [upstream review](docs/UPSTREAM-RESEARCH.md).
 
 ## Identity
 

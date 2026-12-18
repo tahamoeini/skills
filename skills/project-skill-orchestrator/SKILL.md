@@ -4,7 +4,7 @@ description: "Discover, recommend, install or apply task-relevant Agent Skills f
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.3"
+  version: "0.1.4"
   maturity: beta
 ---
 
@@ -111,7 +111,7 @@ Copy each complete selected skill folder so its references, scripts, templates, 
 
 ## Practical decision rules
 
-Separate discovery, installation and execution. Inventory installed versions and source commits; compare optional relationships and dependencies without treating related skills as required. Use one pinned source for inspection and copying, verify exact HEAD and optional package digests, record provenance and compare existing files before updating. Do not auto-run installed code. Use the repository installer for reviewed local checkouts when available; restore a prior version only via an explicitly scoped backup.
+Separate discovery, installation and execution. Inventory installed versions and source commits; compare optional relationships and dependencies without treating related skills as required. Use one pinned source for inspection and copying, verify exact HEAD and optional package digests, record provenance and compare existing files before updating. Do not auto-run installed code. Use the repository installer for reviewed local checkouts when available: preview first, stage all requested packages, verify hashes and retain its local provenance manifest. It attempts to roll back only package directories it created and can verify as unchanged; inspect the retained journal when recovery is reported. Restore a prior version only via an explicitly scoped backup.
 
 ## Selection rules
 

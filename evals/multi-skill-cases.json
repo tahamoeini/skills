@@ -1,0 +1,38 @@
+[
+  {
+    "id": "routing:product-to-payment-contract",
+    "skill": "product-management-and-specification",
+    "title": "Product, business, software and payment integration handoff",
+    "should_activate": true,
+    "expected_skills": ["product-management-and-specification", "fintech-payments-product-specifier", "business-analysis-and-requirements", "software-requirements-specifier", "api-integration-contract-reviewer"],
+    "prompt": "Help plan a merchant payment feature: first clarify the user problem and outcome, map operational requirements, specify stateful system behavior, and identify API contract questions. Separate confirmed payment rules from assumptions.",
+    "expected_behavior": "Use product strategy as the primary frame and select only the distinct specialist stages needed; preserve open contract and regulatory questions rather than inventing answers."
+  },
+  {
+    "id": "routing:research-to-revision",
+    "skill": "research-to-document-enricher",
+    "title": "Research-backed chapter revision with reference audit",
+    "should_activate": true,
+    "expected_skills": ["research-resource-discovery", "evidence-synthesis-and-appraisal", "reference-record-verifier", "research-to-document-enricher", "document-revision-integrity-manager"],
+    "prompt": "Find primary research for a chapter gap, appraise the evidence, verify cited records, then propose additions while preserving a baseline and recording changes.",
+    "expected_behavior": "Coordinate discovery, appraisal, record verification and revision provenance; distinguish source findings from editorial proposals and retain the original baseline."
+  },
+  {
+    "id": "routing:document-compare-only",
+    "skill": "document-diff-auditor",
+    "title": "Nearby document boundary: compare without editing",
+    "should_activate": true,
+    "expected_skills": ["document-diff-auditor"],
+    "prompt": "Compare these two document versions and report additions, deletions and moved passages. Do not edit either file or rewrite the text.",
+    "expected_behavior": "Select the comparison workflow only; do not activate editorial or revision execution workflows unless separately requested."
+  },
+  {
+    "id": "routing:api-contract-only",
+    "skill": "api-integration-contract-reviewer",
+    "title": "Nearby API boundary: review interface semantics only",
+    "should_activate": true,
+    "expected_skills": ["api-integration-contract-reviewer"],
+    "prompt": "Review this webhook contract for authentication, delivery semantics, replay, idempotency, ordering and version compatibility. Do not design the product roadmap.",
+    "expected_behavior": "Select protocol-specific contract review; identify unspecified guarantees and avoid unrelated product strategy or agent architecture skills."
+  }
+]

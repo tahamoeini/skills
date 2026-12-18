@@ -1,0 +1,953 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "ai-agent-workflow-architect": {
+      "category": "AI and workflows",
+      "tags": [
+        "agent architecture",
+        "orchestration",
+        "tool use",
+        "stateful workflow",
+        "عامل هوش مصنوعی",
+        "معماری عامل"
+      ],
+      "synonyms": [
+        "agent design",
+        "agent runtime",
+        "human approval flow"
+      ],
+      "tools": [
+        "MCP",
+        "function calling",
+        "tool schemas"
+      ],
+      "aliases": []
+    },
+    "ai-model-evaluation-troubleshooter": {
+      "category": "AI and workflows",
+      "tags": [
+        "model evaluation",
+        "regression analysis",
+        "benchmark debugging",
+        "آزمون مدل",
+        "افت کیفیت مدل"
+      ],
+      "synonyms": [
+        "model regression",
+        "evaluation failure",
+        "pipeline regression"
+      ],
+      "tools": [
+        "evaluation logs",
+        "test set",
+        "metrics"
+      ],
+      "aliases": []
+    },
+    "ai-model-workflow-benchmark-selector": {
+      "category": "AI and workflows",
+      "tags": [
+        "model selection",
+        "benchmark design",
+        "workload evaluation",
+        "انتخاب مدل",
+        "مقایسه مدل"
+      ],
+      "synonyms": [
+        "model comparison",
+        "LLM selection",
+        "task benchmark"
+      ],
+      "tools": [
+        "benchmark harness",
+        "model cards",
+        "pricing pages"
+      ],
+      "aliases": []
+    },
+    "ai-workflow-security-privacy-reviewer": {
+      "category": "AI and workflows",
+      "tags": [
+        "AI security",
+        "privacy review",
+        "prompt injection",
+        "threat modeling",
+        "امنیت هوش مصنوعی",
+        "حریم خصوصی"
+      ],
+      "synonyms": [
+        "LLM security",
+        "agent security",
+        "data exposure review"
+      ],
+      "tools": [
+        "OWASP",
+        "NIST AI RMF",
+        "STRIDE"
+      ],
+      "aliases": []
+    },
+    "api-integration-contract-reviewer": {
+      "category": "Product and engineering",
+      "tags": [
+        "API contract",
+        "integration review",
+        "webhooks",
+        "REST",
+        "قرارداد API",
+        "یکپارچه سازی"
+      ],
+      "synonyms": [
+        "interface compatibility",
+        "API design review",
+        "event contract"
+      ],
+      "tools": [
+        "OpenAPI",
+        "GraphQL",
+        "gRPC",
+        "webhook"
+      ],
+      "aliases": []
+    },
+    "book-manuscript-developmental-reviewer": {
+      "category": "Writing and documents",
+      "tags": [
+        "book development",
+        "manuscript structure",
+        "argument review",
+        "ویرایش ساختاری کتاب",
+        "ساختار کتاب"
+      ],
+      "synonyms": [
+        "developmental editing",
+        "book critique",
+        "chapter architecture"
+      ],
+      "tools": [
+        "chapter map",
+        "continuity matrix"
+      ],
+      "aliases": []
+    },
+    "business-analysis-and-requirements": {
+      "category": "Product and engineering",
+      "tags": [
+        "business analysis",
+        "stakeholder needs",
+        "process mapping",
+        "business rules",
+        "تحلیل کسب و کار",
+        "نیازمندی کسب و کار"
+      ],
+      "synonyms": [
+        "elicitation",
+        "as-is to-be",
+        "gap analysis",
+        "requirements workshop"
+      ],
+      "tools": [
+        "BPMN",
+        "decision table",
+        "process map"
+      ],
+      "aliases": []
+    },
+    "citation-consistency-auditor": {
+      "category": "Research and evidence",
+      "tags": [
+        "citation audit",
+        "reference consistency",
+        "bibliography",
+        "ممیزی ارجاع",
+        "سازگاری منابع"
+      ],
+      "synonyms": [
+        "citation cross-check",
+        "in-text reference check"
+      ],
+      "tools": [
+        "APA",
+        "reference list"
+      ],
+      "aliases": []
+    },
+    "complex-workflow-mapper": {
+      "category": "AI and workflows",
+      "tags": [
+        "workflow mapping",
+        "process architecture",
+        "handoff analysis",
+        "نقشه فرایند",
+        "گردش کار"
+      ],
+      "synonyms": [
+        "workflow decomposition",
+        "process map",
+        "operating model"
+      ],
+      "tools": [
+        "swimlane",
+        "BPMN"
+      ],
+      "aliases": []
+    },
+    "data-quality-validation-auditor": {
+      "category": "Product and engineering",
+      "tags": [
+        "data quality",
+        "data profiling",
+        "schema validation",
+        "کیفیت داده",
+        "اعتبارسنجی داده"
+      ],
+      "synonyms": [
+        "data integrity",
+        "dataset audit",
+        "lineage review"
+      ],
+      "tools": [
+        "CSV",
+        "SQL",
+        "JSON Schema",
+        "Python"
+      ],
+      "aliases": []
+    },
+    "document-diff-auditor": {
+      "category": "Writing and documents",
+      "tags": [
+        "document comparison",
+        "change detection",
+        "text diff",
+        "مقایسه سند",
+        "ردیابی تغییرات"
+      ],
+      "synonyms": [
+        "version comparison",
+        "change audit",
+        "revision diff"
+      ],
+      "tools": [
+        "DOCX",
+        "Markdown",
+        "Python"
+      ],
+      "aliases": []
+    },
+    "document-revision-integrity-manager": {
+      "category": "Writing and documents",
+      "tags": [
+        "document revision",
+        "baseline integrity",
+        "change provenance",
+        "سلامت بازنگری سند",
+        "حفظ نسخه مبنا"
+      ],
+      "synonyms": [
+        "revision control",
+        "change ledger",
+        "document traceability"
+      ],
+      "tools": [
+        "DOCX",
+        "diff report",
+        "change log"
+      ],
+      "aliases": []
+    },
+    "evidence-driven-document-enricher": {
+      "category": "Research and evidence",
+      "tags": [
+        "targeted enrichment",
+        "evidence integration",
+        "document gap filling",
+        "غنی سازی مستند",
+        "تکمیل مبتنی بر شواهد"
+      ],
+      "synonyms": [
+        "research-backed additions",
+        "focused document enhancement"
+      ],
+      "tools": [
+        "citations",
+        "evidence table"
+      ],
+      "aliases": []
+    },
+    "evidence-driven-technical-troubleshooter": {
+      "category": "Product and engineering",
+      "tags": [
+        "technical troubleshooting",
+        "reproducible diagnosis",
+        "incident debugging",
+        "عیب یابی فنی",
+        "تشخیص خطا"
+      ],
+      "synonyms": [
+        "root cause analysis",
+        "technical issue diagnosis"
+      ],
+      "tools": [
+        "logs",
+        "environment capture",
+        "rollback plan"
+      ],
+      "aliases": []
+    },
+    "evidence-synthesis-and-appraisal": {
+      "category": "Research and evidence",
+      "tags": [
+        "evidence synthesis",
+        "critical appraisal",
+        "systematic review",
+        "ترکیب شواهد",
+        "ارزیابی شواهد"
+      ],
+      "synonyms": [
+        "literature synthesis",
+        "evidence certainty",
+        "study quality"
+      ],
+      "tools": [
+        "PRISMA",
+        "evidence table"
+      ],
+      "aliases": []
+    },
+    "evidence-to-infographic": {
+      "category": "Visual communication",
+      "tags": [
+        "infographic",
+        "data visualization",
+        "visual evidence",
+        "اینفوگرافیک",
+        "نمایش داده"
+      ],
+      "synonyms": [
+        "infographic brief",
+        "chart narrative"
+      ],
+      "tools": [
+        "JSON Schema",
+        "SVG",
+        "chart specification"
+      ],
+      "aliases": []
+    },
+    "evidence-to-visual-publication": {
+      "category": "Visual communication",
+      "tags": [
+        "visual publication",
+        "evidence communication",
+        "editorial design",
+        "انتشار بصری",
+        "طراحی مبتنی بر شواهد"
+      ],
+      "synonyms": [
+        "research graphic",
+        "visual report"
+      ],
+      "tools": [
+        "SVG",
+        "PDF",
+        "charts"
+      ],
+      "aliases": []
+    },
+    "experience-to-skill-extractor": {
+      "category": "AI and workflows",
+      "tags": [
+        "workflow extraction",
+        "process codification",
+        "skill authoring",
+        "استخراج مهارت",
+        "تبدیل تجربه به مهارت"
+      ],
+      "synonyms": [
+        "turn process into instructions",
+        "reusable workflow"
+      ],
+      "tools": [
+        "Agent Skills",
+        "SKILL.md"
+      ],
+      "aliases": []
+    },
+    "fintech-payments-product-specifier": {
+      "category": "Product and engineering",
+      "tags": [
+        "payments",
+        "fintech",
+        "POS",
+        "payment switching",
+        "پرداخت",
+        "فین تک",
+        "پایانه فروش"
+      ],
+      "synonyms": [
+        "transaction lifecycle",
+        "payment product",
+        "merchant acquiring"
+      ],
+      "tools": [
+        "authorization",
+        "settlement",
+        "reconciliation",
+        "disputes"
+      ],
+      "aliases": []
+    },
+    "long-document-integrity-editor": {
+      "category": "Writing and documents",
+      "tags": [
+        "long document editing",
+        "structural preservation",
+        "document QA",
+        "ویرایش سند بلند",
+        "سلامت سند"
+      ],
+      "synonyms": [
+        "book-length editing",
+        "document integrity"
+      ],
+      "tools": [
+        "DOCX",
+        "Python",
+        "VBA"
+      ],
+      "aliases": []
+    },
+    "manuscript-copy-and-line-editor": {
+      "category": "Writing and documents",
+      "tags": [
+        "copy editing",
+        "line editing",
+        "author voice",
+        "ویرایش زبانی",
+        "ویرایش جمله"
+      ],
+      "synonyms": [
+        "sentence editing",
+        "prose editing",
+        "copyedit"
+      ],
+      "tools": [
+        "style sheet",
+        "change tracking"
+      ],
+      "aliases": []
+    },
+    "multilingual-document-formatter-qa": {
+      "category": "Writing and documents",
+      "tags": [
+        "multilingual formatting",
+        "RTL",
+        "bidirectional text",
+        "document accessibility",
+        "قالب بندی چندزبانه",
+        "متن راست به چپ"
+      ],
+      "synonyms": [
+        "mixed-script layout",
+        "Arabic script QA",
+        "right-to-left documents"
+      ],
+      "tools": [
+        "DOCX",
+        "PDF",
+        "EPUB",
+        "Unicode"
+      ],
+      "aliases": []
+    },
+    "persian-document-formatter-qa": {
+      "category": "Writing and documents",
+      "tags": [
+        "Persian documents",
+        "RTL Word",
+        "Persian typography",
+        "قالب بندی فارسی",
+        "ورد فارسی"
+      ],
+      "synonyms": [
+        "Farsi DOCX",
+        "Persian RTL formatting"
+      ],
+      "tools": [
+        "Microsoft Word",
+        "VBA",
+        "lxml",
+        "DOCX"
+      ],
+      "aliases": []
+    },
+    "presentation-architecture-and-storytelling": {
+      "category": "Visual communication",
+      "tags": [
+        "presentation design",
+        "slide narrative",
+        "storytelling",
+        "ساخت ارائه",
+        "روایت اسلاید"
+      ],
+      "synonyms": [
+        "deck architecture",
+        "executive briefing",
+        "slide planning"
+      ],
+      "tools": [
+        "PowerPoint",
+        "speaker notes",
+        "visual brief"
+      ],
+      "aliases": []
+    },
+    "product-analytics-and-experimentation": {
+      "category": "Product and engineering",
+      "tags": [
+        "product analytics",
+        "experimentation",
+        "A/B testing",
+        "metrics",
+        "تحلیل محصول",
+        "آزمایش محصول"
+      ],
+      "synonyms": [
+        "funnel analysis",
+        "retention analysis",
+        "causal inference"
+      ],
+      "tools": [
+        "event taxonomy",
+        "SQL",
+        "power analysis"
+      ],
+      "aliases": []
+    },
+    "product-management-and-specification": {
+      "category": "Product and engineering",
+      "tags": [
+        "product management",
+        "product strategy",
+        "product discovery",
+        "PRD",
+        "roadmap",
+        "prioritization",
+        "مدیریت محصول",
+        "نیازمندی محصول"
+      ],
+      "synonyms": [
+        "product specification",
+        "product brief",
+        "product planning",
+        "product requirements"
+      ],
+      "tools": [
+        "decision record",
+        "roadmap",
+        "metric tree"
+      ],
+      "aliases": []
+    },
+    "project-skill-orchestrator": {
+      "category": "AI and workflows",
+      "tags": [
+        "skill discovery",
+        "skill installation",
+        "workflow routing",
+        "پیدا کردن مهارت",
+        "نصب مهارت"
+      ],
+      "synonyms": [
+        "find project skills",
+        "select and apply skills"
+      ],
+      "tools": [
+        "Git",
+        "GitHub",
+        "Agent Skills"
+      ],
+      "aliases": []
+    },
+    "reference-record-verifier": {
+      "category": "Research and evidence",
+      "tags": [
+        "reference verification",
+        "bibliographic metadata",
+        "DOI verification",
+        "اعتبارسنجی منبع",
+        "بررسی DOI"
+      ],
+      "synonyms": [
+        "source identity check",
+        "bibliography validation"
+      ],
+      "tools": [
+        "Crossref",
+        "DOI",
+        "ISBN"
+      ],
+      "aliases": []
+    },
+    "reference-recovery-citation-auditor": {
+      "category": "Research and evidence",
+      "tags": [
+        "citation recovery",
+        "reference repair",
+        "citation audit",
+        "بازیابی منبع",
+        "اصلاح ارجاع"
+      ],
+      "synonyms": [
+        "broken citation repair",
+        "reference reconstruction"
+      ],
+      "tools": [
+        "DOI",
+        "Crossref",
+        "bibliography"
+      ],
+      "aliases": []
+    },
+    "research-design-methodology-auditor": {
+      "category": "Research and evidence",
+      "tags": [
+        "research methodology",
+        "study design",
+        "validity audit",
+        "روش تحقیق",
+        "طرح پژوهش"
+      ],
+      "synonyms": [
+        "methodological review",
+        "research design critique"
+      ],
+      "tools": [
+        "CONSORT",
+        "PRISMA",
+        "STROBE"
+      ],
+      "aliases": []
+    },
+    "research-resource-discovery": {
+      "category": "Research and evidence",
+      "tags": [
+        "research discovery",
+        "literature search",
+        "academic sources",
+        "business research",
+        "جستجوی پژوهش",
+        "منابع علمی"
+      ],
+      "synonyms": [
+        "find papers",
+        "find research",
+        "source discovery",
+        "literature search"
+      ],
+      "tools": [
+        "Crossref",
+        "OpenAlex",
+        "arXiv",
+        "Europe PMC",
+        "web search"
+      ],
+      "aliases": []
+    },
+    "research-to-document-enricher": {
+      "category": "Research and evidence",
+      "tags": [
+        "research-backed revision",
+        "document research",
+        "evidence provenance",
+        "بازنگری مبتنی بر پژوهش",
+        "پژوهش و سند"
+      ],
+      "synonyms": [
+        "research to manuscript",
+        "integrated evidence revision"
+      ],
+      "tools": [
+        "citations",
+        "change ledger",
+        "research log"
+      ],
+      "aliases": []
+    },
+    "safe-batch-file-text-automator": {
+      "category": "File automation",
+      "tags": [
+        "batch file automation",
+        "safe text operations",
+        "file organization",
+        "اتوماسیون امن فایل",
+        "پردازش گروهی فایل"
+      ],
+      "synonyms": [
+        "bulk document operations",
+        "safe batch processing"
+      ],
+      "tools": [
+        "Python",
+        "filesystem",
+        "JSON plan"
+      ],
+      "aliases": []
+    },
+    "safe-batch-text-replacement": {
+      "category": "File automation",
+      "tags": [
+        "text replacement",
+        "bulk find replace",
+        "safe editing",
+        "جایگزینی متن",
+        "جستجو و جایگزینی"
+      ],
+      "synonyms": [
+        "batch find-and-replace",
+        "literal text replacement"
+      ],
+      "tools": [
+        "Python",
+        "UTF-8",
+        "backup"
+      ],
+      "aliases": []
+    },
+    "safe-file-batch-organizer": {
+      "category": "File automation",
+      "tags": [
+        "file organization",
+        "batch move",
+        "file migration",
+        "سازماندهی فایل",
+        "جابجایی گروهی فایل"
+      ],
+      "synonyms": [
+        "bulk file moves",
+        "safe file moves"
+      ],
+      "tools": [
+        "Python",
+        "JSON move plan",
+        "filesystem"
+      ],
+      "aliases": []
+    },
+    "software-requirements-specifier": {
+      "category": "Product and engineering",
+      "tags": [
+        "software requirements",
+        "system behavior",
+        "acceptance criteria",
+        "نیازمندی نرم افزار",
+        "مشخصات سامانه"
+      ],
+      "synonyms": [
+        "software specification",
+        "technical requirements",
+        "SRS"
+      ],
+      "tools": [
+        "state machine",
+        "traceability matrix",
+        "test cases"
+      ],
+      "aliases": []
+    },
+    "thesis-defense-presentation-planner": {
+      "category": "Visual communication",
+      "tags": [
+        "thesis defense",
+        "academic presentation",
+        "doctoral defense",
+        "ارائه دفاع",
+        "دفاع پایان نامه"
+      ],
+      "synonyms": [
+        "viva presentation",
+        "dissertation defense"
+      ],
+      "tools": [
+        "PowerPoint",
+        "research gap",
+        "Q&A"
+      ],
+      "aliases": []
+    },
+    "workflow-failure-analysis": {
+      "category": "AI and workflows",
+      "tags": [
+        "workflow failure",
+        "incident analysis",
+        "corrective action",
+        "تحلیل شکست فرایند",
+        "تحلیل ریشه ای"
+      ],
+      "synonyms": [
+        "postmortem",
+        "process incident",
+        "failure mode"
+      ],
+      "tools": [
+        "timeline",
+        "5 Whys",
+        "fault tree"
+      ],
+      "aliases": []
+    }
+  },
+  "relationships": [
+    {
+      "from": "product-management-and-specification",
+      "to": "fintech-payments-product-specifier",
+      "type": "specialize",
+      "required": false
+    },
+    {
+      "from": "product-management-and-specification",
+      "to": "business-analysis-and-requirements",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "business-analysis-and-requirements",
+      "to": "software-requirements-specifier",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "software-requirements-specifier",
+      "to": "api-integration-contract-reviewer",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "product-management-and-specification",
+      "to": "product-analytics-and-experimentation",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "data-quality-validation-auditor",
+      "to": "product-analytics-and-experimentation",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "ai-agent-workflow-architect",
+      "to": "ai-workflow-security-privacy-reviewer",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "ai-model-workflow-benchmark-selector",
+      "to": "ai-model-evaluation-troubleshooter",
+      "type": "alternative",
+      "required": false
+    },
+    {
+      "from": "complex-workflow-mapper",
+      "to": "workflow-failure-analysis",
+      "type": "alternative",
+      "required": false
+    },
+    {
+      "from": "evidence-driven-technical-troubleshooter",
+      "to": "workflow-failure-analysis",
+      "type": "alternative",
+      "required": false
+    },
+    {
+      "from": "research-resource-discovery",
+      "to": "evidence-synthesis-and-appraisal",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "research-design-methodology-auditor",
+      "to": "research-resource-discovery",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "reference-record-verifier",
+      "to": "reference-recovery-citation-auditor",
+      "type": "integrated",
+      "required": false
+    },
+    {
+      "from": "citation-consistency-auditor",
+      "to": "reference-recovery-citation-auditor",
+      "type": "integrated",
+      "required": false
+    },
+    {
+      "from": "evidence-driven-document-enricher",
+      "to": "research-to-document-enricher",
+      "type": "integrated",
+      "required": false
+    },
+    {
+      "from": "evidence-synthesis-and-appraisal",
+      "to": "research-to-document-enricher",
+      "type": "integrated",
+      "required": false
+    },
+    {
+      "from": "document-diff-auditor",
+      "to": "document-revision-integrity-manager",
+      "type": "integrated",
+      "required": false
+    },
+    {
+      "from": "long-document-integrity-editor",
+      "to": "document-revision-integrity-manager",
+      "type": "integrated",
+      "required": false
+    },
+    {
+      "from": "book-manuscript-developmental-reviewer",
+      "to": "manuscript-copy-and-line-editor",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "multilingual-document-formatter-qa",
+      "to": "persian-document-formatter-qa",
+      "type": "specialize",
+      "required": false
+    },
+    {
+      "from": "presentation-architecture-and-storytelling",
+      "to": "thesis-defense-presentation-planner",
+      "type": "specialize",
+      "required": false
+    },
+    {
+      "from": "evidence-to-infographic",
+      "to": "evidence-to-visual-publication",
+      "type": "integrated",
+      "required": false
+    },
+    {
+      "from": "safe-batch-text-replacement",
+      "to": "safe-batch-file-text-automator",
+      "type": "integrated",
+      "required": false
+    },
+    {
+      "from": "safe-file-batch-organizer",
+      "to": "safe-batch-file-text-automator",
+      "type": "integrated",
+      "required": false
+    },
+    {
+      "from": "experience-to-skill-extractor",
+      "to": "project-skill-orchestrator",
+      "type": "alternative",
+      "required": false
+    }
+  ]
+}

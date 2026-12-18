@@ -90,7 +90,7 @@ Provide the script, dependencies, command examples, dry-run output, test results
 
 ## Practical decision rules
 
-The complete package includes safe_replace.py, file_plan.py and plan_apply.py. Plan ordered stages, verify constraints before each stage, keep independent backups, apply only the requested stage and stop on partial failure. The staged mover requires hard-link support and a quiescent same-filesystem tree; see the mover help and preserve its journal.
+The complete package includes safe_replace.py, file_plan.py and plan_apply.py. Plan ordered stages, verify constraints before each stage, keep independent backups, apply only the requested stage and stop on partial failure. The staged mover requires hard-link support and a quiescent same-filesystem tree; its actual link operation is authoritative for cross-device errors. See the mover help and preserve its journal.
 
 ## Quality gates
 

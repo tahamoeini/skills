@@ -1,0 +1,88 @@
+name: Synchronize generated artifacts for Dependabot requirements
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: dependabot-artifacts-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out trusted base revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Check out Dependabot revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+      - name: Restrict the update to dependency declarations
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed="$(git -C candidate diff --name-only "$BASE_SHA...$HEAD_SHA")"
+          if [ -z "$changed" ] || printf '%s\n' "$changed" | grep -Evq '^(requirements-dev\.txt|skills/[a-z0-9-]+/requirements\.txt)$'; then
+            echo "Refusing to automate a Dependabot PR that changes files outside dependency declarations."
+            printf '%s\n' "$changed"
+            exit 1
+          fi
+          while IFS= read -r file; do
+            mode="$(git -C candidate ls-files -s -- "$file" | awk 'NR == 1 {print $1}')"
+            if [ "$mode" != "100644" ] || [ ! -f "candidate/$file" ] || [ -L "candidate/$file" ]; then
+              echo "Refusing non-regular dependency declaration: $file"
+              exit 1
+            fi
+          done <<EOF
+          $changed
+          EOF
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install trusted validation dependencies
+        run: python -m pip install -r trusted/requirements-dev.txt
+      - name: Regenerate and validate using trusted base tooling
+        run: |
+          python trusted/scripts/build_catalog.py --root candidate
+          python trusted/scripts/validate_collection.py --root candidate --run-tests
+          python candidate/scripts/run_unit_tests.py
+          python candidate/scripts/check_secrets.py
+          python -m compileall -q candidate/scripts candidate/skills candidate/tests
+      - name: Commit generated catalog, registry, evaluation and checksums
+        id: commit
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git -C candidate config user.name "github-actions[bot]"
+          git -C candidate config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C candidate add skills/REGISTRY.json skills/MANIFEST.csv skills/README.md skills/CHECKSUMS.json docs/SKILLS_CATALOG.md evals/cases.json
+          if git -C candidate diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -C candidate commit -m "chore: regenerate skill artifacts for dependency update"
+          git -C candidate push origin "HEAD:$HEAD_REF"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Run the full validation workflow on the updated PR commit
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: gh workflow run validate.yml --repo "$GITHUB_REPOSITORY" --ref "$HEAD_REF"

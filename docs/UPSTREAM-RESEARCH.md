@@ -52,3 +52,14 @@ The public skill landscape changes continuously; this review only samples the so
 - The [Agent Skills authoring guide](https://agentskills.io/skill-creation/best-practices) recommends focused procedures, concrete defaults, reusable scripts for deterministic work, and references that are loaded only when relevant.
 - The [description guide](https://agentskills.io/skill-creation/optimizing-descriptions) recommends describing user intent directly and evaluating both matches and near misses. This pass updated the trigger text and checked descriptions against neighboring package scope.
 - Community discussions on [catalog size and overlapping triggers](https://www.reddit.com/r/claudeskills/comments/1yi9dxk/whats_the_practical_limit_to_the_number_of_skills/) and [description specificity](https://www.reddit.com/r/ClaudeCode/comments/1qwg1x7/deep_dive_why_your_claude_code_skills_activate_20/) informed the task guide and the narrower activation language. These reports describe individual setups. This collection follows the official naming and metadata specification and makes no activation-rate claim.
+
+
+## Official-source refresh for v0.4.0 — 18 December 2026
+
+These sources informed the deeper protocol, security and multilingual references. They are pointers for verification, not copied third-party skill content. Recheck the relevant edition when reviewing a live system.
+
+- [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/): current threat vocabulary for AI workflow review.
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework): NIST notes AI RMF 1.0 is being revised; record the version used and do not claim certification.
+- [OpenAPI specifications](https://spec.openapis.org/oas/): the published index lists current OAS 3.2 editions; check the target service's declared version.
+- [GraphQL specification releases](https://spec.graphql.org/): use a fixed edition when checking schema semantics.
+- [gRPC deadline guidance](https://grpc.io/docs/guides/deadlines/): informs timeout/cancellation questions; verify behavior against the actual language/runtime.
