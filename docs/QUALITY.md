@@ -15,7 +15,7 @@ python scripts/check_secrets.py
 
 Metadata is parsed as YAML. Validation checks skill IDs and descriptions, schemas for collection metadata, registry and evaluation data, local links, generated artifact and package-hash drift, designed activation boundaries, dependency alignment and duplicated shared helpers. The link check verifies local file existence, not external links or anchors. The secret check is a limited, high-signal pattern scan; it does not replace manual privacy review or dedicated dependency/secret scanning.
 
-CI runs these checks on Ubuntu, Windows and macOS with Python 3.11 and 3.12. A Linux container job exercises the same unit suite against the CI container filesystem and includes the staged-move regression for misleading device metadata.
+CI runs these checks on Ubuntu, Windows and macOS 15 with Python 3.11 and 3.12. The macOS version is pinned to keep this compatibility target reproducible. A Linux container job exercises the same unit suite against the CI container filesystem and includes the staged-move regression for misleading device metadata.
 
 ## Designed versus observed evaluation
 
