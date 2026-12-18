@@ -230,7 +230,7 @@ class RegressionTests(unittest.TestCase):
         transaction_target=self.root/"transaction"/".agents"/"skills"
         real_copy=installer.copy_tree_exclusive
         def fail_second_publish(source,destination,target_root):
-            if destination==transaction_target/second_skill:
+            if destination==(transaction_target/second_skill).resolve():
                 raise OSError("injected second-package publish failure")
             return real_copy(source,destination,target_root)
         stdout=io.StringIO();stderr=io.StringIO()
