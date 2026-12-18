@@ -1,10 +1,10 @@
 ---
 name: reference-recovery-citation-auditor
-description: "Use when a manuscript needs both bibliographic verification or repair and in-text citation reconciliation. Deliver corrected records, links to authorities, and a mismatch ledger."
+description: "Use for joint bibliographic identity repair and manuscript citation reconciliation; for metadata-only or citation-only work use the focused counterpart."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -84,6 +84,10 @@ Provide the cleaned reference list, original-to-corrected mapping, duplicates, u
 - A list of broken or inaccessible links.
 - An in-text citation reconciliation report.
 - A list of unresolved records requiring human input.
+
+## Practical decision rules
+
+Sequence the stages: identify and verify records; freeze a canonical identity map; reconcile citation locations; check style only after identity. Keep both ledgers and flag unresolved records rather than silently collapsing multiple editions.
 
 ## Quality gates
 

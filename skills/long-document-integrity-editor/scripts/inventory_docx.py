@@ -3,6 +3,7 @@
 import argparse, hashlib, json, re, sys, zipfile
 from pathlib import Path
 import xml.etree.ElementTree as ET
+from xml.parsers.expat import ParserCreate
 
 NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 MAX_FILE = 100 * 1024 * 1024
@@ -22,11 +23,20 @@ def inventory(path):
         if bad:
             raise ValueError(f"Corrupt archive member: {bad}")
         xml = z.read("word/document.xml")
+    # Expat rejects DTDs/entities before ElementTree sees document content,
+    # including UTF-16 encodings that a byte substring search can miss.
+    parser = ParserCreate()
+    def reject(*_args):
+        raise ValueError("Unsafe DTD/entity declaration")
+    parser.StartDoctypeDeclHandler = reject
+    parser.EntityDeclHandler = reject
+    parser.ExternalEntityRefHandler = reject
+    parser.Parse(xml, True)
     root = ET.fromstring(xml)
     body = root.find(".//w:body", NS)
     paragraphs, headings, tables = [], [], 0
     if body is not None:
-        for child in list(body):
+        for child in body.iter():
             tag = child.tag.rsplit("}", 1)[-1]
             if tag == "p":
                 text = "".join(t.text or "" for t in child.findall(".//w:t", NS))
@@ -39,13 +49,13 @@ def inventory(path):
             elif tag == "tbl":
                 tables += 1
     text_all = "\n".join(p["text"] for p in paragraphs)
-    words = re.findall(r"\w+", text_all, flags=re.UNICODE)
+    words = re.findall(r"\w+(?:\u200c\w+)*", text_all, flags=re.UNICODE)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     return {
         "file": path.name, "sha256": digest, "paragraph_count": len(paragraphs),
         "heading_count": len(headings), "headings": headings, "table_count": tables,
         "word_count_approx": len(words),
-        "note": "Read-only structural inventory. Pagination, visual layout, headers/footers, and some embedded objects require format-aware inspection."
+        "note": "Read-only main-body inventory, including table/control paragraphs and nested tables. Approximate word count preserves ZWNJ within words; headings may contain text. Pagination, visual layout, headers/footers, and embedded objects require separate inspection."
     }
 
 def main():
@@ -56,7 +66,9 @@ def main():
     try:
         result = inventory(args.docx)
         output = json.dumps(result, ensure_ascii=False, indent=2)
-        if args.output: args.output.write_text(output, encoding="utf-8")
+        if args.output:
+            if args.output.resolve() == args.docx.resolve(): raise ValueError("Output must not overwrite input")
+            with args.output.open("x", encoding="utf-8") as out: out.write(output)
         else: print(output)
         return 0
     except Exception as exc:

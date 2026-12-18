@@ -1,10 +1,10 @@
 ---
 name: ai-model-workflow-benchmark-selector
-description: "Use to choose or benchmark AI models, local runtimes, or hosted workflows against representative tasks, output quality, latency, cost, and hardware limits."
+description: "Use to choose or benchmark candidate AI models and runtimes on a representative workload; use troubleshooting for an observed regression."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -86,6 +86,10 @@ Provide the benchmark set, exact configurations, raw results, scoring method, li
 - A task-by-task comparison.
 - A deployment recommendation with caveats.
 - A repeatable benchmark report and retest plan.
+
+## Practical decision rules
+
+Freeze a task-specific evaluation set, record provenance and contamination risks, hold prompts/configuration and environment constant, repeat nondeterministic runs, report dispersion and failure categories. Separate same-hardware results from cross-hardware measurements; do not normalize performance without justified methodology. Verify model identity, pricing and license from current first-party documentation.
 
 ## Quality gates
 

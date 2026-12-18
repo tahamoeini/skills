@@ -1,10 +1,10 @@
 ---
 name: safe-batch-text-replacement
-description: "Use to preview and apply exact, case-sensitive replacements across multiple UTF-8 text files, with scoped globs, backups, and change counts."
+description: "Preview and apply exact case-sensitive replacements across supported UTF-8 text files, with explicit extension filters, scoped globs, backups and change counts."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -51,6 +51,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Apply report with changed/skipped/error files and backup locations.
 - Reusable script and rollback instructions when requested.
 
+## Practical decision rules
+
+The default extension allowlist is .txt .md .csv .log; use --extensions .md .py only when verified as UTF-8 text and authorized. Excluded files are counted; identical find/replace warns. APPLYING is not success: APPLIED follows post-write validation. Use fresh external backup paths and stop on partial failure.
+
 ## Quality gates
 
 - No out-of-root paths or binary transformations.
@@ -67,9 +71,11 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 ## Bundled helper
 
-Run `python scripts/safe_replace.py --help` from the skill folder. For a preview, use `python scripts/safe_replace.py --root 'your-folder' --glob '*.md' --find 'old term' --replace 'new term' --show-diff`. Apply only after reviewing scope and backup space, by adding `--apply --backup-dir 'external-backup-folder'`. Replace placeholders with paths you control. The script accepts an explicit root and glob, limits input to small UTF-8 `.txt`, `.md`, `.csv`, and `.log` files, skips hidden paths and symlinks, and defaults to dry-run. `--apply` requires a backup directory outside the target root; inspect scope and backup space first. The helper is deliberately exact-match only and does not parse Office/PDF files.
+Run `python scripts/safe_replace.py --help` from the skill folder. For a preview, use `python scripts/safe_replace.py --root 'your-folder' --glob '*.md' --find 'old term' --replace 'new term' --show-diff`. Apply only after reviewing scope and backup space, by adding `--apply --backup-dir 'external-backup-folder'`. Replace placeholders with paths you control. The script accepts an explicit root and glob, defaults to small UTF-8 `.txt`, `.md`, `.csv`, and `.log` files; explicit `--extensions` can add verified text suffixes, skips hidden paths and symlinks, and defaults to dry-run. `--apply` requires a backup directory outside the target root; inspect scope and backup space first. The helper is deliberately exact-match only and does not parse Office/PDF files.
 
 ## Supporting resources
 
 - [Designed evaluation cases](evals/test-cases.md)
 
+
+Use [the output template](templates/output.md) for a structured handoff.

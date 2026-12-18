@@ -1,10 +1,10 @@
 ---
 name: evidence-driven-technical-troubleshooter
-description: "Use to diagnose a software, configuration, dependency, or runtime failure with logs, competing hypotheses, and the smallest reversible fix."
+description: "Diagnose an observed software, dependency, configuration or runtime failure with logs, competing hypotheses, and a reversible fix; use workflow failure analysis for cross-party incidents."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -86,6 +86,10 @@ Provide root-cause confidence, evidence, exact changes, commands, verification r
 - A minimal remediation plan.
 - Verification and regression results.
 - Rollback instructions and a reusable incident note.
+
+## Practical decision rules
+
+Capture an environment fingerprint (versions, OS, runtime, configuration and relevant resource constraints, redacted). Isolate dependencies where practicable, label reproduction confidence, define test and rollback criteria before mutation, verify the original symptom and regression paths, and stop if evidence cannot discriminate hypotheses or a fix exceeds scope.
 
 ## Quality gates
 

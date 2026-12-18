@@ -4,3 +4,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /skills/persian-document-formatter-qa
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /skills/evidence-to-infographic
+    schedule:
+      interval: weekly

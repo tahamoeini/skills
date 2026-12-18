@@ -1,10 +1,10 @@
 ---
 name: research-design-methodology-auditor
-description: "Audit a study, thesis, or proposal for alignment among its question, theory, constructs, methods, evidence, analysis, and claims. Use other skills for source discovery or evidence synthesis."
+description: "Audit a study, thesis or proposal for alignment of question, theory, constructs, methods, evidence, analysis and claims; not source discovery or synthesis."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
@@ -24,7 +24,7 @@ Give researchers a concrete, evidence-aware audit of whether their research ques
 - Checking whether hypotheses, constructs, operationalization, sampling, data, analysis, and claims are aligned.
 - Deciding whether a proposed method can answer a stated question or support a stated inference.
 
-For source discovery, use research-resource discovery. For synthesis and appraisal of a supplied source set, use evidence-synthesis-and-appraisal. This skill audits the design logic that connects the evidence to the research claim.
+For source discovery, use research-resource-discovery. For synthesis and appraisal of a supplied source set, use evidence-synthesis-and-appraisal. This skill audits the design logic that connects the evidence to the research claim.
 
 ## Boundaries
 
@@ -64,6 +64,10 @@ Use whatever is provided: research problem, questions, objectives, theoretical f
 - Optional revised question, hypothesis, method, or analysis plan only when requested; mark it as a proposal.
 
 Use the templates below when a structured review handoff helps.
+
+## Practical decision rules
+
+Load [the study-type profile](references/study-profiles.md) when appropriate: quantitative, qualitative, mixed methods, conceptual and design science. Scrutinize estimands, selection, missingness, measurement validity, assumptions, competing explanations and design-specific inference limits.
 
 ## Quality gates
 

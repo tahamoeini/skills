@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 — 2026-12-18
+
+- Normalized registry categories, verification dates and validation. Bounded responses, handled HTTP-date Retry-After and reduced leakage in network error reporting.
+
 ## 0.3.1 — 2026-12-17
 
 - Added explicit activation expectations to all designed evaluation cases; these are not measured trigger results.

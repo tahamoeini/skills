@@ -1,10 +1,10 @@
 ---
 name: evidence-to-visual-publication
-description: "Use when an evidence set needs to be synthesized and turned into a public-facing visual or publication handoff with claim provenance, captions, and accessibility checks."
+description: "Synthesize evidence and turn it into a public-facing visual or publication handoff with provenance and accessibility checks; use infographic for already approved content."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -52,6 +52,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Visual brief or rendered asset and accessible text alternative.
 - Source note, caveats, and QA checklist.
 
+## Practical decision rules
+
+Stage evidence appraisal → claim ledger → visual narrative → production brief → accessibility and render QA. Reuse the focused infographic workflow when installed; never claim render validation on an unrendered handoff.
+
 ## Quality gates
 
 - Every numeric or factual claim is traceable.
@@ -70,3 +74,5 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 - [Designed evaluation cases](evals/test-cases.md)
 
+
+Use [the output template](templates/output.md) for a structured handoff.

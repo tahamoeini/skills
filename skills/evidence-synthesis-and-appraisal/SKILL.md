@@ -1,10 +1,10 @@
 ---
 name: evidence-synthesis-and-appraisal
-description: "Use to appraise a supplied or retrieved set of sources and synthesize what supports, contradicts, or leaves a claim unresolved. Produce a traceable evidence matrix."
+description: "Appraise and synthesize a supplied or retrieved evidence set against a question, including contradictions, bias and certainty; use discovery when sources have not been identified."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -53,6 +53,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Claim-by-claim synthesis including disagreement, gaps, and confidence rationale.
 - Unresolved verification or screening questions.
 
+## Practical decision rules
+
+Select appraisal criteria by design: experimental assignment/attrition, observational confounding and measurement, qualitative sampling/reflexivity and interpretation, reviews search/selection and overlap, technical benchmarks reproducibility, official records jurisdiction/effective version. Assess directness, precision, consistency and risk of bias without claiming formal certainty scoring unless a suitable documented method is applied; distinguish heterogeneity from disagreement.
+
 ## Quality gates
 
 - Every finding maps to an inspected source and location.
@@ -71,3 +75,5 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 - [Designed evaluation cases](evals/test-cases.md)
 
+
+Use [the output template](templates/output.md) for a structured handoff.

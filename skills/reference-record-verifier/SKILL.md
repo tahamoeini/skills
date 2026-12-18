@@ -1,10 +1,10 @@
 ---
 name: reference-record-verifier
-description: "Use to verify or repair bibliographic identity and metadata, including broken DOIs, missing fields, editions, duplicate candidates, corrections, and publication status."
+description: "Verify or repair bibliographic identity and metadata for papers, books, standards, laws, datasets, patents, reports and archival sources; not in-text citation matching."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -53,6 +53,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Confirmed duplicates and ambiguous matches kept separate.
 - Clean metadata export when requested.
 
+## Practical decision rules
+
+Use type-specific identifiers: edition/ISBN for books, standard number/version for standards, jurisdiction/document/version for laws, dataset release and persistent identifier, patent authority/publication number, agency/report number, conference/proceedings version or archive locator. Verify against original registries or issuers and retain ambiguous variants.
+
 ## Quality gates
 
 - Successful identifier resolution is not enough; identity is checked.
@@ -71,3 +75,5 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 - [Designed evaluation cases](evals/test-cases.md)
 
+
+Use [the output template](templates/output.md) for a structured handoff.

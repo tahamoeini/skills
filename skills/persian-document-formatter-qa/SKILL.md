@@ -1,11 +1,11 @@
 ---
 name: persian-document-formatter-qa
-description: "Use to audit or format Persian, Arabic, and mixed-script RTL/LTR Word DOCX files: language, ZWNJ, numerals, punctuation, tables, headings, and layout. برای اصلاح اسناد ورد فارسی و راست‌به‌چپ."
+description: "Audit or format Persian-first and Arabic/mixed RTL/LTR Word DOCX files: language, ZWNJ, numerals, punctuation, tables, headings and layout. اصلاح اسناد ورد فارسی."
 license: MIT
 compatibility: Microsoft Word desktop for VBA helpers; Python with lxml for the read-only DOCX audit script.
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 
@@ -55,6 +55,10 @@ If a choice is not specified, preserve the existing formatting and report the de
 8. **Repair tables and references contextually.** Distinguish table column direction from cell paragraph direction and vertical alignment. Preserve merged/nested cells, widths, headers, captions, footnotes, citation punctuation, DOI, and URLs. Do not claim APA compliance or reference validity from visual formatting alone.
 9. **Apply page layout last.** Change paper size, margins, headers/footers, section breaks, page numbering, and keep/widow/orphan settings only against an explicit profile. Recheck pagination after font or spacing changes.
 10. **Validate and report.** Re-open the output, rerun the audit, compare source and output, inspect rendered pages in the target application, and sample-check tables, references, footnotes, headers, and mixed-direction passages. Deliver the revised copy, change log, audit report, and unresolved-review list.
+
+## Practical decision rules
+
+Use the multilingual document QA skill for general script/locale direction and other formats; retain this specialist for Word/Persian orthography. Never transfer Persian mappings to unrelated languages or assume proofing language from script. Distinguish structured XML findings, macro execution and visual verification.
 
 ## Rules
 

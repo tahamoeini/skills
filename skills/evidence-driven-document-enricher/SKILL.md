@@ -1,10 +1,10 @@
 ---
 name: evidence-driven-document-enricher
-description: "Use to fill specific evidence gaps in an existing report, article, or manuscript and integrate verified findings while preserving the original argument and scope."
+description: "Fill specific evidence gaps in an existing document, integrating verified findings while preserving scope; use the integrated research workflow for end-to-end revision."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -85,6 +85,10 @@ Check coherence, redundancy, claim support, citations, reference list, terminolo
 - Updated citations and references where verified.
 - A change log showing where evidence was integrated.
 - A remaining-gaps and limitations report.
+
+## Practical decision rules
+
+Locate each gap, identify the evidence needed and acceptable source types, log candidates screened and excluded, and connect every proposed insertion to an evidence location. Keep original text when evidence is weak or contrary until a qualified alternative is agreed.
 
 ## Quality gates
 

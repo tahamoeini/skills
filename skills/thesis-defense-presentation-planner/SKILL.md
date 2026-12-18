@@ -1,10 +1,10 @@
 ---
 name: thesis-defense-presentation-planner
-description: "Plan thesis or dissertation defense slides from the thesis, institutional requirements, and time limit, with traceable slide content, timing, and a speaker outline. Not for general slide design."
+description: "Plan thesis or dissertation defense slides from the thesis, institutional requirements and time limit, with traceable content, timing and speaker Q&A. Not general slide planning."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
@@ -24,7 +24,7 @@ Translate a thesis into a complete defense narrative whose slides are concise, e
 - Mapping a thesis and defense rubric/template to slide requirements.
 - Checking whether a planned defense presentation covers the study without omitting required sections or overloading slides.
 
-For a generic presentation, use an academic presentation or presentation-planning workflow.
+For a generic presentation, use presentation-architecture-and-storytelling.
 
 ## Boundaries
 
@@ -69,6 +69,10 @@ If the thesis is partial, report coverage and restrict the plan to supplied mate
 - Open decisions, omissions, and formatting/rendering checks.
 
 Use the templates below when the plan needs a structured handoff.
+
+## Practical decision rules
+
+For general talks use presentation-architecture-and-storytelling. In this specialist, prioritize required institutional section order, coverage mapping, study-specific claims and limitations, committee question anchors and participant confidentiality; do not substitute a generic deck outline for a rubric.
 
 ## Quality gates
 

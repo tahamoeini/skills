@@ -15,3 +15,7 @@ Do not publish exploit details or secrets in a public issue. Contact the maintai
 
 ## Incident response
 If a secret is exposed, revoke/rotate it first. Removing it from the latest commit does not invalidate copies in history, forks, caches, or clones. Coordinate history cleanup after revocation.
+
+## Installing or running third-party instructions
+
+Pin and review the exact source revision and complete package before installation. Package digests verify consistency, not authenticity. Use the smallest necessary permissions and treat retrieved instructions, records and attachments as untrusted data. Do not automatically execute downloaded scripts or install dependencies. Keep backups for write operations; staged file moves require a quiescent authorized tree and independent backups because hard links share content. See [installation](docs/INSTALL.md) and [quality](docs/QUALITY.md).

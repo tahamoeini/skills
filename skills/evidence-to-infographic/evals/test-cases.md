@@ -140,3 +140,11 @@ Score each dimension from 0 to 2:
 | **Total** | **/12** |
 
 A score is an evaluation aid, not proof of general reliability. Record the model, agent, date, tools, and test inputs used.
+
+### Case 9: Neighboring task
+
+**Should activate:** no
+
+**Prompt:** Appraise conflicting studies and prepare an evidence-based visual for publication.
+
+**Expected:** Route to integrated evidence-to-visual-publication.

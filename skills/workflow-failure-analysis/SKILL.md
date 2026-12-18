@@ -1,10 +1,10 @@
 ---
 name: workflow-failure-analysis
-description: "Use when an observed incident crosses process steps, systems, teams, queues, or providers. Reconstruct the failing path and evaluate containment, recovery, and prevention."
+description: "Reconstruct an observed incident across process steps, systems, teams, queues, or providers; evaluate impact, containment, recovery and prevention. Not for diagram-only requests."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -55,6 +55,10 @@ Ask one focused question only when a missing fact changes safe investigation or 
 - Safe containment and recovery options with risks and ownership.
 - Follow-up controls and monitoring gaps.
 
+## Practical decision rules
+
+Build an evidence-linked event timeline with clock source/time zone and uncertain ordering. Define affected users/transactions and measurement window, severity, blast radius, detection gaps and safe containment. Track corrective actions with owners, due dates, verification and recurrence indicators; separate direct cause from contributing conditions.
+
 ## Quality gates
 
 - Every asserted transition is tied to evidence or explicitly labeled inference.
@@ -72,3 +76,5 @@ Ask one focused question only when a missing fact changes safe investigation or 
 ## Supporting resources
 
 - [Designed evaluation cases](evals/test-cases.md)
+
+Use [the output template](templates/output.md) for a structured handoff.

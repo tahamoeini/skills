@@ -1,10 +1,10 @@
 ---
 name: ai-model-evaluation-troubleshooter
-description: "Use when an AI model or pipeline is failing or regressing and you need to diagnose the cause and compare models or configurations under the same conditions."
+description: "Use to diagnose an observed AI model or pipeline regression with controlled comparisons; use benchmarking alone for selecting a working model."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -52,6 +52,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Fault hypothesis table with experiments and evidence.
 - Comparable results and recommendation with limitations/rollback.
 
+## Practical decision rules
+
+Record model/runtime versions, prompt template, decoding settings, fixture provenance and health baseline. Separate ingestion, model, retrieval, tool and post-processing hypotheses. Stop comparing once a discriminating check isolates the failure; quantify repeat variability and verify the smallest fix on held-out cases.
+
 ## Quality gates
 
 - Candidate comparisons share data, prompts, and scoring where possible.
@@ -70,3 +74,5 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 - [Designed evaluation cases](evals/test-cases.md)
 
+
+Use [the output template](templates/output.md) for a structured handoff.

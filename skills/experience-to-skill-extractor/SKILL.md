@@ -1,10 +1,10 @@
 ---
 name: experience-to-skill-extractor
-description: "Use to convert a repeatable workflow, playbook, or solved task into a portable Agent Skill with clear triggers, decision rules, reusable resources, and measurable outcomes."
+description: "Extract a portable Agent Skill from a repeatable workflow, execution trace or documented process, including decision rules, reusable resources and evaluation cases. Not for installing existing skills."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -87,6 +87,10 @@ Test with a clean context and generic examples. Remove private data, check licen
 - Evaluation cases and acceptance rubric.
 - A privacy and licensing checklist.
 - A release note and version/maturity statement.
+
+## Practical decision rules
+
+Extract from successful and failed traces, user corrections and observed constraints; generalize personal details and separate transferable procedure from one-off context. Before publication, validate package structure, local resources, positive/negative scenarios, script permissions, provenance, reuse rights and privacy. Do not equate validation with actual model evaluation.
 
 ## Quality gates
 

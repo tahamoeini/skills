@@ -1,10 +1,10 @@
 ---
 name: complex-workflow-mapper
-description: "Use to map how a process or system works, including handoffs, decision branches, state transitions, and exception paths. Return a diagram and ownership or recovery notes as needed."
+description: "Map business, service, organizational, data or human-AI workflows, including actors, handoffs, states, branches and exceptions; use incident analysis for an observed failure."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -85,6 +85,10 @@ Walk through at least one successful case, one rejected case, one timeout/failur
 - One or more diagrams in a suitable syntax.
 - Ownership and handoff matrix.
 - Assumptions, dependencies, and open decisions.
+
+## Practical decision rules
+
+Choose the diagram based on the question: activity/decision flow for governance, sequence for service/API interactions, state for lifecycle, data flow for lineage. Show current vs proposed behavior, authority and ownership; a process diagram is not architecture validation.
 
 ## Quality gates
 

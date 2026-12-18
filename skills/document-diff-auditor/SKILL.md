@@ -1,10 +1,10 @@
 ---
 name: document-diff-auditor
-description: "Use to compare two existing text or document versions and produce a change ledger covering additions, deletions, edits, moves, and supported structure or layout differences."
+description: "Compare two existing document versions and report textual, structural or layout differences, additions/deletions and likely moves; use revision manager for editing plus audit."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -87,6 +87,10 @@ Sample-check high-impact changes against both source files. Ensure every highlig
 - A highlighted copy only when the output tool can preserve the source format.
 - A machine-readable JSON or CSV report when requested.
 - A limitations and ambiguity section.
+
+## Practical decision rules
+
+Select format-aware extraction for DOCX tables/fields, PDF/OCR, Markdown or HTML. Report table cells, references and layout separately where comparable. The text helper identifies unique moves only across delete/insert blocks; it can miss moves inside changed blocks and normalizes whitespace for matching. Avoid writing output over inputs.
 
 ## Quality gates
 

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "last_reviewed": "2026-12-17",
   "purpose": "Curated discovery map. This is not an exhaustive census or a guarantee of access, API availability, or current service status.",
   "maintenance_policy": "Recheck official service and API documentation before automation. Do not scrape services that prohibit it. Preserve access and verification caveats.",
@@ -18,7 +18,8 @@
       ],
       "notes": "Use through an authorized native search/browser. No assumption of unrestricted automated scraping.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "bing-search",
@@ -34,7 +35,8 @@
       ],
       "notes": "Use native search/browser or a currently documented authorized API; verify API availability and terms.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "duckduckgo",
@@ -50,7 +52,8 @@
       ],
       "notes": "Use interactive/native search; do not assume a stable public search API.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "brave-search",
@@ -66,7 +69,8 @@
       ],
       "notes": "Use interactive/native search; verify API pricing and terms before programmatic integration.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "google-scholar",
@@ -85,7 +89,8 @@
       ],
       "notes": "Broad scholarly discovery. Respect robots.txt; Google states it does not provide bulk access and limits results per query. Do not scrape.",
       "api_docs": "https://scholar.google.com/intl/us/scholar/help.html",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "semantic-scholar",
@@ -102,7 +107,8 @@
       ],
       "notes": "Academic Graph API uses x-api-key when provided; shared limits apply without a key.",
       "api_docs": "https://api.semanticscholar.org/api-docs",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "openalex",
@@ -121,7 +127,8 @@
       ],
       "notes": "Broad open scholarly knowledge graph. Check current free allowance, key requirements, query syntax, and pricing.",
       "api_docs": "https://help.openalex.org/api/",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "crossref",
@@ -138,7 +145,8 @@
       ],
       "notes": "Public REST API requires no registration. Include a real mailto contact for the polite pool, cache, and back off on 429.",
       "api_docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "openaire",
@@ -157,7 +165,8 @@
       ],
       "notes": "Graph API documents V3 stable parameter queries and V4 filter queries; check current version and limits.",
       "api_docs": "https://graph.openaire.eu/docs/access/",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "base",
@@ -174,12 +183,13 @@
       ],
       "notes": "Academic search engine for repository content; verify current API access and registration conditions.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "core",
       "name": "CORE",
-      "category": "open_access_aggregator",
+      "category": "open-access-aggregator",
       "url": "https://core.ac.uk/",
       "access": "public_search_api_key",
       "automation": "public_search_api_key",
@@ -190,7 +200,8 @@
       ],
       "notes": "Search interface is public; programmatic API requires registration/API key. Do not assume anonymous API access.",
       "api_docs": "https://core.ac.uk/services/api",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "lens",
@@ -206,7 +217,8 @@
       ],
       "notes": "Free and paid capabilities vary; verify API eligibility and terms.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "dimensions",
@@ -224,7 +236,8 @@
       ],
       "notes": "Access and export features vary by plan and institution.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "scopus",
@@ -240,7 +253,8 @@
       ],
       "notes": "Subscription database; use only through authorized institutional or individual access.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "web-of-science",
@@ -256,12 +270,13 @@
       ],
       "notes": "Subscription database; use only through authorized access.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "doaj",
       "name": "Directory of Open Access Journals",
-      "category": "open_access_directory",
+      "category": "open-access-directory",
       "url": "https://doaj.org/",
       "access": "public",
       "automation": "public_search_feeds_oai_pmh_api_conditions",
@@ -271,12 +286,13 @@
       ],
       "notes": "Public search, feeds, CSV, and OAI-PMH are available; API key requirements vary by API function.",
       "api_docs": "https://doaj.org/docs/faq/",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "doab",
       "name": "Directory of Open Access Books",
-      "category": "open_access_books",
+      "category": "open-access-books",
       "url": "https://www.doabooks.org/",
       "access": "public",
       "automation": "manual_or_metadata_harvest",
@@ -287,12 +303,13 @@
       ],
       "notes": "Check the book-level license and publisher record.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "oapen",
       "name": "OAPEN Library",
-      "category": "open_access_books",
+      "category": "open-access-books",
       "url": "https://www.oapen.org/",
       "access": "public",
       "automation": "manual_or_metadata_harvest",
@@ -302,7 +319,8 @@
       ],
       "notes": "Verify each title's license and version.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "arxiv",
@@ -318,7 +336,8 @@
       ],
       "notes": "Public Atom API; arXiv requests at least a three-second delay between consecutive API calls.",
       "api_docs": "https://github.com/arXiv/arxiv-docs/blob/develop/source/help/api/user-manual.md",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "biorxiv",
@@ -332,7 +351,8 @@
       ],
       "notes": "Preprints are not peer reviewed by default; check current API and reuse terms.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "medrxiv",
@@ -346,7 +366,8 @@
       ],
       "notes": "Preprints are not peer reviewed by default; apply extra caution to clinical claims.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "ssrn",
@@ -364,7 +385,8 @@
       ],
       "notes": "Submission and access conditions vary; do not infer peer review.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "repec",
@@ -381,7 +403,8 @@
       ],
       "notes": "Economics-focused distributed bibliographic service; verify the publisher or repository record.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "hal",
@@ -399,7 +422,8 @@
       ],
       "notes": "French and international institutional repository; verify version and deposit rights.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "zenodo",
@@ -417,7 +441,8 @@
       ],
       "notes": "Check record version, license, DOI, and associated community.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "osf",
@@ -435,7 +460,8 @@
       ],
       "notes": "Public content and API access depend on project privacy and service policy.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "figshare",
@@ -452,7 +478,8 @@
       ],
       "notes": "Public API and institutional instances differ; check record-level license.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "europe-pmc",
@@ -469,7 +496,8 @@
       ],
       "notes": "REST service covers multiple sources and provides metadata, abstracts, full-text links, references, and citation information.",
       "api_docs": "https://dev.europepmc.org/RestfulWebService",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "pubmed",
@@ -485,12 +513,13 @@
       ],
       "notes": "E-utilities use documented rate limits: 3 requests/second by default, higher with an API key.",
       "api_docs": "https://eutilities.github.io/site/API_Key/usageandkey/",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "pmc",
       "name": "PubMed Central",
-      "category": "open_access_repository",
+      "category": "open-access-repository",
       "url": "https://pmc.ncbi.nlm.nih.gov/",
       "access": "public",
       "automation": "public_api_and_bulk",
@@ -499,7 +528,8 @@
       ],
       "notes": "Full text availability and reuse license vary by article.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "eric",
@@ -516,7 +546,8 @@
       ],
       "notes": "Education-specific index; inspect descriptors and publication type.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "opencitations",
@@ -532,7 +563,8 @@
       ],
       "notes": "Use identifier-based citation and reference endpoints; citation coverage is not universal.",
       "api_docs": "https://api.opencitations.net/index/v2/",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "datacite",
@@ -550,12 +582,13 @@
       ],
       "notes": "Public API retrieves findable DOI metadata without authentication; member API is for authenticated record management.",
       "api_docs": "https://support.datacite.org/docs/rest-api",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "unpaywall",
       "name": "Unpaywall",
-      "category": "open_access_resolver",
+      "category": "open-access-resolver",
       "url": "https://unpaywall.org/",
       "access": "public_with_email_parameter",
       "automation": "doi_lookup_api_only",
@@ -564,7 +597,8 @@
       ],
       "notes": "Use DOI lookup with a valid email. The general search endpoint was retired on 2026-09-18; use OpenAlex for broad search.",
       "api_docs": "https://unpaywall.org/products/api",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "orcid",
@@ -580,7 +614,8 @@
       ],
       "notes": "Use public records and API according to current terms; author identity matching requires care.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "ror",
@@ -595,7 +630,8 @@
       ],
       "notes": "Public API; documented rate limits apply. For large-scale use, prefer the data dump.",
       "api_docs": "https://ror.readme.io/docs/rest-api",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "worldcat",
@@ -612,7 +648,8 @@
       ],
       "notes": "Public catalog search; API access may require institutional or partner authorization.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "open-library",
@@ -628,7 +665,8 @@
       ],
       "notes": "Public catalog/API; check borrowing eligibility and record quality.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "google-books",
@@ -644,7 +682,8 @@
       ],
       "notes": "Preview and full-view availability depend on rights and region; API quotas may apply.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "internet-archive",
@@ -662,7 +701,8 @@
       ],
       "notes": "Some works are public domain; controlled digital lending and other items have access restrictions.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "hathitrust",
@@ -677,7 +717,8 @@
       ],
       "notes": "Full-view access depends on rights, location, and membership.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "world-bank",
@@ -694,7 +735,8 @@
       ],
       "notes": "Public data APIs; check indicator definitions, revisions, and country coverage.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "oecd",
@@ -710,7 +752,8 @@
       ],
       "notes": "Some datasets and publications have different access routes; verify current API and license.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "imf",
@@ -726,7 +769,8 @@
       ],
       "notes": "Check dataset version, metadata, and SDMX access details.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "ecb",
@@ -742,7 +786,8 @@
       ],
       "notes": "Use official metadata and series definitions; check revisions.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "eurostat",
@@ -758,7 +803,8 @@
       ],
       "notes": "Public API and bulk download; check methodology and revision notes.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "sec-edgar",
@@ -774,7 +820,8 @@
       ],
       "notes": "Use official submissions/companyfacts APIs and SEC fair-access policy; identify filing date and form.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "companies-house",
@@ -790,7 +837,8 @@
       ],
       "notes": "Public search; API requires a registered key and has usage limits.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "opencorporates",
@@ -805,7 +853,8 @@
       ],
       "notes": "Free and paid/API limits vary; verify jurisdiction and source registry.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "wipo-patentscope",
@@ -821,7 +870,8 @@
       ],
       "notes": "Search UI covers PCT and participating national/regional offices; data acquisition may be restricted.",
       "api_docs": "https://www.wipo.int/en/web/patentscope",
-      "status": "primary-docs-checked"
+      "status": "primary-docs-checked",
+      "last_verified": null
     },
     {
       "id": "espacenet",
@@ -837,7 +887,8 @@
       ],
       "notes": "Use official European Patent Office routes and verify OPS API access/terms.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "google-patents",
@@ -853,7 +904,8 @@
       ],
       "notes": "Discovery interface; verify legal status and family data with official patent offices.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "uspto",
@@ -868,7 +920,8 @@
       ],
       "notes": "Use official USPTO sources for US records and legal status.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "nist",
@@ -884,7 +937,8 @@
       ],
       "notes": "Official US standards and technical research publications.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "ietf",
@@ -900,7 +954,8 @@
       ],
       "notes": "Distinguish published RFCs from Internet-Drafts and note document status.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "w3c",
@@ -915,7 +970,8 @@
       ],
       "notes": "Distinguish standards-track recommendations from drafts and notes.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "iso",
@@ -929,7 +985,8 @@
       ],
       "notes": "Catalog metadata may be public; standards text is commonly sold or licensed. Do not redistribute.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "sid",
@@ -944,7 +1001,8 @@
       ],
       "notes": "Regional Persian-language source; verify journal and article metadata independently.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "magiran",
@@ -959,7 +1017,8 @@
       ],
       "notes": "Access varies by publication and account; verify publisher and issue metadata.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "noormags",
@@ -975,7 +1034,8 @@
       ],
       "notes": "Access and full text vary; do not infer peer review from platform presence.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "irandoc",
@@ -991,7 +1051,8 @@
       ],
       "notes": "Check access and metadata visibility for each record.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "isc",
@@ -1006,7 +1067,8 @@
       ],
       "notes": "Coverage and access may vary; use as an additional regional index.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "civilica",
@@ -1022,7 +1084,8 @@
       ],
       "notes": "Conference publication status varies; verify proceedings and review process.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "econstor",
@@ -1038,7 +1101,8 @@
       ],
       "notes": "Economics repository; distinguish working papers from peer-reviewed journal versions.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "ssoar",
@@ -1053,7 +1117,8 @@
       ],
       "notes": "Social-science repository; inspect item type and deposit version.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "scielo",
@@ -1068,7 +1133,8 @@
       ],
       "notes": "Regional open-access network; search relevant country collections.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "redalyc",
@@ -1083,7 +1149,8 @@
       ],
       "notes": "Regional scholarly index; verify journal metadata and license.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "ajol",
@@ -1098,7 +1165,8 @@
       ],
       "notes": "Coverage and full-text access vary by journal.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "jstage",
@@ -1113,7 +1181,8 @@
       ],
       "notes": "Search original Japanese titles and keywords where possible.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "cinii",
@@ -1130,7 +1199,8 @@
       ],
       "notes": "Search Japanese-language metadata and institutional repositories.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "kci",
@@ -1145,7 +1215,8 @@
       ],
       "notes": "Use Korean terminology and verify item-level review status.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "cnki",
@@ -1162,7 +1233,8 @@
       ],
       "notes": "Often requires institutional or paid access; use Chinese-language queries.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "open-doar",
@@ -1177,7 +1249,8 @@
       ],
       "notes": "Directory of repositories, not itself a full-text index; follow relevant repositories.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "roar",
@@ -1192,7 +1265,8 @@
       ],
       "notes": "Repository directory; check current activity and repository coverage.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "harvard-dataverse",
@@ -1208,7 +1282,8 @@
       ],
       "notes": "Dataset access and reuse license are record-specific.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "dryad",
@@ -1223,7 +1298,8 @@
       ],
       "notes": "Check data license and linked publication.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "data-gov",
@@ -1238,7 +1314,8 @@
       ],
       "notes": "Catalog metadata links to multiple agencies; check dataset owner and update date.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "eu-open-data",
@@ -1253,7 +1330,8 @@
       ],
       "notes": "Check dataset source, license, update date, and national origin.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "nber",
@@ -1268,7 +1346,8 @@
       ],
       "notes": "Many working papers are discoverable; full text/access conditions vary.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "hbr",
@@ -1283,7 +1362,8 @@
       ],
       "notes": "Practitioner publication; not equivalent to peer-reviewed empirical research.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "mckinsey",
@@ -1298,7 +1378,8 @@
       ],
       "notes": "Capture methodology, sample, sponsor, and commercial context.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "bcg",
@@ -1313,7 +1394,8 @@
       ],
       "notes": "Practitioner evidence; inspect methods and commercial context.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "wef",
@@ -1329,7 +1411,8 @@
       ],
       "notes": "Check underlying survey/sample, sponsor, and methodology.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "gartner",
@@ -1344,7 +1427,8 @@
       ],
       "notes": "Most detailed research is licensed; do not imply access to gated reports.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "idc",
@@ -1359,7 +1443,8 @@
       ],
       "notes": "Most detailed research is licensed; check access and methodology.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "re3data",
@@ -1374,7 +1459,8 @@
       ],
       "notes": "Global registry for discovering research data repositories; inspect each repository's access and terms.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "fairsharing",
@@ -1391,7 +1477,8 @@
       ],
       "notes": "Curated registry of standards, databases, and data policies; useful for domain-specific data infrastructure discovery.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "clinicaltrials-gov",
@@ -1407,7 +1494,8 @@
       ],
       "notes": "Official US trial registry with a public API; trial registration is not equivalent to peer-reviewed publication.",
       "api_docs": "https://clinicaltrials.gov/data-api/about-api",
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "who-ictrp",
@@ -1422,7 +1510,8 @@
       ],
       "notes": "Global trial-registry search portal; useful for unpublished, ongoing, and registered studies. Verify current search/export access.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "econbiz",
@@ -1439,7 +1528,8 @@
       ],
       "notes": "Economics and business search portal; use as an additional discovery channel and verify records at publisher/repository.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "dblp",
@@ -1456,7 +1546,8 @@
       ],
       "notes": "Curated computer-science bibliography; useful for venue and author discovery, not full-text access.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "acm-digital-library",
@@ -1472,7 +1563,8 @@
       ],
       "notes": "Important computing literature source; abstracts and metadata may be discoverable while full text may require subscription.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "ieee-xplore",
@@ -1488,7 +1580,8 @@
       ],
       "notes": "Important engineering and technology literature source; use authorized institutional access for licensed content.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "jstor",
@@ -1504,7 +1597,8 @@
       ],
       "notes": "Humanities and social-science archive; free and licensed access vary by title, institution, and user.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "world-bank-ok",
@@ -1521,7 +1615,8 @@
       ],
       "notes": "Official repository for World Bank publications; verify document date, series, and methodology.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     },
     {
       "id": "un-ilibrary",
@@ -1538,7 +1633,8 @@
       ],
       "notes": "UN publication platform; access and full text vary by title and institution.",
       "api_docs": null,
-      "status": "candidate"
+      "status": "candidate",
+      "last_verified": null
     }
   ]
 }

@@ -1,10 +1,10 @@
 ---
 name: evidence-to-infographic
-description: "Use to turn supplied facts or curated data into an infographic, visual explainer, poster, or production brief with accurate labels, source links, and accessible reading order."
+description: "Turn approved facts or curated data into an infographic, visual explainer or poster with source links and accessible reading order; use integrated publication for unappraised evidence."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -29,7 +29,7 @@ Convert source material into a clear visual argument while preserving factual ac
 ## When not to use this skill
 
 - The task requires a fully editable design file but no design tool is available; provide a structured handoff instead.
-- The user asks for decorative artwork without an informational communication goal; use a visual-asset workflow instead.
+- The user asks for decorative artwork without an informational communication goal; use an appropriate image-design capability outside this collection.
 - The source material is too incomplete to support the requested factual claims; identify gaps rather than inventing content.
 
 ## Required inputs
@@ -88,6 +88,10 @@ Provide the final asset or production handoff, source ledger, assumptions, unres
 - Alt text and source notes.
 - A rendered asset only when a suitable tool actually created it.
 - A QA report listing corrections and unresolved issues.
+
+## Practical decision rules
+
+Choose the visual form (comparison, process, timeline, hierarchy, or distribution) from the communication objective. Match chart properties to source data, mark uncertainties, and use the schema checker after installing the optional jsonschema dependency. A passing schema does not validate truth or rendered accessibility.
 
 ## Quality gates
 

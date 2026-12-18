@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--glob", default="*.md", help="Filename glob, e.g. '*.md'.")
     parser.add_argument("--find", required=True, help="Exact, case-sensitive text to replace.")
     parser.add_argument("--replace", default="")
+    parser.add_argument("--extensions", nargs="+", default=sorted(DEFAULT_EXTENSIONS), help="Explicit dotted extensions, e.g. .md .py (only UTF-8 text).")
     parser.add_argument("--apply", action="store_true", help="Write changes; default is dry-run.")
     parser.add_argument("--backup-dir", type=Path, help="Required for --apply; must be outside target root.")
     parser.add_argument("--show-diff", action="store_true", help="Print changed text (may reveal file contents).")
@@ -43,6 +44,14 @@ def main():
         print("ERROR: size limits must be positive and diff limit nonnegative.", file=sys.stderr)
         return 2
 
+    extensions = {item.lower() for item in args.extensions}
+    if any(not item.startswith(".") or len(item) < 2 or not item[1:].isalnum() for item in extensions):
+        parser.error("--extensions expects dotted alphanumeric suffixes")
+    if args.find == args.replace:
+        print("WARNING: identical find and replacement; no changes planned.")
+        return 0
+    if Path(args.glob).is_absolute() or ".." in Path(args.glob).parts:
+        parser.error("--glob must be relative to root")
     backup = None
     if args.apply:
         if args.backup_dir is None:
@@ -55,6 +64,7 @@ def main():
         backup.mkdir(parents=True, exist_ok=True)
 
     files = []
+    excluded = 0
     for candidate in root.rglob(args.glob):
         if candidate.is_symlink() or not candidate.is_file():
             continue
@@ -63,10 +73,14 @@ def main():
             continue
         if any(part.startswith(".") for part in candidate.relative_to(root).parts):
             continue
-        if candidate.suffix.lower() in DEFAULT_EXTENSIONS:
+        if candidate.suffix.lower() in extensions:
             files.append(candidate)
+        else:
+            excluded += 1
     files.sort()
 
+    if excluded:
+        print(f"Excluded by extension: {excluded} file(s); use --extensions to opt in.")
     changed = skipped = failed = 0
     for path in files:
         try:
@@ -85,7 +99,7 @@ def main():
             if not count or args.find == args.replace:
                 continue
             updated = text.replace(args.find, args.replace)
-            print(f"{'APPLY' if args.apply else 'DRY-RUN'}: {path} ({count} exact replacement(s))")
+            print(f"{'APPLYING' if args.apply else 'DRY-RUN'}: {path} ({count} exact replacement(s))")
             if args.show_diff:
                 diff = list(difflib.unified_diff(text.splitlines(True), updated.splitlines(True),
                                                  fromfile=str(path), tofile=str(path) + " (planned)"))
@@ -102,8 +116,13 @@ def main():
             backup_path.parent.mkdir(parents=True, exist_ok=True)
             if not within(backup_path.parent.resolve(), backup):
                 raise ValueError(f"Backup path escapes the backup directory: {backup_path}")
-            with backup_path.open('xb') as backup_file:
-                backup_file.write(raw)
+            try:
+                with backup_path.open('xb') as backup_file:
+                    backup_file.write(raw)
+                    backup_file.flush()
+                    os.fsync(backup_file.fileno())
+            except FileExistsError as exc:
+                raise ValueError('Backup already exists; choose a fresh backup directory') from exc
             shutil.copystat(path, backup_path)
             encoded = updated.encode("utf-8-sig" if encoding == "utf-8-sig" else "utf-8")
             fd, temp_name = tempfile.mkstemp(prefix=".safe-replace-", dir=str(path.parent))
@@ -113,7 +132,7 @@ def main():
                     stream.flush()
                     os.fsync(stream.fileno())
                 os.chmod(temp_name, stat.S_IMODE(source_stat.st_mode))
-                if path.is_symlink() or path.read_bytes() != raw:
+                if path.is_symlink() or not within(path.resolve(), root) or path.read_bytes() != raw:
                     raise IOError('source changed since it was read; review the new file')
                 os.replace(temp_name, path)
             finally:
@@ -122,6 +141,7 @@ def main():
             check, _ = decode_bytes(path.read_bytes())
             if check != updated:
                 raise IOError("post-write validation mismatch; restore from the recorded backup")
+            print(f"APPLIED: {path}")
             changed += 1
         except UnicodeDecodeError:
             print(f"SKIP unsupported encoding: {path}")

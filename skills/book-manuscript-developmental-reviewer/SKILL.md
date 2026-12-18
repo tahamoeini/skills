@@ -1,10 +1,10 @@
 ---
 name: book-manuscript-developmental-reviewer
-description: "Review book manuscripts developmentally: structure, argument or narrative, chapter order, continuity, pacing, voice, reader fit, and revision priorities. Not for proofreading or rewriting."
+description: "Review book manuscripts developmentally: structure, argument or narrative, chapter order, continuity, pacing, voice, reader fit and revision priorities. Not for copyediting."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
@@ -24,7 +24,7 @@ Help an author decide what the book is doing, where its structure or reading exp
 - Producing a chapter-level or whole-manuscript diagnosis and revision plan.
 - Evaluating whether the manuscript delivers its stated promise for its intended readership.
 
-For sentence-level correction, copyediting, or formatting, use a line/copy-editing or long-document editing workflow. This skill diagnoses and prioritizes structural revision; it does not apply changes unless explicitly asked.
+For sentence-level correction, copyediting, or formatting, use manuscript-copy-and-line-editor or long-document-integrity-editor. This skill diagnoses and prioritizes structural revision; it does not apply changes unless explicitly asked.
 
 ## Boundaries
 
@@ -64,6 +64,10 @@ Use available materials such as manuscript files, outline, proposal, intended re
 - Optional chapter-by-chapter notes when requested.
 
 Use the templates below when a structured review handoff helps.
+
+## Practical decision rules
+
+Build a cross-chapter dependency and issue register keyed by root cause; mark affected locations and reader knowledge progression. For nonfiction inspect claim/evidence continuity, for fiction inspect timeline, character goals, setting and payoff. Identify confidence from full versus sampled coverage and prioritize high-impact revisions.
 
 ## Quality gates
 

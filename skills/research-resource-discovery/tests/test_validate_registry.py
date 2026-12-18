@@ -12,7 +12,7 @@ def sample_source(index):
     return {
         "id": "sample-source-" + str(index),
         "name": "Sample Source " + str(index),
-        "category": "academic",
+        "category": "scholarly-index",
         "url": "https://example" + str(index) + ".org",
         "access": "public",
         "automation": "manual_or_browser",

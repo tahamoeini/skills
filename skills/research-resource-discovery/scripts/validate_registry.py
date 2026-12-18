@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 
 DEFAULT_REGISTRY = Path(__file__).resolve().parents[1] / "references" / "source-registry.json"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+CATEGORIES = {'company-registry', 'biomedical-index', 'company-filings', 'institutional-library', 'open-access-aggregator', 'researcher-identity', 'business-and-economics-research', 'standards-and-technical', 'regional-academic', 'dataset-repository', 'government-data', 'thesis-repository', 'citation-index', 'clinical-trial-registry', 'library-catalog', 'research-repository', 'scholarly-library', 'official-data', 'business-analyst', 'research-infrastructure-registry', 'subject-index', 'regional-scholarly', 'business-practitioner', 'organization-identity', 'digital-library', 'open-access-resolver', 'scholarly-index', 'subject-repository', 'working-paper-repository', 'book-catalog', 'research-output-repository', 'scholarly-and-patent-index', 'preprint-repository', 'open-access-books', 'web-search', 'open-access-directory', 'patent-search', 'institutional-repository', 'scholarly-search', 'book-discovery', 'open-access-repository', 'scholarly-graph', 'scholarly-and-research-intelligence', 'repository-directory', 'doi-metadata', 'business-and-policy'}
 REQUIRED = {"id", "name", "category", "url", "access", "automation", "resource_types", "notes", "status"}
 
 
@@ -44,6 +45,12 @@ def validate_registry(payload: Dict[str, Any]) -> List[str]:
         for key in ("name", "category", "access", "automation", "notes"):
             if not isinstance(source.get(key), str) or not source[key].strip():
                 errors.append(label + " " + key + " must be a non-empty string.")
+        if source.get("category") not in CATEGORIES:
+            errors.append(label + " uses an unknown category.")
+        if source.get("last_verified") is not None:
+            from datetime import date
+            try: date.fromisoformat(source["last_verified"])
+            except (TypeError, ValueError): errors.append(label + " last_verified must be ISO date or null.")
         for key in ("url", "api_docs"):
             value = source.get(key)
             if value is None and key == "api_docs":

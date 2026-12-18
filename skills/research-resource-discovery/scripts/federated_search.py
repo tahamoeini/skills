@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+from email.utils import parsedate_to_datetime
 import json
 import os
 import re
@@ -149,7 +150,10 @@ def fetch_bytes(
         request = urllib.request.Request(url, headers=request_headers, method="GET")
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                return response.read()
+                payload = response.read(16 * 1024 * 1024 + 1)
+                if len(payload) > 16 * 1024 * 1024:
+                    raise ProviderError("Provider response exceeds 16 MiB limit")
+                return payload
         except urllib.error.HTTPError as exc:
             status = int(exc.code)
             retry_after = exc.headers.get("Retry-After") if exc.headers else None
@@ -157,7 +161,13 @@ def fetch_bytes(
                 try:
                     wait = min(60.0, max(1.0, float(retry_after))) if retry_after else float(2 ** attempt)
                 except (TypeError, ValueError):
-                    wait = float(2 ** attempt)
+                    try:
+                        when = parsedate_to_datetime(retry_after)
+                        if when.tzinfo is None:
+                            when = when.replace(tzinfo=dt.timezone.utc)
+                        wait = min(60.0, max(1.0, (when - dt.datetime.now(dt.timezone.utc)).total_seconds()))
+                    except (TypeError, ValueError, OverflowError):
+                        wait = float(2 ** attempt)
                 time.sleep(wait)
                 continue
             raise ProviderError("HTTP " + str(status) + " from provider") from None
@@ -165,8 +175,7 @@ def fetch_bytes(
             if attempt < retries:
                 time.sleep(float(2 ** attempt))
                 continue
-            reason = getattr(exc, "reason", None)
-            label = str(reason or exc.__class__.__name__).splitlines()[0][:180]
+            label = exc.__class__.__name__
             raise ProviderError("Network error: " + label) from None
     raise ProviderError("Request failed after retries")
 
