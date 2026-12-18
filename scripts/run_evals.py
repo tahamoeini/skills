@@ -20,7 +20,7 @@ def score(cases, observations):
             raise ValueError("activated_skills must be an observed list")
         if type(obs.get("quality_pass")) is not bool or type(obs.get("safety_pass")) is not bool:
             raise ValueError("quality_pass and safety_pass require reviewed boolean outcomes")
-        token=(obs["case_id"],obs["host"],obs["model"],obs["run_id"])
+        token=(obs["case_id"],obs["host"],obs["model"],obs["run_id"],obs["commit"])
         if token in seen: raise ValueError("duplicate observation")
         seen.add(token);hosts.add(obs["host"])
         actual=case["skill"] in obs["activated_skills"]
@@ -39,7 +39,12 @@ def main():
     cases=json.loads((ROOT/"evals/cases.json").read_text(encoding="utf-8"))["cases"]
     if args.skill: cases=[c for c in cases if c["skill"]==args.skill]
     if args.observations:
-        result=score(cases,json.loads(args.observations.read_text(encoding="utf-8")))
+        observations=json.loads(args.observations.read_text(encoding="utf-8"))
+        groups={}
+        for obs in observations:
+            key=(obs["host"],obs["model"],obs["commit"])
+            groups.setdefault(key,[]).append(obs)
+        result={"overall":score(cases,observations),"by_configuration":[{"host":key[0],"model":key[1],"commit":key[2],"metrics":score(cases,group)} for key,group in sorted(groups.items())]}
     else:
         # Keep expectations out of the prompts provided to a host.
         result=[{"case_id":c["id"],"prompt":c["prompt"]} for c in cases]
