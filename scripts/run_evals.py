@@ -36,10 +36,10 @@ def main():
     p.add_argument("--observations",type=Path,help="JSON array of actual observations")
     p.add_argument("--skill",help="Filter prompt export to one skill")
     args=p.parse_args()
-    cases=json.loads((ROOT/"evals/cases.json").read_text())["cases"]
+    cases=json.loads((ROOT/"evals/cases.json").read_text(encoding="utf-8"))["cases"]
     if args.skill: cases=[c for c in cases if c["skill"]==args.skill]
     if args.observations:
-        result=score(cases,json.loads(args.observations.read_text()))
+        result=score(cases,json.loads(args.observations.read_text(encoding="utf-8")))
     else:
         # Keep expectations out of the prompts provided to a host.
         result=[{"case_id":c["id"],"prompt":c["prompt"]} for c in cases]

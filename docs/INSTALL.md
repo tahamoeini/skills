@@ -4,6 +4,27 @@
 
 Use the [catalog](../skills/README.md) or [registry](../skills/REGISTRY.json) to select the smallest skill suitable for the deliverable. Read the full package, including scripts, dependencies, licenses and evaluation limits. A public repository is not inherently trusted. Pin a reviewed commit; do not install automatically based only on title similarity.
 
+Optional offline shortlist from a reviewed registry checkout:
+
+```bash
+python scripts/find_skills.py --query "product requirements acceptance criteria"
+python scripts/find_skills.py --list-categories
+```
+
+This is keyword ranking, not semantic activation or authorization. Check the returned negative triggers and read each candidate's full instructions.
+
+## Project-local paths
+
+Examples verified against host documentation on 2026-12-18; use the repository root or the appropriate scoped project directory.
+
+| Host | Example project-local location | Reference |
+|---|---|---|
+| Codex | `.agents/skills/` | [OpenAI skill scope and loading](https://developers.openai.com/codex/skills/) |
+| Claude Code | `.claude/skills/` | [Claude Code skill discovery](https://code.claude.com/docs/en/skills) |
+| Other hosts | See current host documentation | Host-specific configuration |
+
+Replace `<host-skill-directory>` below with the full project-specific path. Do not write to global or user-level locations unless requested.
+
 ## Manual installation
 
 1. Obtain the repository at the reviewed commit using Git or the host's supported download mechanism. Keep its MIT license with the distributed copy.

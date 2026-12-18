@@ -114,3 +114,6 @@ research-resource-discovery/
 ## Attribution
 
 **TAHA GENERATED** — authored and maintained by Taha. AI assistance may be used. The skill's version and maturity status are documented in SKILL.md and CHANGELOG.md.
+
+
+The network helper bounds each response at 16 MiB and makes limited retries for transient errors; retry delays respect numeric or HTTP-date Retry-After within a 60-second cap. Network tests use fixtures, not live API calls. Search queries and provider-required credentials are sent to selected providers (NCBI may use a query parameter for its registered API key); avoid private data in queries. The local source registry is a discovery map, not a current guarantee of provider access.

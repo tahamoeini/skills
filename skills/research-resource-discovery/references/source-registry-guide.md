@@ -81,3 +81,6 @@ Before each substantial search, recheck the most important endpoints and provide
 ## Seed registry status
 
 The registry is a curated starting set, not a verified census of all directories. Entries marked candidate need a live check before automation. Entries marked primary-docs-checked have an official documentation or service page recorded, but their availability and terms must still be rechecked at use time.
+
+
+Category values use lowercase kebab-case. `last_verified` is an ISO date (YYYY-MM-DD) only after an actual documented check, otherwise null. Historical primary-docs-checked status means a documentation URL was recorded, not that an endpoint was tested or currently works. Validate the registry locally before distribution.

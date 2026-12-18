@@ -37,8 +37,8 @@ def main():
         status = subprocess.run(["git","-C",str(ROOT),"status","--porcelain","--untracked-files=all"],check=True,capture_output=True,text=True).stdout.strip()
         if head.lower()!=args.source_commit.lower() or status:
             raise ValueError("source checkout must be clean and at the reviewed commit")
-        expected = json.loads((SKILLS/"CHECKSUMS.json").read_text())["packages"]
-        registry = {r["skill_id"]:r for r in json.loads((SKILLS/"REGISTRY.json").read_text())["skills"]}
+        expected = json.loads((SKILLS/"CHECKSUMS.json").read_text(encoding="utf-8"))["packages"]
+        registry = {r["skill_id"]:r for r in json.loads((SKILLS/"REGISTRY.json").read_text(encoding="utf-8"))["skills"]}
         target = args.target.expanduser().absolute()
         if any(parent.is_symlink() for parent in (target,*target.parents)):
             raise ValueError("target or ancestor is a symlink")
