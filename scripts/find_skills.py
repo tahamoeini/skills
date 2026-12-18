@@ -20,10 +20,11 @@ def rank(records,query="",category=None):
         name=tokens(record["skill_id"])
         desc=tokens(record["description"])
         cats=tokens(record["category"])
-        overlap=query_tokens & (name|desc|cats|set(record["tags"]))
+        tags=tokens(" ".join(record["tags"]))
+        overlap=query_tokens & (name|desc|cats|tags)
         if query_tokens and not overlap:
             continue
-        score=3*len(query_tokens&name)+2*len(query_tokens&desc)+len(query_tokens&cats)
+        score=3*len(query_tokens&name)+2*len(query_tokens&desc)+len(query_tokens&cats)+len(query_tokens&tags)
         result.append({"skill_id":record["skill_id"],"description":record["description"],"category":record["category"],"version":record["version"],"score":score,"matched_terms":sorted(overlap),"negative_triggers":record["negative_triggers"],"related_skills":record["related_skills"]})
     return sorted(result,key=lambda r:(-r["score"],r["skill_id"]))
 
