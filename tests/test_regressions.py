@@ -57,32 +57,33 @@ class RegressionTests(unittest.TestCase):
             self.assertEqual((self.root / "b").read_bytes(), b"B")
 
     def test_move_planner_does_not_infer_cross_device_from_st_dev(self):
-        scripts = ROOT / "skills/safe-file-batch-organizer/scripts"
-        sys.path.insert(0, str(scripts))
-        self.addCleanup(lambda: sys.path.remove(str(scripts)) if str(scripts) in sys.path else None)
-        spec = importlib.util.spec_from_file_location("plan_apply_overlay_regression", scripts / "plan_apply.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        source = self.root / "source.txt"
-        destination = self.root / "destination.txt"
-        source.write_text("overlay regression fixture", encoding="utf-8")
-        real_stat = module.os.stat
+        for skill in ("safe-file-batch-organizer", "safe-batch-file-text-automator"):
+            scripts = ROOT / "skills" / skill / "scripts"
+            sys.path.insert(0, str(scripts))
+            self.addCleanup(lambda path=str(scripts): sys.path.remove(path) if path in sys.path else None)
+            spec = importlib.util.spec_from_file_location(f"{skill.replace('-', '_')}_overlay_regression", scripts / "plan_apply.py")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            source = self.root / f"{skill}.source.txt"
+            destination = self.root / f"{skill}.destination.txt"
+            source.write_text("overlay regression fixture", encoding="utf-8")
+            real_stat = module.os.stat
 
-        def report_different_device(path, *args, **kwargs):
-            result = real_stat(path, *args, **kwargs)
-            if isinstance(path, (str, bytes, Path)) and Path(path).name.startswith(".move-stage-") and stat.S_ISDIR(result.st_mode):
-                fields = list(result)
-                fields[2] = result.st_dev + 12345
-                return module.os.stat_result(fields)
-            return result
+            def report_different_device(path, *args, **kwargs):
+                result = real_stat(path, *args, **kwargs)
+                if isinstance(path, (str, bytes, Path)) and Path(path).name.startswith(".move-stage-") and stat.S_ISDIR(result.st_mode):
+                    fields = list(result)
+                    fields[2] = result.st_dev + 12345
+                    return module.os.stat_result(fields)
+                return result
 
-        # Simulate the misleading device number reported for an OverlayFS staging
-        # directory while leaving the actual same-filesystem hard-link operation intact.
-        with mock.patch("os.stat", side_effect=report_different_device):
-            result = module.apply(self.root, [(source, destination)])
-        self.assertEqual(result, 0)
-        self.assertFalse(source.exists())
-        self.assertEqual(destination.read_text(encoding="utf-8"), "overlay regression fixture")
+            # Simulate misleading device metadata while the actual hard-link
+            # operation remains on the same filesystem.
+            with mock.patch("os.stat", side_effect=report_different_device):
+                result = module.apply(self.root, [(source, destination)])
+            self.assertEqual(result, 0)
+            self.assertFalse(source.exists())
+            self.assertEqual(destination.read_text(encoding="utf-8"), "overlay regression fixture")
 
     def test_replace_opt_in_bom_crlf_and_collision(self):
         folder = self.root / "input"
@@ -199,7 +200,7 @@ class RegressionTests(unittest.TestCase):
         if alias is not None:
             aliased = install(alias / ".agents" / "skills")
             self.assertEqual(aliased.returncode, 0, aliased.stderr)
-            self.assertEqual(Path(json.loads(aliased.stdout)["target"]), target)
+            self.assertEqual(Path(json.loads(aliased.stdout)["target"]).resolve(), target.resolve())
         r = install(target, "--apply")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual((target / skill / "SKILL.md").read_bytes(), (repo / "skills" / skill / "SKILL.md").read_bytes())

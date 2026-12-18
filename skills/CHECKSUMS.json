@@ -264,7 +264,7 @@
       "references/quality-gates.md": "6e6bd8bf793102ff0c588ba368630e54c639557d36d2caaa81e488110aa190ce",
       "references/workflow-playbook.md": "d882a5a9cabe1b9beaae1b11eaf629da7453d07fe5859bfa38f1c0dbc3aaafe4",
       "scripts/file_plan.py": "fdda77f0117c7fe566ea892bfa3e6d608d2a2bad591b66d7c7de1c4928775d6f",
-      "scripts/plan_apply.py": "fe88ccb0c03a8adba26d5f8d3a6168a2d66532814ce9e8ee31c8bc30dc38f486",
+      "scripts/plan_apply.py": "c7bf32905baa410b1495918ab545ee3e9df339a17b8cf27aa42e4924a89ea345",
       "scripts/safe_replace.py": "3c619717cb3c165ff85823f06c2201138feb93745953f680d371890a0404d3ea",
       "templates/deliverable.md": "9671c5276f5ee85b74293b9f644b950bc13f750c7a35d40f56efe6168081c2c4",
       "templates/intake.md": "fd2eae993a8a4edd6f0c29a28a3a7c0d35e90aae4d5834e0fb16b845178e4498"
@@ -280,7 +280,7 @@
       "evals/test-cases.md": "7fe7ac4502761cb8ae7585ee641b6767ecb69609dbb56668865168e8fb8711f9",
       "examples/move-plan.example.json": "dc376861940e3e0ec7ab535c34e40b7df8a8832e656c45aa814c45dc1db00d31",
       "scripts/file_plan.py": "fdda77f0117c7fe566ea892bfa3e6d608d2a2bad591b66d7c7de1c4928775d6f",
-      "scripts/plan_apply.py": "fe88ccb0c03a8adba26d5f8d3a6168a2d66532814ce9e8ee31c8bc30dc38f486",
+      "scripts/plan_apply.py": "c7bf32905baa410b1495918ab545ee3e9df339a17b8cf27aa42e4924a89ea345",
       "templates/output.md": "27e16ad87efb6b074eec929048cf8ea46b129f8eeefcc1c2589a7750a09c63ec"
     },
     "software-requirements-specifier": {

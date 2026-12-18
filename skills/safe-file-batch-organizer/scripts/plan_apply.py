@@ -24,6 +24,12 @@ def digest(path):
 
 
 def apply(root, moves):
+    original_root = Path(root)
+    root = original_root.resolve()
+    moves = [
+        (root / src.relative_to(original_root), root / dst.relative_to(original_root))
+        for src, dst in moves
+    ]
     stage = Path(tempfile.mkdtemp(prefix=".move-stage-", dir=root))
     journal = stage / "journal.jsonl"
     rows = []
