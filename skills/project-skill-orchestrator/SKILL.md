@@ -51,7 +51,7 @@ If a missing detail materially changes the installation path or scope, ask one f
 ### 2. Discover the registry and candidates
 
 1. Read the registry README/catalog, structured registry (when available), and manifest first; use them to identify candidate names and purposes.
-2. Read the `SKILL.md` of likely candidates. Read linked references only when needed to judge fit. Do not load every skill into context.
+2. If a reviewed local registry is available, optionally run its read-only `scripts/find_skills.py --query "<task terms>"` to shortlist candidates. This is lexical matching, not an activation decision. Read the `SKILL.md` of likely candidates. Read linked references only when needed to judge fit. Do not load every skill into context.
 3. Match candidate workflows to task stages: inputs, decisions, operations, outputs, and risks. Prefer the smallest complete set.
 4. Choose one integrated skill when it covers the full requested workflow. Add focused skills only for genuine gaps or separate deliverables; avoid installing duplicate guidance.
 5. Explain the chosen skills briefly with the task stage each covers. If no skill adds useful capability, say so and do not install anything.

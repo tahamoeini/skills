@@ -127,3 +127,5 @@ Input: three candidate models and a laptop with limited memory. Output: a task-s
 - [Evaluation cases](evals/test-cases.md)
 
 Read supporting resources only when they are relevant to the current task. Keep the main workflow focused and use the templates as starting points, not mandatory forms.
+
+Use the [provider verification record](references/provider-verification.md) for current model, cost, license and capability checks.

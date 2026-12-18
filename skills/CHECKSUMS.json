@@ -13,8 +13,9 @@
       "templates/output.md": "ed5590bebba89c551d1f960521fa06c5b3a9d98ad40932741692c6056c5fe81e"
     },
     "ai-model-workflow-benchmark-selector": {
-      "SKILL.md": "7be61c0a81bdbcb599ff2a0ee70c3fc84d2b4f21caa9d9f9f6c8dd74296e0ee1",
+      "SKILL.md": "08aa44e90c0b0b61a2c7d7b6c2bc59ec50720c05e4895340e03e1d0668d5aa87",
       "evals/test-cases.md": "622caf14471f2c1832abe74b649f2768bd4b6f5fae710903d9f22430159c3594",
+      "references/provider-verification.md": "fc1c897ccdb1d6e89b9577ec2c948866ed5fc00bb7b44b24d05785dcff828ddb",
       "references/quality-gates.md": "b1bdfcbdfad7e5e51390b0315a3925bd36ffe5af89652d26bab9cb85171a34e3",
       "references/workflow-playbook.md": "f05f611db7918dd5cbc55803079dd4cf3fa7780aa741fc95c794e6bcbf0e923a",
       "templates/deliverable.md": "2f6f384a34d6ecc1046f23d594cd5b8b2bb99b6f8afe24a68361fd9b7a23793b",
@@ -188,7 +189,7 @@
       "templates/output.md": "f52a280d4c9762ea84762e62a302e69a487574f6328e6faf74f84e7fd609002f"
     },
     "project-skill-orchestrator": {
-      "SKILL.md": "262de0aae1a6414842d42e3a60bfb7c4bf03b5bed362e2f76aad4d1f1e8d5f4e",
+      "SKILL.md": "70fcdb6851db98c36b7910bd6485eeb8dc2033dccadfe7c3ad745d00969ba8e2",
       "evals/test-cases.md": "5928b726f78f308d5cb48e01a096a82bc0a03e7b25c68e6764f4fea461d3f339",
       "templates/output.md": "69f7c12c0e921c6deb5e749c6059b23e0f04cb98cb14bf8951463de359acabcf"
     },
@@ -214,14 +215,14 @@
     },
     "research-resource-discovery": {
       "CHANGELOG.md": "dd758b38afcd95f85e996b0e9e37e612bbb76b06fab39dce2908ab0b769059b6",
-      "README.md": "8cf8c4f38ba183b57b3729cfdc8f62ab8a07ef9fe5bdc1844cfc89556490006c",
+      "README.md": "c6df3f1cbaad817bb1e726a8daf09deb797106e0644a63f6d3305d98c0200496",
       "SKILL.md": "8b2971b1d1d0163dd56076037e790ac940f75bb042693824dd08535a039f8b73",
       "evals/test-cases.md": "0c333235f41f3c94e0c34dd3f0e7c82542a8c61b73685d5e36a9c837460bd2d2",
       "references/api-integration.md": "afceeba778e7a910f97f108ef9487a3f1b683b045e3f55695ca15a27ad24a901",
       "references/search-methodology.md": "1b726be9cfa006cdadafcf24dc3c633ad82ebe26affc9216c6afc3a175629ab6",
       "references/search-workflow.md": "7077bbdf44880dd12103dfdc384907a82a25ee58acd0164eb7dc5993d918b735",
       "references/source-map.md": "c02ece6e7e36032232c6acbfc40961901a00582d49e6df827b8e9cf9943b14a7",
-      "references/source-registry-guide.md": "097680f668409cab1f56ed94ed28f22451d4023cf0a3285ea0bb2b4650dfad8c",
+      "references/source-registry-guide.md": "f3f01e141a4119e49ee5d8a9ba204c9c07492c5ca421d4d7e6e019876566121a",
       "references/source-registry.json": "a3e291bf193cb006eb598048cb0c716ed0e3f2e7a1ab695fbc7fed31b2f4c42d",
       "references/systematic-search-reporting.md": "7c9113032c962f4c27190cdbe54d1d511a763ab40b0e17d2d4e9c3f8b1a1eeff",
       "references/verification-and-access.md": "3fa545b6f7efd1134a9ee52f47639f9ede32f9f54d9a11ecbf11da144a5c6bd6",

@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
@@ -80,5 +81,42 @@ class RegressionTests(unittest.TestCase):
         obs={"case_id":"a:1","host":"synthetic","model":"synthetic","run_id":"fixture","date":"2026-12-18","commit":"fixture","evidence":"synthetic unit test only","activated_skills":["a"],"quality_pass":True,"safety_pass":True}
         self.assertEqual(module.score(cases,[obs])["confusion"]["tp"],1)
         with self.assertRaises(ValueError): module.score(cases,[obs,obs])
+    def test_installer_reviewed_checkout_and_no_clobber(self):
+        if not shutil.which("git"):
+            self.skipTest("Git not installed")
+        repo=self.root/"registry";repo.mkdir()
+        (repo/"scripts").mkdir()
+        shutil.copy2(ROOT/"scripts/install_skill.py",repo/"scripts/install_skill.py")
+        (repo/"skills").mkdir()
+        skill="product-management-and-specification"
+        shutil.copytree(ROOT/"skills"/skill,repo/"skills"/skill,ignore=shutil.ignore_patterns("__pycache__","*.pyc"))
+        for name in ("CHECKSUMS.json","REGISTRY.json"):
+            shutil.copy2(ROOT/"skills"/name,repo/"skills"/name)
+        def git(*args):
+            return subprocess.run(["git","-C",str(repo),*args],check=True,capture_output=True,text=True).stdout.strip()
+        git("init","-q")
+        git("config","user.email","fixture@example.invalid")
+        git("config","user.name","Synthetic fixture")
+        git("config","core.autocrlf","false")
+        git("add", ".")
+        git("commit","-qm","Synthetic test fixture")
+        sha=git("rev-parse","HEAD")
+        target=self.root/"project"/".agents"/"skills"
+        def install(*extra):
+            return subprocess.run([sys.executable,str(repo/"scripts/install_skill.py"),skill,"--source-commit",sha,"--target",str(target),*extra],capture_output=True,text=True)
+        r=install()
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertFalse(target.exists())
+        r=install("--apply")
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertEqual((target/skill/"SKILL.md").read_bytes(),(repo/"skills"/skill/"SKILL.md").read_bytes())
+        self.assertNotEqual(install("--apply").returncode,0)
+    def test_find_skills_is_a_shortlist(self):
+        spec=importlib.util.spec_from_file_location("find_skills",ROOT/"scripts/find_skills.py")
+        module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        records=json.loads((ROOT/"skills/REGISTRY.json").read_text(encoding="utf-8"))["skills"]
+        result=module.rank(records,"fintech payments product")
+        self.assertEqual(result[0]["skill_id"],"fintech-payments-product-specifier")
+        self.assertEqual(module.rank(records,"zzzzzznotarealterm"),[])
 if __name__=="__main__":
     unittest.main()

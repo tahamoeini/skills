@@ -4,7 +4,7 @@ All packages follow the [Agent Skills specification](https://agentskills.io/spec
 
 | Host or context | Installation guidance | Validation status |
 |---|---|---|
-| Agent Skills-aware coding agents | Confirm current project-level discovery location in the host documentation and use complete folders. | Format verified by repository validator; activation not measured |
+| Agent Skills-aware coding agents | Use complete folders. See [host paths and installation](INSTALL.md) for verified examples; confirm applicable scope. | Format verified by repository validator; activation not measured |
 | Chat or other AI tools | Supply selected instructions and linked resources when needed; perform file operations through authorized tools. | Manual workflow; no automatic installation guarantee |
 | Python helpers | Python 3.11+ recommended; install only the relevant requirements and review before execution. | Automated local tests and CI matrix configured |
 | Word/VBA | Desktop Word with appropriate security settings and explicit permission; optional macros. | Target-version execution not verified |
