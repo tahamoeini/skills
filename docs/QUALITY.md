@@ -17,6 +17,8 @@ Metadata is parsed as YAML. Validation checks skill IDs and descriptions, schema
 
 CI runs these checks on Ubuntu, Windows and macOS 15 with Python 3.11 and 3.12. The macOS version is pinned to keep this compatibility target reproducible. A Linux container job exercises the same unit suite against the CI container filesystem and includes the staged-move regression for misleading device metadata.
 
+On pushes and pull requests, Gitleaks scans the relevant commit range. A `workflow_dispatch` run checks out full history and scans the complete repository history; run this mode before a release. `pip-audit` checks the Python requirements declared in the workflow. The local high-signal scanner is a quick pre-check and has narrower pattern coverage than Gitleaks.
+
 ## Designed versus observed evaluation
 
 Each package has designed positive and negative activation prompts. Four additional multi-skill cases specify expected skill sets for realistic handoffs and adjacent-task boundaries. These are review hypotheses, not benchmark results.
