@@ -3,7 +3,7 @@
 ## 0.4.0 — 2026-12-18 (beta collection release)
 
 - Fixed installer path handling for canonical platform aliases; added full-request staging, per-package integrity verification, local provenance manifests and guarded rollback for ordinary multi-package failures.
-- Removed the OverlayFS `st_dev` precheck from staged file moves; rely on the actual hard-link operation and report `EXDEV` only when the operation confirms a cross-device boundary.
+- Removed the `st_dev` precheck from both staged-move helpers, canonicalized execution roots across platform path aliases, and report `EXDEV` only when the hard-link operation confirms a cross-device boundary.
 - Reworked skill discovery to use curated bilingual metadata and tool terms; added match explanations, task/tool intent and category/tag filters.
 - Reworked evaluation scoring for expected skill sets, multi-skill routing, precision/recall, exact-set accuracy, missing/extra activation counts, and isolated host/model/revision reports. Designed cases remain explicitly unmeasured. Deepened 11 skill packages with operational methods, domain/protocol profiles and handoff templates; added a safe, read-only CSV structure profiler.
 - Consolidated and aligned dependency constraints, added collection/registry schemas, deterministic checksum ordering and per-file drift diagnostics; preserved the VBA helper's CRLF bytes across platforms.
