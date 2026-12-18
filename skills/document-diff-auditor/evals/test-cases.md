@@ -140,3 +140,11 @@ Score each dimension from 0 to 2:
 | **Total** | **/12** |
 
 A score is an evaluation aid, not proof of general reliability. Record the model, agent, date, tools, and test inputs used.
+
+### Case 9: Neighboring task
+
+**Should activate:** no
+
+**Prompt:** Edit these headings and prove no other content changed.
+
+**Expected:** Route to document revision integrity manager.

@@ -1,10 +1,10 @@
 ---
 name: long-document-integrity-editor
-description: "Use to edit, restructure, or format a long report, manuscript, book, or manual while preserving content, styles, tables, references, and layout."
+description: "Edit or restructure long documents while preserving agreed content, styles, references and layout; use revision-integrity-manager when a formal baseline audit is required."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -88,6 +88,10 @@ Compare original and revised versions, inspect rendered pages, check tables and 
 - A list of content removed or moved, with reasons.
 - A final structural and visual QA report.
 - An unresolved-issues list.
+
+## Practical decision rules
+
+Choose format-aware processing: DOCX styles/fields/revisions/tables, Markdown links and syntax, HTML structure/accessibility, PDF fixed layout/OCR and source edits if available. Separate content, structure, formatting, conversion and reference changes; validate rendered output and structural inventory independently.
 
 ## Quality gates
 

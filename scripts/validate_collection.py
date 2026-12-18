@@ -1,143 +1,67 @@
 #!/usr/bin/env python3
-"""Check repository skill structure and optionally run isolated utility smoke checks."""
-import argparse, csv, json, re, subprocess, sys, tempfile
+"""Check package metadata, generated artifacts, links, tests and shared helpers."""
+import argparse, json, re, subprocess, sys, tempfile
 from pathlib import Path
+from urllib.parse import unquote
+import yaml
+import jsonschema
+import build_catalog
 
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-
-def description_text(raw):
-    """Read the repository's plain or JSON-quoted single-line YAML scalar."""
-    value = raw.strip()
-    if value.startswith('"'):
-        value = json.loads(value)
-    return value
+VERSION = re.compile(r"^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$")
 
 
-def inspect_manifest(skills, directories):
-    manifest = skills / 'MANIFEST.csv'
-    if not manifest.is_file():
-        return [f"{manifest}: missing"]
-    errors = []
-    packages = {path.name: path for path in directories}
-    seen = set()
-    with manifest.open(encoding='utf-8-sig', newline='') as stream:
-        reader = csv.DictReader(stream)
-        required = {'skill_id', 'description', 'version', 'maturity', 'main_file'}
-        if not required.issubset(reader.fieldnames or []):
-            return [f"{manifest}: missing required columns"]
-        for row in reader:
-            skill_id = row['skill_id']
-            if skill_id in seen:
-                errors.append(f"{manifest}: duplicate skill {skill_id}")
-            seen.add(skill_id)
-            expected = f'{skill_id}/SKILL.md'
-            if skill_id not in packages or row['main_file'] != expected:
-                errors.append(f"{manifest}: unknown skill or incorrect entry point for {skill_id}")
-                continue
-            main = packages[skill_id] / 'SKILL.md'
-            if not main.is_file():
-                continue
-            front = main.read_text(encoding='utf-8').split('---', 2)
-            if len(front) != 3:
-                continue
-            desc = re.search(r"(?m)^description:[ \t]*(.+)$", front[1])
-            try:
-                if desc and row['description'] != description_text(desc.group(1)):
-                    errors.append(f"{manifest}: description differs for {skill_id}")
-            except ValueError:
-                continue  # entry point validation reports malformed metadata
-            for field in ('version', 'maturity'):
-                match = re.search(rf"(?m)^  {field}:[ \t]*(.+)$", front[1])
-                if not match:
-                    errors.append(f"{main}: missing metadata field {field}")
-                elif row[field] != match.group(1).strip().strip('"'):
-                    errors.append(f"{manifest}: {field} differs for {skill_id}")
-    for skill_id in sorted(packages.keys() - seen):
-        errors.append(f"{manifest}: missing {skill_id}")
-    return errors
-
-
-
-def inspect_catalog(root, directories):
-    """Keep the human-readable catalog and published counts aligned with packages."""
-    skills = root / 'skills'
-    catalog = skills / 'README.md'
-    if not catalog.is_file():
-        return [f"{catalog}: missing"]
-    errors = []
-    content = catalog.read_text(encoding='utf-8')
-    package_ids = {path.name for path in directories}
-    for skill_id in sorted(package_ids):
-        link = f"]({skill_id}/SKILL.md)"
-        if link not in content:
-            errors.append(f"{catalog}: missing catalog link for {skill_id}")
-    listed = set(re.findall(r"\]\(([a-z0-9-]+)/SKILL\.md\)", content))
-    for skill_id in sorted(listed - package_ids):
-        errors.append(f"{catalog}: references unknown skill {skill_id}")
-
-    count_checks = (
-        (root / 'README.md', r"\*\*(\d+) independently installable beta skills\*\*"),
-        (catalog, r"\*\*(\d+) independently installable beta skills\*\*"),
-        (root / 'docs' / 'SKILLS_CATALOG.md', r"all (\d+) skill packages"),
-    )
-    expected = len(package_ids)
-    for path, pattern in count_checks:
-        if not path.is_file():
-            errors.append(f"{path}: missing")
-            continue
-        match = re.search(pattern, path.read_text(encoding='utf-8'))
-        if not match or int(match.group(1)) != expected:
-            errors.append(f"{path}: published skill count must be {expected}")
-    return errors
-
-def inspect_skill(path):
+def inspect(root, dirs):
     errors=[]
-    main=path/'SKILL.md'
-    if not main.is_file():
-        return [f"{path}: missing SKILL.md"]
-    text=main.read_text(encoding='utf-8')
-    lines=text.splitlines()
-    if not lines or lines[0] != '---' or '---' not in lines[1:]:
-        return [f"{main}: missing YAML frontmatter"]
-    end=lines.index('---',1)
-    front='\n'.join(lines[1:end])
-    name_match=re.search(r"(?m)^name:\s*([a-z0-9-]+)\s*$",front)
-    desc_match=re.search(r"(?m)^description:\s*(.+)$",front)
-    if not name_match:
-        errors.append(f"{main}: missing valid name")
-    elif name_match.group(1) != path.name or not NAME.fullmatch(name_match.group(1)) or len(name_match.group(1)) > 64:
-        errors.append(f"{main}: name must be a <=64 character kebab-case directory match")
+    for path in dirs:
+        main=path/'SKILL.md'
+        try:
+            m=build_catalog.meta(main)
+            name=m.get("name")
+            desc=m.get("description")
+            metadata=m.get("metadata", {})
+            if not isinstance(name,str) or name!=path.name or len(name)>64 or not NAME.fullmatch(name):
+                errors.append(f"{main}: invalid directory-matching name")
+            if not isinstance(desc,str) or not 1<=len(desc)<=1024:
+                errors.append(f"{main}: description must be 1–1024 characters")
+            if m.get("license")!="MIT":
+                errors.append(f"{main}: expected MIT license")
+            if not isinstance(metadata,dict) or not VERSION.fullmatch(str(metadata.get("version",""))) or metadata.get("maturity") not in {"experimental","beta","stable","deprecated"}:
+                errors.append(f"{main}: invalid version/maturity")
+            if len(main.read_text(encoding="utf-8").splitlines())>500:
+                errors.append(f"{main}: exceeds 500 lines")
+            build_catalog.cases(path/"evals/test-cases.md",path.name)
+        except (OSError,ValueError,TypeError,yaml.YAMLError) as exc:
+            errors.append(f"{main}: {exc}")
+    if not dirs: errors.append("No skill packages found")
+    for path in root.rglob("*.md"):
+        if any(part in {".git","__pycache__"} for part in path.relative_to(root).parts): continue
+        content=path.read_text(encoding="utf-8")
+        content=re.sub(r"(?ms)^ *```[^\n]*\n.*?^ *```[^\n]*$", "",content)
+        for href in re.findall(r"\]\(([^\s)]+)\)",content):
+            local=unquote(href.split("#",1)[0])
+            if not local or ":" in local or local.startswith("/"): continue
+            resolved=(path.parent/local).resolve()
+            if not resolved.is_relative_to(root) or not resolved.exists():
+                errors.append(f"{path.relative_to(root)}: broken or escaping local link {local}")
     try:
-        description = description_text(desc_match.group(1)) if desc_match else ''
-    except ValueError:
-        description = ''
-    if not description or len(description) > 1024:
-        errors.append(f"{main}: description must contain 1–1024 characters")
-    for href in re.findall(r"\]\(([^\s)]+)\)", '\n'.join(lines[end + 1:])):
-        local = href.split('#', 1)[0]
-        if local and ':' not in local and not (path / local).exists():
-            errors.append(f"{main}: missing linked file {local}")
-    if len(lines)>500:
-        errors.append(f"{main}: exceeds 500 lines")
-    eval_file=path/'evals'/'test-cases.md'
-    if not eval_file.is_file():
-        errors.append(f"{eval_file}: missing designed evaluation cases")
-    else:
-        eval_text=eval_file.read_text(encoding='utf-8')
-        starts=list(re.finditer(r"(?m)^### Case \d+: .+$",eval_text))
-        if len(starts)<2:
-            errors.append(f"{eval_file}: include at least two meaningful cases")
-        for i, match in enumerate(starts):
-            stop=starts[i+1].start() if i+1<len(starts) else len(eval_text)
-            case=eval_text[match.start():stop]
-            has_prompt = '**Prompt:**' in case or '**Input/scenario:**' in case
-            has_expected = '**Expected:**' in case or '**Expected behavior:**' in case
-            activation = re.search(r"(?im)^\*\*Should activate:\*\* (yes|no)$", case)
-            if not has_prompt or not has_expected:
-                errors.append(f"{eval_file}: case {i+1} needs an input/prompt and an expected outcome")
-            if not activation:
-                errors.append(f"{eval_file}: case {i+1} must label expected activation as yes or no")
+        # Keep the optional --root argument functional for external checkout validation.
+        build_catalog.ROOT=root
+        build_catalog.SKILLS=root/"skills"
+        for path, content in build_catalog.generated().items():
+            if not path.exists() or path.read_text(encoding="utf-8")!=content:
+                errors.append(f"{path}: generated artifact drift; run build_catalog.py")
+        schema=json.loads((root/"evals/schema.json").read_text(encoding="utf-8"))
+        jsonschema.validate(json.loads((root/"evals/cases.json").read_text(encoding="utf-8")),schema)
+    except (OSError,ValueError,KeyError,TypeError,yaml.YAMLError,jsonschema.ValidationError) as exc:
+        errors.append(f"catalog/evals: {exc}")
+    for source,name in [("safe-batch-text-replacement","safe_replace.py"),("safe-file-batch-organizer","file_plan.py"),("safe-file-batch-organizer","plan_apply.py")]:
+        a=root/"skills"/source/"scripts"/name
+        b=root/"skills/safe-batch-file-text-automator/scripts"/name
+        if not a.is_file() or not b.is_file() or a.read_bytes()!=b.read_bytes():
+            errors.append(f"shared helper drift: {name}")
     return errors
+
 
 def run_smoke_tests(root):
     results=[]
@@ -185,10 +109,7 @@ def main():
         print(f'ERROR: missing skills directory: {skills}',file=sys.stderr); return 2
     dirs=sorted(x for x in skills.iterdir() if x.is_dir() and x.name!='__pycache__')
     errors=[]
-    for path in dirs: errors.extend(inspect_skill(path))
-    if not dirs: errors.append('No skill packages found.')
-    errors.extend(inspect_manifest(skills, dirs))
-    errors.extend(inspect_catalog(root, dirs))
+    errors.extend(inspect(root, dirs))
     results=[]
     if args.run_tests and not errors:
         try: results=run_smoke_tests(root)

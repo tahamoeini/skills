@@ -1,10 +1,10 @@
 ---
 name: safe-file-batch-organizer
-description: "Use to plan bulk file renames, moves, grouping, or controlled extraction. Preview destination paths, collisions, and file boundaries before taking action."
+description: "Plan and validate bulk file renames and moves; optionally execute reviewed same-filesystem plans with staged recovery. Not text editing or arbitrary deletion."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -52,6 +52,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Apply log with skipped conflicts, verification, and rollback manifest.
 - Reusable script or shell commands only when platform and requirements are clear.
 
+## Practical decision rules
+
+Use file_plan.py to preview and plan_apply.py for explicitly authorized staged moves. Cycles can be previewed with --allow-cycles; --case-sensitive only for verified filesystems. Require an independent backup and quiescent tree; the executor retains a journal and hard-linked staged originals, which share content and are not an independent backup. Never overwrite existing names or assume crash-atomicity. If interrupted, preserve staging and recover verified files manually; use the reverse plan only after checking current paths and hashes. Archive extraction and cross-filesystem moves are not supported by this executor.
+
 ## Quality gates
 
 - Paths stay within approved roots.
@@ -68,7 +72,7 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 ## Bundled helper
 
-`python scripts/file_plan.py --root <authorized-root> --plan <plan.json>` validates and prints a proposed relative-path move plan. It never moves files. Review its output and perform approved moves with a suitable file manager or separately reviewed script; do not treat a valid plan as authorization to overwrite or delete.
+`python scripts/file_plan.py --root <authorized-root> --plan <plan.json>` validates and prints a proposed relative-path move plan. It never moves files. Preview staged execution with `python scripts/plan_apply.py --root <authorized-root> --plan <plan.json>`; add `--apply` only for an authorized, backed-up, quiescent tree. The staged executor does not overwrite existing destinations. Retain its journal and staged originals until verified.
 
 Plan format:
 
@@ -76,9 +80,11 @@ Plan format:
 {"moves":[{"src":"incoming/report.txt","dst":"archive/2026/report.txt"}]}
 ```
 
-The helper rejects traversal, symlink path components, duplicate targets (including case-folded collisions), missing sources, and existing targets outside the move set. It rejects cycles and paths blocked by a file. For a chain such as A → B → C, plan the order from the free destination backward. The validator previews the mapping and leaves execution to file tooling.
+The helper rejects traversal, symlink path components, duplicate targets (including case-folded collisions), missing sources, and existing targets outside the move set. The validator rejects cycles by default and paths blocked by a file. Use the staged executor with its explicit cycle policy for authorized same-filesystem moves; review its journal and recovery limits.
 
 ## Supporting resources
 
 - [Designed evaluation cases](evals/test-cases.md)
 
+
+Use [the output template](templates/output.md) for a structured handoff.

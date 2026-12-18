@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-18 (beta collection update)
+
+- Preserved all 27 existing package IDs; revised descriptions, workflows, boundaries and evaluation cases. Added 11 generic and complementary packages (38 total).
+- Introduced generated catalog, registry, manifest, package checksums and structured evaluation cases; added reviewed-checkout installer, ZIP builder and offline observation scorer.
+- Hardened file moves, literal replacement, document inventory, text comparison, infographic validation and research request handling. Added focused regression tests and expanded CI matrix.
+- Added routing, compatibility, installation, quality and review-resolution documentation. Actual cross-host model activation remains unmeasured.
+
 ## Collection maintenance — 2026-12-17
 
 ## 0.2.4 — 2026-12-17

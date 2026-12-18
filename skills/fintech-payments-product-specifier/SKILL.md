@@ -1,10 +1,10 @@
 ---
 name: fintech-payments-product-specifier
-description: "Specify or review payment-product requirements, transaction flows, integrations, exceptions, controls, and acceptance criteria when financial-service behavior is in scope."
+description: "Specify financial transaction products: payment states, integrations, settlement, reconciliation, exceptions and controls. For non-payment products use product management and specification."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
@@ -24,7 +24,7 @@ Turn a payment-product problem into an implementable, testable specification tha
 - Mapping a transaction lifecycle, exception path, refund/reversal rule, service boundary, or product requirement.
 - Translating business or user needs into payment-specific requirements and acceptance criteria.
 
-For a general product feature without financial transaction behavior, use a general product specification workflow.
+For a general product feature without financial transaction behavior, use product-management-and-specification.
 
 ## Boundaries
 
@@ -69,6 +69,10 @@ Choose the smallest set that answers the request. Common outputs:
 - Open questions and verification sources.
 
 Use the templates below for a structured handoff or applicability check.
+
+## Practical decision rules
+
+For general product discovery, strategy, prioritization and non-payment specifications use product-management-and-specification. This standalone specialist adds financial lifecycle vocabulary, reconciliation and settlement ownership, duplicate financial effects, disputes, and rule verification. Treat product and rail/provider terminology as product-specific; no universal scheme rules.
 
 ## Quality gates
 

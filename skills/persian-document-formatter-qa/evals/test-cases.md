@@ -155,3 +155,11 @@ Score each dimension from 0 to 2:
 | **Total** | **/14** |
 
 A score is an evaluation aid, not proof of general reliability. Record model, agent, date, tools, Office version, test input, and actual execution results when testing.
+
+### Case 11: Neighboring task
+
+**Should activate:** no
+
+**Prompt:** Proofread a plain English paragraph only.
+
+**Expected:** Route to copyediting.

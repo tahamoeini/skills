@@ -1,10 +1,10 @@
 ---
 name: citation-consistency-auditor
-description: "Use to match manuscript citations to bibliography entries and flag missing, unused, ambiguous, or inconsistent citations, numbering, and style."
+description: "Match in-text, numbered, footnote or endnote citations to bibliography entries and flag missing, unused, ambiguous or inconsistent references; not metadata repair alone."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -53,6 +53,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Issue list grouped by missing, unused, ambiguous, mismatch, numbering, and style.
 - Conservative corrections or a proposed repair file if requested.
 
+## Practical decision rules
+
+Determine citation system and language before matching; preserve numbering order and identify repeated reference reuse, compound citations, suffix disambiguation, captions, notes and multilingual transliteration. Record sections checked and excluded. Do not rewrite a citation where identity remains ambiguous.
+
 ## Quality gates
 
 - All claims about style cite or identify the controlling style edition.
@@ -71,3 +75,5 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 - [Designed evaluation cases](evals/test-cases.md)
 
+
+Use [the output template](templates/output.md) for a structured handoff.

@@ -1,10 +1,10 @@
 ---
 name: document-revision-integrity-manager
-description: "Use when a long document must be edited and then audited against its baseline. Deliver the revised copy, before/after ledger, and checks for structure and rendering."
+description: "Edit a long document and formally audit the revised copy against a baseline with a change ledger, structure checks and rendering status; not comparison-only tasks."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -52,6 +52,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Original-to-final comparison with structural and content changes distinguished.
 - QA and unresolved-issue report.
 
+## Practical decision rules
+
+Define allowed changes by category (editorial, structural, formatting, reference and conversion); inventory baseline, implement within scope, run comparison and trace protected content and controls. Record renderer limitations and distinguish text differences from layout differences.
+
 ## Quality gates
 
 - Original remains recoverable.
@@ -70,3 +74,5 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 - [Designed evaluation cases](evals/test-cases.md)
 
+
+Use [the output template](templates/output.md) for a structured handoff.

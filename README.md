@@ -2,7 +2,7 @@
 
 **A public collection of practical, portable AI skills.**
 
-The repository contains **27 independently installable beta skills** for research, evidence appraisal, writing, documents, RTL document formatting, workflow analysis, AI evaluation, visual communication, safe file operations, fintech product specification, research design review, book development, and thesis-defense planning.
+The repository contains **38 independently installable beta skills** for research, evidence appraisal, writing, documents, RTL document formatting, workflow analysis, AI evaluation, visual communication, safe file operations, general and fintech product specification, software requirements, API integration, analytics, data quality, agent workflow architecture, AI security and privacy, research design review, book development, and thesis-defense planning.
 
 > **TAHA GENERATED** — authored and maintained by Taha. AI assistance may be used; each package's status and evaluation limits are documented.
 
@@ -10,7 +10,7 @@ The repository contains **27 independently installable beta skills** for researc
 
 Browse the [skill catalog](skills/README.md). Each package lives under `skills/<skill-id>/` and contains a `SKILL.md` plus only the references, templates, scripts, assets, and designed evaluation cases it needs.
 
-The catalog’s task guide helps you choose between focused and integrated workflows. Start with one skill that covers the main deliverable.
+The [routing guide](docs/SKILL_RELATIONSHIPS.md) helps you choose between focused, integrated, generic, and specialist workflows. Start with one skill that covers the main deliverable.
 
 ## Use a skill
 
@@ -19,6 +19,8 @@ The catalog’s task guide helps you choose between focused and integrated workf
 3. Copy the complete skill folder into a directory supported by your agent.
 4. Review scripts and permissions before running code. Bundled tools are opt-in and document their limits.
 5. Treat evaluation scenarios as designed prompts unless a package documents that actual model evaluation occurred.
+
+See [installation and packaging](docs/INSTALL.md), [host compatibility](docs/COMPATIBILITY.md), and [evaluation and quality](docs/QUALITY.md). The [machine-readable registry](skills/REGISTRY.json) supports discovery; the generated checksums validate complete package contents.
 
 ## Quality, privacy, and safety
 

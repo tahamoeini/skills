@@ -1,10 +1,10 @@
 ---
 name: project-skill-orchestrator
-description: "Use when asked to find, select, install, or apply task-relevant Agent Skills from the Taha AI Skills repository or another specified registry in the current project."
+description: "Discover, recommend, install or apply task-relevant Agent Skills from the Taha registry or a user-specified source in a project. No installation for recommendation-only requests."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 
@@ -50,7 +50,7 @@ If a missing detail materially changes the installation path or scope, ask one f
 
 ### 2. Discover the registry and candidates
 
-1. Read the registry README/catalog and manifest first; use them to identify candidate names and purposes.
+1. Read the registry README/catalog, structured registry (when available), and manifest first; use them to identify candidate names and purposes.
 2. Read the `SKILL.md` of likely candidates. Read linked references only when needed to judge fit. Do not load every skill into context.
 3. Match candidate workflows to task stages: inputs, decisions, operations, outputs, and risks. Prefer the smallest complete set.
 4. Choose one integrated skill when it covers the full requested workflow. Add focused skills only for genuine gaps or separate deliverables; avoid installing duplicate guidance.
@@ -79,6 +79,7 @@ source_ref="main"  # Replace with the selected branch or tag.
 git clone --filter=blob:none --depth 1 --sparse --branch "$source_ref" -- "$source_url" "$tmpdir/registry"
 git -C "$tmpdir/registry" sparse-checkout set --no-cone /LICENSE /skills/README.md /skills/MANIFEST.csv  # Default-registry paths; adapt to the verified registry layout.
 git -C "$tmpdir/registry" rev-parse HEAD
+# Compare HEAD to the exact commit used for catalog inspection; abort on mismatch.
 # After validating the package ID and package root from the catalog/manifest:
 skill_id="research-resource-discovery"
 package_root="skills/$skill_id"  # Derive from the verified registry layout.
@@ -88,6 +89,8 @@ git -C "$tmpdir/registry" sparse-checkout add "/$package_root/"
 - Fetch to a temporary directory outside the project. The example uses an automatically created directory and a shell exit trap to remove it; do not substitute a user-controlled path.
 - Validate each skill ID against the manifest before using it in a path; record the resolved source commit.
 - Avoid credentials in URLs and logs. Do not copy root documentation, unrelated skills, or the temporary checkout into the project.
+For this registry, a reviewed clean, pinned full checkout may use the root `scripts/install_skill.py` with an explicit target and commit, preview first, then `--apply`. Review checksums; preserve the MIT license for distribution. A sparse checkout or connector-only workflow may instead copy reviewed files manually.
+
 Copy each complete selected skill folder so its references, scripts, templates, and assets remain together. Preserve filenames and relative links. Reject paths that escape the package, unexpected symlinks, or files whose contents cannot be inspected.
 
 ### 5. Install without clobbering project content
@@ -105,6 +108,10 @@ Copy each complete selected skill folder so its references, scripts, templates, 
 3. Carry out the requested task using the installed skill guidance and the tools actually available. Read the selected instructions directly unless the host explicitly supports same-run activation. Skip the orchestrator itself when choosing packages and keep install requests inside the scope of the user’s task.
 4. If the host cannot reload skills during the current run, use their instructions directly in the current context and explain that the package is installed for later automatic discovery only if the host supports it.
 5. Report the work completed, skill packages used, project locations, source ref/commit, and any limitations. Distinguish files installed from workflows actually applied.
+
+## Practical decision rules
+
+Separate discovery, installation and execution. Inventory installed versions and source commits; compare optional relationships and dependencies without treating related skills as required. Use one pinned source for inspection and copying, verify exact HEAD and optional package digests, record provenance and compare existing files before updating. Do not auto-run installed code. Use the repository installer for reviewed local checkouts when available; restore a prior version only via an explicitly scoped backup.
 
 ## Selection rules
 
@@ -136,3 +143,5 @@ For a successful operation, report:
 ## Evaluation cases
 
 See [designed evaluation cases](evals/test-cases.md). They are test prompts, not evidence that the skill has been evaluated.
+
+Use [the output template](templates/output.md) for a structured handoff.

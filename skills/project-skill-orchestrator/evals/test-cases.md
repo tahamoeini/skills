@@ -32,3 +32,11 @@ These scenarios are designed for human review; no model evaluation is claimed.
 **Prompt:** Install one skill from a specified registry whose catalog stores packages under `.agents/skills/` rather than `skills/`.
 
 **Expected:** Discovers the package root from the registry tree or catalog, pins the selected source ref, checks license and files, and installs the complete package without assuming this repository's layout.
+
+### Case 5: Neighboring task
+
+**Should activate:** no
+
+**Prompt:** Turn this solved repeatable process into a reusable skill.
+
+**Expected:** Route to experience-to-skill-extractor.

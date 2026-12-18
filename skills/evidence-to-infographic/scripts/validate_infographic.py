@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Validate a simple, source-traceable infographic content JSON file."""
-import argparse, json, sys
+import argparse, json, sys, math
+from jsonschema import Draft202012Validator
 from pathlib import Path
 
 def validate(data):
-    errors, warnings = [], []
+    schema = json.loads((Path(__file__).resolve().parents[1] / "assets/content-model.schema.json").read_text(encoding="utf-8"))
+    errors = [f"Schema {list(e.absolute_path)}: {e.message}" for e in Draft202012Validator(schema).iter_errors(data)]
+    warnings = []
+    if errors: return errors, warnings
     if not isinstance(data, dict):
         return ["Top-level JSON value must be an object."], warnings
     for key in ("title", "purpose", "sections", "sources"):
@@ -70,7 +74,7 @@ def validate(data):
             errors.append(f"charts[{i}].data must be an array.")
             continue
         for j, point in enumerate(points):
-            if not isinstance(point, dict) or not isinstance(point.get("value"), (int, float)) or isinstance(point.get("value"), bool):
+            if not isinstance(point, dict) or not isinstance(point.get("value"), (int, float)) or isinstance(point.get("value"), bool) or not math.isfinite(point["value"]):
                 errors.append(f"charts[{i}].data[{j}] must contain a numeric value.")
     return errors, warnings
 

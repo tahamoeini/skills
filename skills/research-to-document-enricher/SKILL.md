@@ -1,10 +1,10 @@
 ---
 name: research-to-document-enricher
-description: "Use when a report or manuscript needs an end-to-end research-backed revision, including source discovery, appraisal, verified references, citation reconciliation, and edits."
+description: "Use for end-to-end research-backed document revision: discovery, appraisal, verified references, citation reconciliation and edits. For targeted gap filling use the focused enricher."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -54,6 +54,10 @@ If a missing detail materially changes the result, ask one focused question. Oth
 - Revised document or insertion-ready text with traceable citations.
 - Change log, limitations, and outstanding decisions.
 
+## Practical decision rules
+
+Record each stage as complete, partial, blocked or not applicable: discovery → screening → appraisal → identity verification → integration → editorial validation. Keep search/screening and integration ledgers; preserve baseline and flag material claim changes for author decision when outside the agreed edit scope.
+
 ## Quality gates
 
 - No source claim is derived from title/snippet alone.
@@ -72,3 +76,5 @@ If a missing detail materially changes the result, ask one focused question. Oth
 
 - [Designed evaluation cases](evals/test-cases.md)
 
+
+Use [the output template](templates/output.md) for a structured handoff.

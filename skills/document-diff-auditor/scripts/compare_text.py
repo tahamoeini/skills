@@ -7,8 +7,7 @@ import argparse, difflib, json, re, sys, unicodedata
 from pathlib import Path
 from collections import defaultdict
 
-def read_paragraphs(path):
-    text = path.read_text(encoding="utf-8-sig")
+def paragraphs(text):
     parts = re.split(r"\n\s*\n", text.strip()) if text.strip() else []
     return [p for p in parts if p.strip()]
 
@@ -54,7 +53,7 @@ def compare(old, new):
             "changed_blocks": len(changed), "moved": len(moved)
         },
         "added": still_added, "deleted": still_deleted, "changed_blocks": changed, "moved": moved,
-        "method": "SequenceMatcher paragraph alignment with conservative unique exact-move detection; whitespace collapsed and Unicode NFC used for matching only."
+        "method": "SequenceMatcher paragraph alignment with conservative unique exact-move detection; whitespace collapsed and Unicode NFC used for matching only. Moves within replace blocks may remain changed blocks; repeated paragraphs are ambiguous."
     }
 
 def main():
@@ -65,7 +64,8 @@ def main():
     p.add_argument("--output", type=Path)
     args = p.parse_args()
     try:
-        old, new = read_paragraphs(args.original), read_paragraphs(args.revised)
+        original_text, revised_text = (p.read_text(encoding="utf-8-sig") for p in (args.original, args.revised))
+        old, new = paragraphs(original_text), paragraphs(revised_text)
     except Exception as exc:
         print(f"ERROR: unable to read inputs as UTF-8 text: {exc}", file=sys.stderr)
         return 2
@@ -74,12 +74,15 @@ def main():
         output = json.dumps(result, ensure_ascii=False, indent=2)
     else:
         output = "".join(difflib.unified_diff(
-            args.original.read_text(encoding="utf-8-sig").splitlines(True),
-            args.revised.read_text(encoding="utf-8-sig").splitlines(True),
+            original_text.splitlines(True),
+            revised_text.splitlines(True),
             fromfile=str(args.original), tofile=str(args.revised)
         ))
     if args.output:
-        args.output.write_text(output, encoding="utf-8")
+        if args.output.resolve() in (args.original.resolve(), args.revised.resolve()):
+            p.error("output must not overwrite input")
+        with args.output.open("x", encoding="utf-8") as out:
+            out.write(output)
     else:
         print(output)
     return 0

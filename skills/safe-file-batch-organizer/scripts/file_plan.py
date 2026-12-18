@@ -1,98 +1,98 @@
 #!/usr/bin/env python3
-"""Validate and preview a JSON source-to-destination file move plan; never moves files."""
+"""Read-only validation of relative file move plans. Cycles require staged execution."""
 import argparse
 import json
 import sys
 from pathlib import Path
 
-def inside(path, root):
-    return path == root or root in path.parents
 
-def has_symlink_component(path, root):
-    current = root
-    for part in path.relative_to(root).parts:
-        current = current / part
-        if current.is_symlink():
-            return True
-    return False
+def checked_path(root, value):
+    if not isinstance(value, str) or not value.strip() or "\\" in value or ":" in value:
+        raise ValueError("use nonempty portable relative paths with '/' separators")
+    rel = Path(value)
+    if rel.is_absolute() or ".." in rel.parts or not rel.parts:
+        raise ValueError("paths must be relative and cannot contain '..'")
+    path = root
+    for part in rel.parts:
+        if part.startswith(".move-stage-"):
+            raise ValueError("reserved staging path")
+        path = path / part
+        if path.is_symlink():
+            raise ValueError("symlink path is not allowed")
+    if not path.resolve().is_relative_to(root):
+        raise ValueError("path escapes authorized root")
+    return path
+
+
+def validate(root, payload, case_sensitive=False, allow_cycles=False):
+    if not isinstance(payload, dict) or not isinstance(payload.get("moves"), list):
+        raise ValueError("'moves' must be a list")
+    moves, issues, sources, targets = [], [], set(), set()
+    key = (lambda p: str(p)) if case_sensitive else (lambda p: str(p).casefold())
+    for i, row in enumerate(payload["moves"], 1):
+        try:
+            src, dst = checked_path(root, row["src"]), checked_path(root, row["dst"])
+            if not src.is_file():
+                raise ValueError("source is not an existing regular file")
+            if key(src) in sources or key(dst) in targets:
+                raise ValueError("duplicate source or destination")
+            if src == dst or (not case_sensitive and key(src) == key(dst)):
+                raise ValueError("identical or case-only move; use a separately reviewed plan")
+            sources.add(key(src))
+            targets.add(key(dst))
+            moves.append((src, dst))
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            issues.append(f"move {i}: {exc}")
+    source_paths = {src for src, _ in moves}
+    deps = {}
+    for src, dst in moves:
+        if dst in source_paths:
+            deps[src] = dst
+        elif dst.exists():
+            issues.append(f"target already exists outside move set: {dst.relative_to(root)}")
+        for parent in dst.parents:
+            if parent == root:
+                break
+            if parent.exists() and not parent.is_dir():
+                issues.append(f"target parent is a file: {dst.relative_to(root)}")
+                break
+    for src, dst in moves:
+        if any(other != dst and other in dst.parents for _, other in moves):
+            issues.append(f"target also used as directory: {dst.relative_to(root)}")
+    checked = set()
+    cycles = []
+    for source in deps:
+        chain, current = set(), source
+        while current in deps and current not in checked:
+            if current in chain:
+                cycles.append(str(current.relative_to(root)))
+                break
+            chain.add(current)
+            current = deps[current]
+        checked.update(chain)
+    if cycles and not allow_cycles:
+        issues.extend(f"move cycle requires staging: {c}" for c in cycles)
+    return moves, issues, cycles
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", required=True, type=Path, help="Authorized source/destination root.")
-    parser.add_argument("--plan", required=True, type=Path,
-                        help='JSON file with {"moves":[{"src":"...","dst":"..."}]} using relative paths.')
+    parser.add_argument("--root", required=True, type=Path)
+    parser.add_argument("--plan", required=True, type=Path)
+    parser.add_argument("--case-sensitive", action="store_true", help="Opt in only for a verified case-sensitive filesystem.")
+    parser.add_argument("--allow-cycles", action="store_true", help="Preview cycles for the staged executor.")
     args = parser.parse_args()
     root = args.root.expanduser().resolve()
-    if not root.is_dir():
-        print("ERROR: root is not a directory", file=sys.stderr)
-        return 2
     try:
-        payload = json.loads(args.plan.read_text(encoding="utf-8"))
-        moves = payload["moves"]
-        if not isinstance(moves, list):
-            raise ValueError("'moves' must be a list")
-    except Exception as exc:
-        print(f"ERROR: invalid plan: {exc}", file=sys.stderr)
+        if not root.is_dir():
+            raise ValueError("root must be an existing directory")
+        moves, issues, cycles = validate(root, json.loads(args.plan.read_text(encoding="utf-8")), args.case_sensitive, args.allow_cycles)
+        print(json.dumps({"root": str(root), "move_count": len(moves), "moves": [{"src": a.relative_to(root).as_posix(), "dst": b.relative_to(root).as_posix()} for a,b in moves], "issues": issues, "cycles": cycles, "valid": not issues, "applied": False}, indent=2))
+        return 1 if issues else 0
+    except (ValueError, OSError, TypeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 
-    sources, targets, issues = set(), set(), []
-    rows = []
-    for i, item in enumerate(moves, 1):
-        try:
-            src_rel, dst_rel = Path(item["src"]), Path(item["dst"])
-            if src_rel.is_absolute() or dst_rel.is_absolute() or ".." in src_rel.parts or ".." in dst_rel.parts:
-                raise ValueError("paths must be relative and cannot contain '..'")
-            raw_src, raw_dst = root / src_rel, root / dst_rel
-            if has_symlink_component(raw_src, root) or has_symlink_component(raw_dst, root):
-                raise ValueError("symlink source or destination path is not allowed")
-            src, dst = raw_src.resolve(), raw_dst.resolve()
-            if not inside(src, root) or not inside(dst, root):
-                raise ValueError("resolved path escapes authorized root")
-            if not src.is_file():
-                raise ValueError("source is not an existing regular file")
-            if src in sources:
-                raise ValueError("source appears more than once")
-            target_key = str(dst).casefold()
-            if target_key in targets:
-                raise ValueError("multiple sources target the same path")
-            sources.add(src)
-            targets.add(target_key)
-            rows.append((src_rel.as_posix(), dst_rel.as_posix(), src, dst))
-        except Exception as exc:
-            issues.append(f"move {i}: {exc}")
-
-    dependencies = {}
-    for src_rel, dst_rel, src, dst in rows:
-        if src == dst:
-            issues.append(f"source and target are identical: {src_rel}")
-        elif dst in sources:
-            dependencies[src] = dst
-        elif dst.exists():
-            issues.append(f"target already exists outside the move set: {dst_rel}")
-        if any(parent.exists() and not parent.is_dir() for parent in dst.parents if inside(parent, root)):
-            issues.append(f"target parent is a file: {dst_rel}")
-
-    checked = set()
-    for source in dependencies:
-        chain = set()
-        current = source
-        while current in dependencies and current not in checked:
-            if current in chain:
-                issues.append(f"move cycle requires staging: {current.relative_to(root)}")
-                break
-            chain.add(current)
-            current = dependencies[current]
-        checked.update(chain)
-    report = {
-        "root": str(root),
-        "move_count": len(rows),
-        "moves": [{"src": src_name, "dst": dst_name} for src_name, dst_name, _, _ in rows],
-        "issues": issues,
-        "valid": not issues and len(rows) == len(moves),
-        "applied": False
-    }
-    print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0 if report["valid"] else 1
 
 if __name__ == "__main__":
     raise SystemExit(main())

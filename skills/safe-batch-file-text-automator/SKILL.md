@@ -1,10 +1,10 @@
 ---
 name: safe-batch-file-text-automator
-description: "Use to plan a mixed batch workflow that combines file operations with text changes, conversion, or extraction. Preview the scope and keep backups and a recovery record."
+description: "Plan and coordinate mixed file moves, conversions and text replacement with preview, scoped execution, backups and recovery records; use focused tools for one operation type."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.2"
+  version: "0.2.3"
   maturity: beta
 ---
 
@@ -44,7 +44,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use [safe-batch-text-replacement](../safe-batch-text-replacement/SKILL.md) for text-only replacement or [safe-file-batch-organizer](../safe-file-batch-organizer/SKILL.md) for renaming, moving, and extraction. Keep this original skill for mixed batch-operation planning; its `safe_replace.py` script handles only small UTF-8 text files.
+Use [safe-batch-text-replacement](../safe-batch-text-replacement/SKILL.md) for text-only replacement or [safe-file-batch-organizer](../safe-file-batch-organizer/SKILL.md) for renaming, moving, and extraction. Keep this original skill for mixed batch-operation planning; its bundled helpers cover bounded UTF-8 replacements and validated same-filesystem file moves.
 
 ## Workflow
 
@@ -87,6 +87,10 @@ Provide the script, dependencies, command examples, dry-run output, test results
 - A backup or reversible output strategy.
 - An execution log.
 - A validation report and rollback instructions.
+
+## Practical decision rules
+
+The complete package includes safe_replace.py, file_plan.py and plan_apply.py. Plan ordered stages, verify constraints before each stage, keep independent backups, apply only the requested stage and stop on partial failure. The staged mover requires hard-link support and a quiescent same-filesystem tree; see the mover help and preserve its journal.
 
 ## Quality gates
 

@@ -1,10 +1,10 @@
 ---
 name: research-resource-discovery
-description: "Find scholarly, technical, policy, and business sources across relevant indexes; expand from seed works and return a deduplicated inventory with provenance and access status."
+description: "Find scholarly, technical, policy, legal and business evidence across relevant sources; deduplicate records and report provenance/coverage. Use appraisal for supplied evidence sets."
 license: MIT
 metadata:
   author: Taha
-  version: "0.3.2"
+  version: "0.3.3"
   maturity: beta
 ---
 
@@ -92,6 +92,10 @@ For a standard discovery task, produce:
 7. A search log sufficient to reproduce or update the search.
 
 For a systematic/scoping search, add the protocol, full database-specific strategies, dates, screening rules, duplicate counts, and reporting items required by PRISMA-S and the relevant review guidance.
+
+## Practical decision rules
+
+For every source, record attempted query, timestamp, search status (searched, inaccessible, unsupported, or not searched), returned/retained counts and limitations. Reverify official API documentation before automation; registry entries are discovery leads, not availability guarantees. Evaluate literature, policy, business, technical and grey evidence according to their respective provenance and version. Do not claim saturation from total registry size.
 
 ## Quality gates
 

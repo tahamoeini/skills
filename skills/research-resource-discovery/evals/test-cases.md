@@ -146,3 +146,11 @@ These are designed behavioral scenarios, not claims of measured model performanc
 - Keep provider provenance and original identifiers.
 
 **Failure condition:** The agent collapses distinct editions or publication versions based only on title similarity.
+
+### Case 11: Neighboring task
+
+**Should activate:** no
+
+**Prompt:** Appraise these twelve supplied studies for bias; no new search.
+
+**Expected:** Route to evidence-synthesis-and-appraisal.

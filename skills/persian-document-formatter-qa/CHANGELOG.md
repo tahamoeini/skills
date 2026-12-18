@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-18
+
+- Clarified scope, routing, formatting workflow and designed evaluations.
+
 ## 0.1.2 — 2026-12-17
 
 - Added explicit activation expectations to every designed evaluation case; these expectations are not measured model results.
