@@ -1,1104 +1,1898 @@
 {
-  "schema_version": 1,
+  "relationships": [
+    {
+      "from": "product-management-and-specification",
+      "required": false,
+      "to": "fintech-payments-product-specifier",
+      "type": "specialize"
+    },
+    {
+      "from": "product-management-and-specification",
+      "required": false,
+      "to": "business-analysis-and-requirements",
+      "type": "handoff"
+    },
+    {
+      "from": "business-analysis-and-requirements",
+      "required": false,
+      "to": "software-requirements-specifier",
+      "type": "handoff"
+    },
+    {
+      "from": "software-requirements-specifier",
+      "required": false,
+      "to": "api-integration-contract-reviewer",
+      "type": "handoff"
+    },
+    {
+      "from": "product-management-and-specification",
+      "required": false,
+      "to": "product-analytics-and-experimentation",
+      "type": "handoff"
+    },
+    {
+      "from": "data-quality-validation-auditor",
+      "required": false,
+      "to": "product-analytics-and-experimentation",
+      "type": "handoff"
+    },
+    {
+      "from": "ai-agent-workflow-architect",
+      "required": false,
+      "to": "ai-workflow-security-privacy-reviewer",
+      "type": "handoff"
+    },
+    {
+      "from": "ai-model-workflow-benchmark-selector",
+      "required": false,
+      "to": "ai-model-evaluation-troubleshooter",
+      "type": "alternative"
+    },
+    {
+      "from": "complex-workflow-mapper",
+      "required": false,
+      "to": "workflow-failure-analysis",
+      "type": "alternative"
+    },
+    {
+      "from": "evidence-driven-technical-troubleshooter",
+      "required": false,
+      "to": "workflow-failure-analysis",
+      "type": "alternative"
+    },
+    {
+      "from": "research-resource-discovery",
+      "required": false,
+      "to": "evidence-synthesis-and-appraisal",
+      "type": "handoff"
+    },
+    {
+      "from": "research-design-methodology-auditor",
+      "required": false,
+      "to": "research-resource-discovery",
+      "type": "optional"
+    },
+    {
+      "from": "reference-record-verifier",
+      "required": false,
+      "to": "reference-recovery-citation-auditor",
+      "type": "integrated"
+    },
+    {
+      "from": "citation-consistency-auditor",
+      "required": false,
+      "to": "reference-recovery-citation-auditor",
+      "type": "integrated"
+    },
+    {
+      "from": "evidence-driven-document-enricher",
+      "required": false,
+      "to": "research-to-document-enricher",
+      "type": "integrated"
+    },
+    {
+      "from": "evidence-synthesis-and-appraisal",
+      "required": false,
+      "to": "research-to-document-enricher",
+      "type": "integrated"
+    },
+    {
+      "from": "document-diff-auditor",
+      "required": false,
+      "to": "document-revision-integrity-manager",
+      "type": "integrated"
+    },
+    {
+      "from": "long-document-integrity-editor",
+      "required": false,
+      "to": "document-revision-integrity-manager",
+      "type": "integrated"
+    },
+    {
+      "from": "book-manuscript-developmental-reviewer",
+      "required": false,
+      "to": "manuscript-copy-and-line-editor",
+      "type": "handoff"
+    },
+    {
+      "from": "multilingual-document-formatter-qa",
+      "required": false,
+      "to": "persian-document-formatter-qa",
+      "type": "specialize"
+    },
+    {
+      "from": "presentation-architecture-and-storytelling",
+      "required": false,
+      "to": "thesis-defense-presentation-planner",
+      "type": "specialize"
+    },
+    {
+      "from": "evidence-to-infographic",
+      "required": false,
+      "to": "evidence-to-visual-publication",
+      "type": "integrated"
+    },
+    {
+      "from": "safe-batch-text-replacement",
+      "required": false,
+      "to": "safe-batch-file-text-automator",
+      "type": "integrated"
+    },
+    {
+      "from": "safe-file-batch-organizer",
+      "required": false,
+      "to": "safe-batch-file-text-automator",
+      "type": "integrated"
+    },
+    {
+      "from": "experience-to-skill-extractor",
+      "required": false,
+      "to": "project-skill-orchestrator",
+      "type": "alternative"
+    }
+  ],
+  "schema_version": 2,
   "skills": [
     {
-      "skill_id": "ai-agent-workflow-architect",
-      "description": "Design agent workflows involving tools, context, memory, planning, permissions, observability and recovery. Verify host capabilities and distinguish architecture proposals from implemented behavior.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "ai-agent-workflow-architect/SKILL.md",
+      "aliases": [],
       "category": "AI and workflows",
-      "tags": [
-        "ai",
-        "agent",
-        "workflow",
-        "architect"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Design agent workflows involving tools, context, memory, planning, permissions, observability and recovery. Verify host capabilities and distinguish architecture proposals from implemented behavior.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "ai-agent-workflow-architect/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Diagnose an existing model regression using captured outputs."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "MCP",
+        "function calling",
+        "tool schemas"
       ],
       "related_skills": [
         "ai-workflow-security-privacy-reviewer"
       ],
-      "negative_triggers": [
-        "Diagnose an existing model regression using captured outputs."
+      "required_tools": [],
+      "skill_id": "ai-agent-workflow-architect",
+      "synonyms": [
+        "agent design",
+        "agent runtime",
+        "human approval flow"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "agent architecture",
+        "orchestration",
+        "tool use",
+        "stateful workflow",
+        "عامل هوش مصنوعی",
+        "معماری عامل"
+      ],
+      "tool_terms": [
+        "MCP",
+        "function calling",
+        "tool schemas"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "ai-model-evaluation-troubleshooter",
-      "description": "Use to diagnose an observed AI model or pipeline regression with controlled comparisons; use benchmarking alone for selecting a working model.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "ai-model-evaluation-troubleshooter/SKILL.md",
+      "aliases": [],
       "category": "AI and workflows",
-      "tags": [
-        "ai",
-        "model",
-        "evaluation",
-        "troubleshooter"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Use to diagnose an observed AI model or pipeline regression with controlled comparisons; use benchmarking alone for selecting a working model.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "ai-model-evaluation-troubleshooter/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Pick the fastest model that meets our rubric. All candidates run normally."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "evaluation logs",
+        "test set",
+        "metrics"
       ],
       "related_skills": [
         "ai-model-workflow-benchmark-selector"
       ],
-      "negative_triggers": [
-        "Pick the fastest model that meets our rubric. All candidates run normally."
+      "required_tools": [],
+      "skill_id": "ai-model-evaluation-troubleshooter",
+      "synonyms": [
+        "model regression",
+        "evaluation failure",
+        "pipeline regression"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "model evaluation",
+        "regression analysis",
+        "benchmark debugging",
+        "آزمون مدل",
+        "افت کیفیت مدل"
+      ],
+      "tool_terms": [
+        "evaluation logs",
+        "test set",
+        "metrics"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "ai-model-workflow-benchmark-selector",
-      "description": "Use to choose or benchmark candidate AI models and runtimes on a representative workload; use troubleshooting for an observed regression.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "ai-model-workflow-benchmark-selector/SKILL.md",
+      "aliases": [],
       "category": "AI and workflows",
-      "tags": [
-        "ai",
-        "model",
-        "workflow",
-        "benchmark",
-        "selector"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Use to choose or benchmark candidate AI models and runtimes on a representative workload; use troubleshooting for an observed regression.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "ai-model-workflow-benchmark-selector/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "The existing extraction model regressed after an upgrade; isolate the failure."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "benchmark harness",
+        "model cards",
+        "pricing pages"
       ],
       "related_skills": [
         "ai-model-evaluation-troubleshooter"
       ],
-      "negative_triggers": [
-        "The existing extraction model regressed after an upgrade; isolate the failure."
+      "required_tools": [],
+      "skill_id": "ai-model-workflow-benchmark-selector",
+      "synonyms": [
+        "model comparison",
+        "LLM selection",
+        "task benchmark"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "model selection",
+        "benchmark design",
+        "workload evaluation",
+        "انتخاب مدل",
+        "مقایسه مدل"
+      ],
+      "tool_terms": [
+        "benchmark harness",
+        "model cards",
+        "pricing pages"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "ai-workflow-security-privacy-reviewer",
-      "description": "Review AI workflows for defensive security, privacy, tool permissions, prompt injection, trust boundaries, credential handling and data exposure. Static review unless authorized for testing.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "ai-workflow-security-privacy-reviewer/SKILL.md",
+      "aliases": [],
       "category": "AI and workflows",
-      "tags": [
-        "ai",
-        "workflow",
-        "security",
-        "privacy",
-        "reviewer"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Review AI workflows for defensive security, privacy, tool permissions, prompt injection, trust boundaries, credential handling and data exposure. Static review unless authorized for testing.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "ai-workflow-security-privacy-reviewer/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Create a generic product PRD without AI or security review scope."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "OWASP",
+        "NIST AI RMF",
+        "STRIDE"
       ],
       "related_skills": [
         "ai-agent-workflow-architect"
       ],
-      "negative_triggers": [
-        "Create a generic product PRD without AI or security review scope."
+      "required_tools": [],
+      "skill_id": "ai-workflow-security-privacy-reviewer",
+      "synonyms": [
+        "LLM security",
+        "agent security",
+        "data exposure review"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "AI security",
+        "privacy review",
+        "prompt injection",
+        "threat modeling",
+        "امنیت هوش مصنوعی",
+        "حریم خصوصی"
+      ],
+      "tool_terms": [
+        "OWASP",
+        "NIST AI RMF",
+        "STRIDE"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "api-integration-contract-reviewer",
-      "description": "Review supplied API, event or messaging integration contracts for compatibility, semantics, auth, errors, retries, versioning and operational behavior. Requires actual contract evidence.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "api-integration-contract-reviewer/SKILL.md",
+      "aliases": [],
       "category": "Product and engineering",
-      "tags": [
-        "api",
-        "integration",
-        "contract",
-        "reviewer"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Review supplied API, event or messaging integration contracts for compatibility, semantics, auth, errors, retries, versioning and operational behavior. Requires actual contract evidence.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "api-integration-contract-reviewer/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Write a business PRD for a feature with no API contract."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "OpenAPI",
+        "GraphQL",
+        "gRPC",
+        "webhook"
       ],
       "related_skills": [
         "software-requirements-specifier"
       ],
-      "negative_triggers": [
-        "Write a business PRD for a feature with no API contract."
+      "required_tools": [],
+      "skill_id": "api-integration-contract-reviewer",
+      "synonyms": [
+        "interface compatibility",
+        "API design review",
+        "event contract"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "API contract",
+        "integration review",
+        "webhooks",
+        "REST",
+        "قرارداد API",
+        "یکپارچه سازی"
+      ],
+      "tool_terms": [
+        "OpenAPI",
+        "GraphQL",
+        "gRPC",
+        "webhook"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "book-manuscript-developmental-reviewer",
-      "description": "Review book manuscripts developmentally: structure, argument or narrative, chapter order, continuity, pacing, voice, reader fit and revision priorities. Not for copyediting.",
-      "version": "0.1.2",
-      "maturity": "beta",
-      "main_file": "book-manuscript-developmental-reviewer/SKILL.md",
+      "aliases": [],
       "category": "Writing and documents",
-      "tags": [
-        "book",
-        "manuscript",
-        "developmental",
-        "reviewer"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Review book manuscripts developmentally: structure, argument or narrative, chapter order, continuity, pacing, voice, reader fit and revision priorities. Not for copyediting.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "book-manuscript-developmental-reviewer/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Correct spelling and punctuation throughout a finished manuscript."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "chapter map",
+        "continuity matrix"
       ],
       "related_skills": [
         "manuscript-copy-and-line-editor"
       ],
-      "negative_triggers": [
-        "Correct spelling and punctuation throughout a finished manuscript."
+      "required_tools": [],
+      "skill_id": "book-manuscript-developmental-reviewer",
+      "synonyms": [
+        "developmental editing",
+        "book critique",
+        "chapter architecture"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "book development",
+        "manuscript structure",
+        "argument review",
+        "ویرایش ساختاری کتاب",
+        "ساختار کتاب"
+      ],
+      "tool_terms": [
+        "chapter map",
+        "continuity matrix"
+      ],
+      "version": "0.1.2"
     },
     {
-      "skill_id": "business-analysis-and-requirements",
-      "description": "Analyze business needs, stakeholder rules, processes and functional/non-functional requirements with traceability and acceptance. Use product management for product strategy and prioritization.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "business-analysis-and-requirements/SKILL.md",
+      "aliases": [],
       "category": "Product and engineering",
-      "tags": [
-        "business",
-        "analysis",
-        "and",
-        "requirements"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Analyze business needs, stakeholder rules, processes and functional/non-functional requirements with traceability and acceptance. Use product management for product strategy and prioritization.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "business-analysis-and-requirements/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Select a new product vision and target market."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "BPMN",
+        "decision table",
+        "process map"
       ],
       "related_skills": [
         "product-management-and-specification",
         "software-requirements-specifier"
       ],
-      "negative_triggers": [
-        "Select a new product vision and target market."
+      "required_tools": [],
+      "skill_id": "business-analysis-and-requirements",
+      "synonyms": [
+        "elicitation",
+        "as-is to-be",
+        "gap analysis",
+        "requirements workshop"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "business analysis",
+        "stakeholder needs",
+        "process mapping",
+        "business rules",
+        "تحلیل کسب و کار",
+        "نیازمندی کسب و کار"
+      ],
+      "tool_terms": [
+        "BPMN",
+        "decision table",
+        "process map"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "citation-consistency-auditor",
-      "description": "Match in-text, numbered, footnote or endnote citations to bibliography entries and flag missing, unused, ambiguous or inconsistent references; not metadata repair alone.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "citation-consistency-auditor/SKILL.md",
+      "aliases": [],
       "category": "Research and evidence",
-      "tags": [
-        "citation",
-        "consistency",
-        "auditor"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Match in-text, numbered, footnote or endnote citations to bibliography entries and flag missing, unused, ambiguous or inconsistent references; not metadata repair alone.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "citation-consistency-auditor/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "These three DOI links are broken. Find the correct metadata. I have no manuscript."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "APA",
+        "reference list"
       ],
       "related_skills": [
         "reference-recovery-citation-auditor"
       ],
-      "negative_triggers": [
-        "These three DOI links are broken. Find the correct metadata. I have no manuscript."
+      "required_tools": [],
+      "skill_id": "citation-consistency-auditor",
+      "synonyms": [
+        "citation cross-check",
+        "in-text reference check"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "citation audit",
+        "reference consistency",
+        "bibliography",
+        "ممیزی ارجاع",
+        "سازگاری منابع"
+      ],
+      "tool_terms": [
+        "APA",
+        "reference list"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "complex-workflow-mapper",
-      "description": "Map business, service, organizational, data or human-AI workflows, including actors, handoffs, states, branches and exceptions; use incident analysis for an observed failure.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "complex-workflow-mapper/SKILL.md",
+      "aliases": [],
       "category": "AI and workflows",
-      "tags": [
-        "complex",
-        "workflow",
-        "mapper"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Map business, service, organizational, data or human-AI workflows, including actors, handoffs, states, branches and exceptions; use incident analysis for an observed failure.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "complex-workflow-mapper/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Investigate an observed multi-system incident with missing settlement events."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "swimlane",
+        "BPMN"
       ],
       "related_skills": [
         "workflow-failure-analysis"
       ],
-      "negative_triggers": [
-        "Investigate an observed multi-system incident with missing settlement events."
+      "required_tools": [],
+      "skill_id": "complex-workflow-mapper",
+      "synonyms": [
+        "workflow decomposition",
+        "process map",
+        "operating model"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "workflow mapping",
+        "process architecture",
+        "handoff analysis",
+        "نقشه فرایند",
+        "گردش کار"
+      ],
+      "tool_terms": [
+        "swimlane",
+        "BPMN"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "data-quality-validation-auditor",
-      "description": "Audit supplied datasets for schema, missingness, uniqueness, validity, consistency, lineage, freshness and fitness for an intended use. Report defects without silently repairing data.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "data-quality-validation-auditor/SKILL.md",
+      "aliases": [],
       "category": "Product and engineering",
-      "tags": [
-        "data",
-        "quality",
-        "validation",
-        "auditor"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Audit supplied datasets for schema, missingness, uniqueness, validity, consistency, lineage, freshness and fitness for an intended use. Report defects without silently repairing data.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "data-quality-validation-auditor/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Estimate causal impact of a feature launch on retention."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "CSV",
+        "SQL",
+        "JSON Schema",
+        "Python",
+        "file access",
+        "Python 3.11+ (optional helper)"
       ],
       "related_skills": [
         "product-analytics-and-experimentation"
       ],
-      "negative_triggers": [
-        "Estimate causal impact of a feature launch on retention."
+      "required_tools": [],
+      "skill_id": "data-quality-validation-auditor",
+      "synonyms": [
+        "data integrity",
+        "dataset audit",
+        "lineage review"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "data quality",
+        "data profiling",
+        "schema validation",
+        "کیفیت داده",
+        "اعتبارسنجی داده"
+      ],
+      "tool_terms": [
+        "CSV",
+        "SQL",
+        "JSON Schema",
+        "Python"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "document-diff-auditor",
-      "description": "Compare two existing document versions and report textual, structural or layout differences, additions/deletions and likely moves; use revision manager for editing plus audit.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "document-diff-auditor/SKILL.md",
+      "aliases": [],
       "category": "Writing and documents",
-      "tags": [
-        "document",
-        "diff",
-        "auditor"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Compare two existing document versions and report textual, structural or layout differences, additions/deletions and likely moves; use revision manager for editing plus audit.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "document-diff-auditor/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Edit these headings and prove no other content changed."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "DOCX",
+        "Markdown",
+        "Python",
+        "file access",
+        "Python 3.11+ (optional helper)"
       ],
       "related_skills": [
         "document-revision-integrity-manager"
       ],
-      "negative_triggers": [
-        "Edit these headings and prove no other content changed."
+      "required_tools": [],
+      "skill_id": "document-diff-auditor",
+      "synonyms": [
+        "version comparison",
+        "change audit",
+        "revision diff"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [
-        "file access",
-        "Python 3.11+ (optional helper)"
+      "tags": [
+        "document comparison",
+        "change detection",
+        "text diff",
+        "مقایسه سند",
+        "ردیابی تغییرات"
       ],
-      "last_evaluated": null,
-      "eval_score": null
+      "tool_terms": [
+        "DOCX",
+        "Markdown",
+        "Python"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "document-revision-integrity-manager",
-      "description": "Edit a long document and formally audit the revised copy against a baseline with a change ledger, structure checks and rendering status; not comparison-only tasks.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "document-revision-integrity-manager/SKILL.md",
+      "aliases": [],
       "category": "Writing and documents",
-      "tags": [
-        "document",
-        "revision",
-        "integrity",
-        "manager"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Edit a long document and formally audit the revised copy against a baseline with a change ledger, structure checks and rendering status; not comparison-only tasks.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "document-revision-integrity-manager/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Tell me what changed between these two approved manuals."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "DOCX",
+        "diff report",
+        "change log"
       ],
       "related_skills": [
         "document-diff-auditor",
         "long-document-integrity-editor"
       ],
-      "negative_triggers": [
-        "Tell me what changed between these two approved manuals."
+      "required_tools": [],
+      "skill_id": "document-revision-integrity-manager",
+      "synonyms": [
+        "revision control",
+        "change ledger",
+        "document traceability"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "document revision",
+        "baseline integrity",
+        "change provenance",
+        "سلامت بازنگری سند",
+        "حفظ نسخه مبنا"
+      ],
+      "tool_terms": [
+        "DOCX",
+        "diff report",
+        "change log"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "evidence-driven-document-enricher",
-      "description": "Fill specific evidence gaps in an existing document, integrating verified findings while preserving scope; use the integrated research workflow for end-to-end revision.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "evidence-driven-document-enricher/SKILL.md",
+      "aliases": [],
       "category": "Research and evidence",
-      "tags": [
-        "evidence",
-        "driven",
-        "document",
-        "enricher"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Fill specific evidence gaps in an existing document, integrating verified findings while preserving scope; use the integrated research workflow for end-to-end revision.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "evidence-driven-document-enricher/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Discover, appraise, verify and integrate sources throughout an entire manuscript."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "citations",
+        "evidence table"
       ],
       "related_skills": [
         "research-to-document-enricher"
       ],
-      "negative_triggers": [
-        "Discover, appraise, verify and integrate sources throughout an entire manuscript."
+      "required_tools": [],
+      "skill_id": "evidence-driven-document-enricher",
+      "synonyms": [
+        "research-backed additions",
+        "focused document enhancement"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "targeted enrichment",
+        "evidence integration",
+        "document gap filling",
+        "غنی سازی مستند",
+        "تکمیل مبتنی بر شواهد"
+      ],
+      "tool_terms": [
+        "citations",
+        "evidence table"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "evidence-driven-technical-troubleshooter",
-      "description": "Diagnose an observed software, dependency, configuration or runtime failure with logs, competing hypotheses, and a reversible fix; use workflow failure analysis for cross-party incidents.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "evidence-driven-technical-troubleshooter/SKILL.md",
+      "aliases": [],
       "category": "Product and engineering",
-      "tags": [
-        "evidence",
-        "driven",
-        "technical",
-        "troubleshooter"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Diagnose an observed software, dependency, configuration or runtime failure with logs, competing hypotheses, and a reversible fix; use workflow failure analysis for cross-party incidents.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "evidence-driven-technical-troubleshooter/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Choose among three working AI models for latency and quality."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "logs",
+        "environment capture",
+        "rollback plan"
       ],
       "related_skills": [
         "workflow-failure-analysis"
       ],
-      "negative_triggers": [
-        "Choose among three working AI models for latency and quality."
+      "required_tools": [],
+      "skill_id": "evidence-driven-technical-troubleshooter",
+      "synonyms": [
+        "root cause analysis",
+        "technical issue diagnosis"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "technical troubleshooting",
+        "reproducible diagnosis",
+        "incident debugging",
+        "عیب یابی فنی",
+        "تشخیص خطا"
+      ],
+      "tool_terms": [
+        "logs",
+        "environment capture",
+        "rollback plan"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "evidence-synthesis-and-appraisal",
-      "description": "Appraise and synthesize a supplied or retrieved evidence set against a question, including contradictions, bias and certainty; use discovery when sources have not been identified.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "evidence-synthesis-and-appraisal/SKILL.md",
+      "aliases": [],
       "category": "Research and evidence",
-      "tags": [
-        "evidence",
-        "synthesis",
-        "and",
-        "appraisal"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Appraise and synthesize a supplied or retrieved evidence set against a question, including contradictions, bias and certainty; use discovery when sources have not been identified.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "evidence-synthesis-and-appraisal/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Find recent studies on remote work retention. I don’t have a source set."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "PRISMA",
+        "evidence table"
       ],
       "related_skills": [
         "research-resource-discovery",
         "research-to-document-enricher"
       ],
-      "negative_triggers": [
-        "Find recent studies on remote work retention. I don’t have a source set."
+      "required_tools": [],
+      "skill_id": "evidence-synthesis-and-appraisal",
+      "synonyms": [
+        "literature synthesis",
+        "evidence certainty",
+        "study quality"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "evidence synthesis",
+        "critical appraisal",
+        "systematic review",
+        "ترکیب شواهد",
+        "ارزیابی شواهد"
+      ],
+      "tool_terms": [
+        "PRISMA",
+        "evidence table"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "evidence-to-infographic",
-      "description": "Turn approved facts or curated data into an infographic, visual explainer or poster with source links and accessible reading order; use integrated publication for unappraised evidence.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "evidence-to-infographic/SKILL.md",
+      "aliases": [],
       "category": "Visual communication",
-      "tags": [
-        "evidence",
-        "to",
-        "infographic"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Turn approved facts or curated data into an infographic, visual explainer or poster with source links and accessible reading order; use integrated publication for unappraised evidence.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
       ],
-      "related_skills": [
-        "evidence-to-visual-publication"
-      ],
+      "last_evaluated": null,
+      "main_file": "evidence-to-infographic/SKILL.md",
+      "maturity": "beta",
       "negative_triggers": [
         "Appraise conflicting studies and prepare an evidence-based visual for publication."
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "network_access": "none",
       "optional_tools": [
+        "JSON Schema",
+        "SVG",
+        "chart specification",
         "file access",
         "Python 3.11+ (optional helper)",
         "jsonschema (optional validator)"
       ],
-      "last_evaluated": null,
-      "eval_score": null
+      "related_skills": [
+        "evidence-to-visual-publication"
+      ],
+      "required_tools": [],
+      "skill_id": "evidence-to-infographic",
+      "synonyms": [
+        "infographic brief",
+        "chart narrative"
+      ],
+      "tags": [
+        "infographic",
+        "data visualization",
+        "visual evidence",
+        "اینفوگرافیک",
+        "نمایش داده"
+      ],
+      "tool_terms": [
+        "JSON Schema",
+        "SVG",
+        "chart specification"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "evidence-to-visual-publication",
-      "description": "Synthesize evidence and turn it into a public-facing visual or publication handoff with provenance and accessibility checks; use infographic for already approved content.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "evidence-to-visual-publication/SKILL.md",
+      "aliases": [],
       "category": "Visual communication",
-      "tags": [
-        "evidence",
-        "to",
-        "visual",
-        "publication"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Synthesize evidence and turn it into a public-facing visual or publication handoff with provenance and accessibility checks; use infographic for already approved content.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "evidence-to-visual-publication/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "I have approved statistics and citations. Give me an infographic layout."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "SVG",
+        "PDF",
+        "charts"
       ],
       "related_skills": [
         "evidence-to-infographic"
       ],
-      "negative_triggers": [
-        "I have approved statistics and citations. Give me an infographic layout."
+      "required_tools": [],
+      "skill_id": "evidence-to-visual-publication",
+      "synonyms": [
+        "research graphic",
+        "visual report"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "visual publication",
+        "evidence communication",
+        "editorial design",
+        "انتشار بصری",
+        "طراحی مبتنی بر شواهد"
+      ],
+      "tool_terms": [
+        "SVG",
+        "PDF",
+        "charts"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "experience-to-skill-extractor",
-      "description": "Extract a portable Agent Skill from a repeatable workflow, execution trace or documented process, including decision rules, reusable resources and evaluation cases. Not for installing existing skills.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "experience-to-skill-extractor/SKILL.md",
+      "aliases": [],
       "category": "AI and workflows",
-      "tags": [
-        "experience",
-        "to",
-        "skill",
-        "extractor"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Extract a portable Agent Skill from a repeatable workflow, execution trace or documented process, including decision rules, reusable resources and evaluation cases. Not for installing existing skills.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "experience-to-skill-extractor/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "A user supplies one isolated task with no repeated process or reusable decision rules."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "Agent Skills",
+        "SKILL.md"
       ],
       "related_skills": [
         "project-skill-orchestrator"
       ],
-      "negative_triggers": [
-        "A user supplies one isolated task with no repeated process or reusable decision rules."
+      "required_tools": [],
+      "skill_id": "experience-to-skill-extractor",
+      "synonyms": [
+        "turn process into instructions",
+        "reusable workflow"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "workflow extraction",
+        "process codification",
+        "skill authoring",
+        "استخراج مهارت",
+        "تبدیل تجربه به مهارت"
+      ],
+      "tool_terms": [
+        "Agent Skills",
+        "SKILL.md"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "fintech-payments-product-specifier",
-      "description": "Specify financial transaction products: payment states, integrations, settlement, reconciliation, exceptions and controls. For non-payment products use product management and specification.",
-      "version": "0.1.2",
-      "maturity": "beta",
-      "main_file": "fintech-payments-product-specifier/SKILL.md",
+      "aliases": [],
       "category": "Product and engineering",
-      "tags": [
-        "fintech",
-        "payments",
-        "product",
-        "specifier"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Specify financial transaction products: payment states, integrations, settlement, reconciliation, exceptions and controls. For non-payment products use product management and specification.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "fintech-payments-product-specifier/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Write a simple settings-page specification for choosing a display theme."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "authorization",
+        "settlement",
+        "reconciliation",
+        "disputes"
       ],
       "related_skills": [
         "product-management-and-specification"
       ],
-      "negative_triggers": [
-        "Write a simple settings-page specification for choosing a display theme."
+      "required_tools": [],
+      "skill_id": "fintech-payments-product-specifier",
+      "synonyms": [
+        "transaction lifecycle",
+        "payment product",
+        "merchant acquiring"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "payments",
+        "fintech",
+        "POS",
+        "payment switching",
+        "پرداخت",
+        "فین تک",
+        "پایانه فروش"
+      ],
+      "tool_terms": [
+        "authorization",
+        "settlement",
+        "reconciliation",
+        "disputes"
+      ],
+      "version": "0.1.2"
     },
     {
-      "skill_id": "long-document-integrity-editor",
-      "description": "Edit or restructure long documents while preserving agreed content, styles, references and layout; use revision-integrity-manager when a formal baseline audit is required.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "long-document-integrity-editor/SKILL.md",
+      "aliases": [],
       "category": "Writing and documents",
-      "tags": [
-        "long",
-        "document",
-        "integrity",
-        "editor"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Edit or restructure long documents while preserving agreed content, styles, references and layout; use revision-integrity-manager when a formal baseline audit is required.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "long-document-integrity-editor/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Compare two completed drafts; do not edit."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "DOCX",
+        "Python",
+        "VBA",
+        "file access",
+        "Python 3.11+ (optional helper)"
       ],
       "related_skills": [
         "document-revision-integrity-manager"
       ],
-      "negative_triggers": [
-        "Compare two completed drafts; do not edit."
+      "required_tools": [],
+      "skill_id": "long-document-integrity-editor",
+      "synonyms": [
+        "book-length editing",
+        "document integrity"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [
-        "file access",
-        "Python 3.11+ (optional helper)"
+      "tags": [
+        "long document editing",
+        "structural preservation",
+        "document QA",
+        "ویرایش سند بلند",
+        "سلامت سند"
       ],
-      "last_evaluated": null,
-      "eval_score": null
+      "tool_terms": [
+        "DOCX",
+        "Python",
+        "VBA"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "manuscript-copy-and-line-editor",
-      "description": "Revise sentence-level clarity, grammar, style, consistency and prose flow in a supplied manuscript while preserving voice, meaning and factual claims. Use developmental review for structure.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "manuscript-copy-and-line-editor/SKILL.md",
+      "aliases": [],
       "category": "Writing and documents",
-      "tags": [
-        "manuscript",
-        "copy",
-        "and",
-        "line",
-        "editor"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Revise sentence-level clarity, grammar, style, consistency and prose flow in a supplied manuscript while preserving voice, meaning and factual claims. Use developmental review for structure.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "manuscript-copy-and-line-editor/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Assess whether the order of ten chapters supports the book’s thesis."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "style sheet",
+        "change tracking"
       ],
       "related_skills": [
         "book-manuscript-developmental-reviewer"
       ],
-      "negative_triggers": [
-        "Assess whether the order of ten chapters supports the book’s thesis."
+      "required_tools": [],
+      "skill_id": "manuscript-copy-and-line-editor",
+      "synonyms": [
+        "sentence editing",
+        "prose editing",
+        "copyedit"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "copy editing",
+        "line editing",
+        "author voice",
+        "ویرایش زبانی",
+        "ویرایش جمله"
+      ],
+      "tool_terms": [
+        "style sheet",
+        "change tracking"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "multilingual-document-formatter-qa",
-      "description": "Audit and format multilingual documents for script direction, fonts, language, Unicode, structure and rendering. Use the Persian DOCX specialist for Persian-specific Word repairs.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "multilingual-document-formatter-qa/SKILL.md",
+      "aliases": [],
       "category": "Writing and documents",
-      "tags": [
-        "multilingual",
-        "document",
-        "formatter",
-        "qa"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Audit and format multilingual documents for script direction, fonts, language, Unicode, structure and rendering. Use the Persian DOCX specialist for Persian-specific Word repairs.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "multilingual-document-formatter-qa/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Proofread English text only for grammar."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "DOCX",
+        "PDF",
+        "EPUB",
+        "Unicode"
       ],
       "related_skills": [
         "persian-document-formatter-qa"
       ],
-      "negative_triggers": [
-        "Proofread English text only for grammar."
+      "required_tools": [],
+      "skill_id": "multilingual-document-formatter-qa",
+      "synonyms": [
+        "mixed-script layout",
+        "Arabic script QA",
+        "right-to-left documents"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "multilingual formatting",
+        "RTL",
+        "bidirectional text",
+        "document accessibility",
+        "قالب بندی چندزبانه",
+        "متن راست به چپ"
+      ],
+      "tool_terms": [
+        "DOCX",
+        "PDF",
+        "EPUB",
+        "Unicode"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "persian-document-formatter-qa",
-      "description": "Audit or format Persian-first and Arabic/mixed RTL/LTR Word DOCX files: language, ZWNJ, numerals, punctuation, tables, headings and layout. اصلاح اسناد ورد فارسی.",
-      "version": "0.1.3",
-      "maturity": "beta",
-      "main_file": "persian-document-formatter-qa/SKILL.md",
+      "aliases": [],
       "category": "Writing and documents",
-      "tags": [
-        "persian",
-        "document",
-        "formatter",
-        "qa"
+      "compatibility": "Microsoft Word desktop for VBA helpers; Python with lxml for the read-only DOCX audit script.",
+      "description": "Audit or format Persian-first and Arabic/mixed RTL/LTR Word DOCX files: language, ZWNJ, numerals, punctuation, tables, headings and layout. اصلاح اسناد ورد فارسی.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
       ],
-      "related_skills": [
-        "multilingual-document-formatter-qa"
-      ],
+      "last_evaluated": null,
+      "main_file": "persian-document-formatter-qa/SKILL.md",
+      "maturity": "beta",
       "negative_triggers": [
         "Proofread a plain English paragraph only."
       ],
-      "compatibility": "Microsoft Word desktop for VBA helpers; Python with lxml for the read-only DOCX audit script.",
+      "network_access": "none",
       "optional_tools": [
+        "Microsoft Word",
+        "VBA",
+        "lxml",
+        "DOCX",
         "file access",
         "Python 3.11+ (optional helper)",
         "lxml (audit)",
         "desktop Word (optional VBA)"
       ],
-      "last_evaluated": null,
-      "eval_score": null
+      "related_skills": [
+        "multilingual-document-formatter-qa"
+      ],
+      "required_tools": [],
+      "skill_id": "persian-document-formatter-qa",
+      "synonyms": [
+        "Farsi DOCX",
+        "Persian RTL formatting"
+      ],
+      "tags": [
+        "Persian documents",
+        "RTL Word",
+        "Persian typography",
+        "قالب بندی فارسی",
+        "ورد فارسی"
+      ],
+      "tool_terms": [
+        "Microsoft Word",
+        "VBA",
+        "lxml",
+        "DOCX"
+      ],
+      "version": "0.1.3"
     },
     {
-      "skill_id": "presentation-architecture-and-storytelling",
-      "description": "Plan evidence-traceable presentations, executive briefings, technical talks or teaching slides with narrative, slide content, timing and speaker notes. Use the defense specialist for a thesis rubric.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "presentation-architecture-and-storytelling/SKILL.md",
+      "aliases": [],
       "category": "Visual communication",
-      "tags": [
-        "presentation",
-        "architecture",
-        "and",
-        "storytelling"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Plan evidence-traceable presentations, executive briefings, technical talks or teaching slides with narrative, slide content, timing and speaker notes. Use the defense specialist for a thesis rubric.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "presentation-architecture-and-storytelling/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Plan a doctoral defense with the university’s ten required sections."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "PowerPoint",
+        "speaker notes",
+        "visual brief"
       ],
       "related_skills": [
         "thesis-defense-presentation-planner"
       ],
-      "negative_triggers": [
-        "Plan a doctoral defense with the university’s ten required sections."
+      "required_tools": [],
+      "skill_id": "presentation-architecture-and-storytelling",
+      "synonyms": [
+        "deck architecture",
+        "executive briefing",
+        "slide planning"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "presentation design",
+        "slide narrative",
+        "storytelling",
+        "ساخت ارائه",
+        "روایت اسلاید"
+      ],
+      "tool_terms": [
+        "PowerPoint",
+        "speaker notes",
+        "visual brief"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "product-analytics-and-experimentation",
-      "description": "Design or review product metrics, event taxonomy, funnels, cohorts, retention and experiments with uncertainty and causal limits. Use data QA for dataset reliability alone.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "product-analytics-and-experimentation/SKILL.md",
+      "aliases": [],
       "category": "Product and engineering",
-      "tags": [
-        "product",
-        "analytics",
-        "and",
-        "experimentation"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Design or review product metrics, event taxonomy, funnels, cohorts, retention and experiments with uncertainty and causal limits. Use data QA for dataset reliability alone.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "product-analytics-and-experimentation/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Check a CSV for duplicate identifiers and missing columns only."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "event taxonomy",
+        "SQL",
+        "power analysis"
       ],
       "related_skills": [
         "data-quality-validation-auditor",
         "product-management-and-specification"
       ],
-      "negative_triggers": [
-        "Check a CSV for duplicate identifiers and missing columns only."
+      "required_tools": [],
+      "skill_id": "product-analytics-and-experimentation",
+      "synonyms": [
+        "funnel analysis",
+        "retention analysis",
+        "causal inference"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "product analytics",
+        "experimentation",
+        "A/B testing",
+        "metrics",
+        "تحلیل محصول",
+        "آزمایش محصول"
+      ],
+      "tool_terms": [
+        "event taxonomy",
+        "SQL",
+        "power analysis"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "product-management-and-specification",
-      "description": "Define or review industry-neutral product problems, strategy, PRDs, requirements, workflows, acceptance criteria, metrics, and rollout. For payment-specific lifecycle rules use the payment specialist.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "product-management-and-specification/SKILL.md",
+      "aliases": [],
       "category": "Product and engineering",
-      "tags": [
-        "product",
-        "management",
-        "and",
-        "specification"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Define or review industry-neutral product problems, strategy, PRDs, requirements, workflows, acceptance criteria, metrics, and rollout. For payment-specific lifecycle rules use the payment specialist.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "product-management-and-specification/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Define reconciliation and reversal semantics for an acquiring payment gateway."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "decision record",
+        "roadmap",
+        "metric tree"
       ],
       "related_skills": [
         "business-analysis-and-requirements",
         "fintech-payments-product-specifier",
         "product-analytics-and-experimentation"
       ],
-      "negative_triggers": [
-        "Define reconciliation and reversal semantics for an acquiring payment gateway."
+      "required_tools": [],
+      "skill_id": "product-management-and-specification",
+      "synonyms": [
+        "product specification",
+        "product brief",
+        "product planning",
+        "product requirements"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "product management",
+        "product strategy",
+        "product discovery",
+        "PRD",
+        "roadmap",
+        "prioritization",
+        "مدیریت محصول",
+        "نیازمندی محصول"
+      ],
+      "tool_terms": [
+        "decision record",
+        "roadmap",
+        "metric tree"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "project-skill-orchestrator",
-      "description": "Discover, recommend, install or apply task-relevant Agent Skills from the Taha registry or a user-specified source in a project. No installation for recommendation-only requests.",
-      "version": "0.1.3",
-      "maturity": "beta",
-      "main_file": "project-skill-orchestrator/SKILL.md",
+      "aliases": [],
       "category": "AI and workflows",
-      "tags": [
-        "project",
-        "skill",
-        "orchestrator"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Discover, recommend, install or apply task-relevant Agent Skills from the Taha registry or a user-specified source in a project. No installation for recommendation-only requests.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "project-skill-orchestrator/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Turn this solved repeatable process into a reusable skill."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "Git",
+        "GitHub",
+        "Agent Skills"
       ],
       "related_skills": [
         "experience-to-skill-extractor"
       ],
-      "negative_triggers": [
-        "Turn this solved repeatable process into a reusable skill."
+      "required_tools": [],
+      "skill_id": "project-skill-orchestrator",
+      "synonyms": [
+        "find project skills",
+        "select and apply skills"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "skill discovery",
+        "skill installation",
+        "workflow routing",
+        "پیدا کردن مهارت",
+        "نصب مهارت"
+      ],
+      "tool_terms": [
+        "Git",
+        "GitHub",
+        "Agent Skills"
+      ],
+      "version": "0.1.4"
     },
     {
-      "skill_id": "reference-record-verifier",
-      "description": "Verify or repair bibliographic identity and metadata for papers, books, standards, laws, datasets, patents, reports and archival sources; not in-text citation matching.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "reference-record-verifier/SKILL.md",
+      "aliases": [],
       "category": "Research and evidence",
-      "tags": [
-        "reference",
-        "record",
-        "verifier"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Verify or repair bibliographic identity and metadata for papers, books, standards, laws, datasets, patents, reports and archival sources; not in-text citation matching.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "reference-record-verifier/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "These bibliographic records are already verified. Standardize their APA 7 formatting."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "Crossref",
+        "DOI",
+        "ISBN"
       ],
       "related_skills": [
         "reference-recovery-citation-auditor"
       ],
-      "negative_triggers": [
-        "These bibliographic records are already verified. Standardize their APA 7 formatting."
+      "required_tools": [],
+      "skill_id": "reference-record-verifier",
+      "synonyms": [
+        "source identity check",
+        "bibliography validation"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "reference verification",
+        "bibliographic metadata",
+        "DOI verification",
+        "اعتبارسنجی منبع",
+        "بررسی DOI"
+      ],
+      "tool_terms": [
+        "Crossref",
+        "DOI",
+        "ISBN"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "reference-recovery-citation-auditor",
-      "description": "Use for joint bibliographic identity repair and manuscript citation reconciliation; for metadata-only or citation-only work use the focused counterpart.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "reference-recovery-citation-auditor/SKILL.md",
+      "aliases": [],
       "category": "Research and evidence",
-      "tags": [
-        "reference",
-        "recovery",
-        "citation",
-        "auditor"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Use for joint bibliographic identity repair and manuscript citation reconciliation; for metadata-only or citation-only work use the focused counterpart.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "reference-recovery-citation-auditor/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Verify one DOI identity and metadata; no manuscript."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "DOI",
+        "Crossref",
+        "bibliography"
       ],
       "related_skills": [
         "citation-consistency-auditor",
         "reference-record-verifier"
       ],
-      "negative_triggers": [
-        "Verify one DOI identity and metadata; no manuscript."
+      "required_tools": [],
+      "skill_id": "reference-recovery-citation-auditor",
+      "synonyms": [
+        "broken citation repair",
+        "reference reconstruction"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "citation recovery",
+        "reference repair",
+        "citation audit",
+        "بازیابی منبع",
+        "اصلاح ارجاع"
+      ],
+      "tool_terms": [
+        "DOI",
+        "Crossref",
+        "bibliography"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "research-design-methodology-auditor",
-      "description": "Audit a study, thesis or proposal for alignment of question, theory, constructs, methods, evidence, analysis and claims; not source discovery or synthesis.",
-      "version": "0.1.2",
-      "maturity": "beta",
-      "main_file": "research-design-methodology-auditor/SKILL.md",
+      "aliases": [],
       "category": "Research and evidence",
-      "tags": [
-        "research",
-        "design",
-        "methodology",
-        "auditor"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Audit a study, thesis or proposal for alignment of question, theory, constructs, methods, evidence, analysis and claims; not source discovery or synthesis.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "research-design-methodology-auditor/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Find recent research papers about technology adoption in small firms, without asking for a study-design review."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "CONSORT",
+        "PRISMA",
+        "STROBE"
       ],
       "related_skills": [
         "research-resource-discovery"
       ],
-      "negative_triggers": [
-        "Find recent research papers about technology adoption in small firms, without asking for a study-design review."
+      "required_tools": [],
+      "skill_id": "research-design-methodology-auditor",
+      "synonyms": [
+        "methodological review",
+        "research design critique"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "research methodology",
+        "study design",
+        "validity audit",
+        "روش تحقیق",
+        "طرح پژوهش"
+      ],
+      "tool_terms": [
+        "CONSORT",
+        "PRISMA",
+        "STROBE"
+      ],
+      "version": "0.1.2"
     },
     {
-      "skill_id": "research-resource-discovery",
-      "description": "Find scholarly, technical, policy, legal and business evidence across relevant sources; deduplicate records and report provenance/coverage. Use appraisal for supplied evidence sets.",
-      "version": "0.3.3",
-      "maturity": "beta",
-      "main_file": "research-resource-discovery/SKILL.md",
+      "aliases": [],
       "category": "Research and evidence",
-      "tags": [
-        "research",
-        "resource",
-        "discovery"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Find scholarly, technical, policy, legal and business evidence across relevant sources; deduplicate records and report provenance/coverage. Use appraisal for supplied evidence sets.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "research-resource-discovery/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Appraise these twelve supplied studies for bias; no new search."
+      ],
+      "network_access": "optional",
+      "optional_tools": [
+        "Crossref",
+        "OpenAlex",
+        "arXiv",
+        "Europe PMC",
+        "web search",
+        "file access",
+        "Python 3.11+ (optional helper)"
       ],
       "related_skills": [
         "evidence-synthesis-and-appraisal",
         "research-design-methodology-auditor"
       ],
-      "negative_triggers": [
-        "Appraise these twelve supplied studies for bias; no new search."
+      "required_tools": [],
+      "skill_id": "research-resource-discovery",
+      "synonyms": [
+        "find papers",
+        "find research",
+        "source discovery",
+        "literature search"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [
-        "file access",
-        "Python 3.11+ (optional helper)",
-        "network/search (optional discovery)"
+      "tags": [
+        "research discovery",
+        "literature search",
+        "academic sources",
+        "business research",
+        "جستجوی پژوهش",
+        "منابع علمی"
       ],
-      "last_evaluated": null,
-      "eval_score": null
+      "tool_terms": [
+        "Crossref",
+        "OpenAlex",
+        "arXiv",
+        "Europe PMC",
+        "web search"
+      ],
+      "version": "0.3.3"
     },
     {
-      "skill_id": "research-to-document-enricher",
-      "description": "Use for end-to-end research-backed document revision: discovery, appraisal, verified references, citation reconciliation and edits. For targeted gap filling use the focused enricher.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "research-to-document-enricher/SKILL.md",
+      "aliases": [],
       "category": "Research and evidence",
-      "tags": [
-        "research",
-        "to",
-        "document",
-        "enricher"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Use for end-to-end research-backed document revision: discovery, appraisal, verified references, citation reconciliation and edits. For targeted gap filling use the focused enricher.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "research-to-document-enricher/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Find five papers on the topic. Leave the existing report untouched."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "citations",
+        "change ledger",
+        "research log"
       ],
       "related_skills": [
         "evidence-driven-document-enricher",
         "evidence-synthesis-and-appraisal"
       ],
-      "negative_triggers": [
-        "Find five papers on the topic. Leave the existing report untouched."
+      "required_tools": [],
+      "skill_id": "research-to-document-enricher",
+      "synonyms": [
+        "research to manuscript",
+        "integrated evidence revision"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "research-backed revision",
+        "document research",
+        "evidence provenance",
+        "بازنگری مبتنی بر پژوهش",
+        "پژوهش و سند"
+      ],
+      "tool_terms": [
+        "citations",
+        "change ledger",
+        "research log"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "safe-batch-file-text-automator",
-      "description": "Plan and coordinate mixed file moves, conversions and text replacement with preview, scoped execution, backups and recovery records; use focused tools for one operation type.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "safe-batch-file-text-automator/SKILL.md",
+      "aliases": [],
       "category": "File automation",
-      "tags": [
-        "safe",
-        "batch",
-        "file",
-        "text",
-        "automator"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Plan and coordinate mixed file moves, conversions and text replacement with preview, scoped execution, backups and recovery records; use focused tools for one operation type.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "safe-batch-file-text-automator/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Only replace a phrase in these Markdown files."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "Python",
+        "filesystem",
+        "JSON plan",
+        "file access",
+        "Python 3.11+ (optional helper)"
       ],
       "related_skills": [
         "safe-batch-text-replacement",
         "safe-file-batch-organizer"
       ],
-      "negative_triggers": [
-        "Only replace a phrase in these Markdown files."
+      "required_tools": [],
+      "skill_id": "safe-batch-file-text-automator",
+      "synonyms": [
+        "bulk document operations",
+        "safe batch processing"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [
-        "file access",
-        "Python 3.11+ (optional helper)"
+      "tags": [
+        "batch file automation",
+        "safe text operations",
+        "file organization",
+        "اتوماسیون امن فایل",
+        "پردازش گروهی فایل"
       ],
-      "last_evaluated": null,
-      "eval_score": null
+      "tool_terms": [
+        "Python",
+        "filesystem",
+        "JSON plan"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "safe-batch-text-replacement",
-      "description": "Preview and apply exact case-sensitive replacements across supported UTF-8 text files, with explicit extension filters, scoped globs, backups and change counts.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "safe-batch-text-replacement/SKILL.md",
+      "aliases": [],
       "category": "File automation",
-      "tags": [
-        "safe",
-        "batch",
-        "text",
-        "replacement"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Preview and apply exact case-sensitive replacements across supported UTF-8 text files, with explicit extension filters, scoped globs, backups and change counts.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
       ],
-      "related_skills": [
-        "safe-batch-file-text-automator"
-      ],
+      "last_evaluated": null,
+      "main_file": "safe-batch-text-replacement/SKILL.md",
+      "maturity": "beta",
       "negative_triggers": [
         "Replace a heading in all DOCX files using the bundled text helper."
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "network_access": "none",
       "optional_tools": [
+        "Python",
+        "UTF-8",
+        "backup",
         "file access",
         "Python 3.11+ (optional helper)"
-      ],
-      "last_evaluated": null,
-      "eval_score": null
-    },
-    {
-      "skill_id": "safe-file-batch-organizer",
-      "description": "Plan and validate bulk file renames and moves; optionally execute reviewed same-filesystem plans with staged recovery. Not text editing or arbitrary deletion.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "safe-file-batch-organizer/SKILL.md",
-      "category": "File automation",
-      "tags": [
-        "safe",
-        "file",
-        "batch",
-        "organizer"
       ],
       "related_skills": [
         "safe-batch-file-text-automator"
       ],
+      "required_tools": [],
+      "skill_id": "safe-batch-text-replacement",
+      "synonyms": [
+        "batch find-and-replace",
+        "literal text replacement"
+      ],
+      "tags": [
+        "text replacement",
+        "bulk find replace",
+        "safe editing",
+        "جایگزینی متن",
+        "جستجو و جایگزینی"
+      ],
+      "tool_terms": [
+        "Python",
+        "UTF-8",
+        "backup"
+      ],
+      "version": "0.2.3"
+    },
+    {
+      "aliases": [],
+      "category": "File automation",
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Plan and validate bulk file renames and moves; optionally execute reviewed same-filesystem plans with staged recovery. Not text editing or arbitrary deletion.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "safe-file-batch-organizer/SKILL.md",
+      "maturity": "beta",
       "negative_triggers": [
         "Replace a product name inside all .md files and leave filenames alone."
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "network_access": "none",
       "optional_tools": [
+        "Python",
+        "JSON move plan",
+        "filesystem",
         "file access",
         "Python 3.11+ (optional helper)"
       ],
-      "last_evaluated": null,
-      "eval_score": null
+      "related_skills": [
+        "safe-batch-file-text-automator"
+      ],
+      "required_tools": [],
+      "skill_id": "safe-file-batch-organizer",
+      "synonyms": [
+        "bulk file moves",
+        "safe file moves"
+      ],
+      "tags": [
+        "file organization",
+        "batch move",
+        "file migration",
+        "سازماندهی فایل",
+        "جابجایی گروهی فایل"
+      ],
+      "tool_terms": [
+        "Python",
+        "JSON move plan",
+        "filesystem"
+      ],
+      "version": "0.2.3"
     },
     {
-      "skill_id": "software-requirements-specifier",
-      "description": "Translate defined business or product requirements into engineering-ready system behavior, constraints, data and interfaces, acceptance and operational criteria. Do not invent implementation contracts.",
-      "version": "0.1.0",
-      "maturity": "beta",
-      "main_file": "software-requirements-specifier/SKILL.md",
+      "aliases": [],
       "category": "Product and engineering",
-      "tags": [
-        "software",
-        "requirements",
-        "specifier"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Translate defined business or product requirements into engineering-ready system behavior, constraints, data and interfaces, acceptance and operational criteria. Do not invent implementation contracts.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "software-requirements-specifier/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Review an existing OpenAPI contract for compatibility defects."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "state machine",
+        "traceability matrix",
+        "test cases"
       ],
       "related_skills": [
         "api-integration-contract-reviewer",
         "business-analysis-and-requirements"
       ],
-      "negative_triggers": [
-        "Review an existing OpenAPI contract for compatibility defects."
+      "required_tools": [],
+      "skill_id": "software-requirements-specifier",
+      "synonyms": [
+        "software specification",
+        "technical requirements",
+        "SRS"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "software requirements",
+        "system behavior",
+        "acceptance criteria",
+        "نیازمندی نرم افزار",
+        "مشخصات سامانه"
+      ],
+      "tool_terms": [
+        "state machine",
+        "traceability matrix",
+        "test cases"
+      ],
+      "version": "0.1.1"
     },
     {
-      "skill_id": "thesis-defense-presentation-planner",
-      "description": "Plan thesis or dissertation defense slides from the thesis, institutional requirements and time limit, with traceable content, timing and speaker Q&A. Not general slide planning.",
-      "version": "0.1.2",
-      "maturity": "beta",
-      "main_file": "thesis-defense-presentation-planner/SKILL.md",
+      "aliases": [],
       "category": "Visual communication",
-      "tags": [
-        "thesis",
-        "defense",
-        "presentation",
-        "planner"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Plan thesis or dissertation defense slides from the thesis, institutional requirements and time limit, with traceable content, timing and speaker Q&A. Not general slide planning.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "thesis-defense-presentation-planner/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Create an investor pitch deck for a startup."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "PowerPoint",
+        "research gap",
+        "Q&A"
       ],
       "related_skills": [
         "presentation-architecture-and-storytelling"
       ],
-      "negative_triggers": [
-        "Create an investor pitch deck for a startup."
+      "required_tools": [],
+      "skill_id": "thesis-defense-presentation-planner",
+      "synonyms": [
+        "viva presentation",
+        "dissertation defense"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
+      "tags": [
+        "thesis defense",
+        "academic presentation",
+        "doctoral defense",
+        "ارائه دفاع",
+        "دفاع پایان نامه"
+      ],
+      "tool_terms": [
+        "PowerPoint",
+        "research gap",
+        "Q&A"
+      ],
+      "version": "0.1.2"
     },
     {
-      "skill_id": "workflow-failure-analysis",
-      "description": "Reconstruct an observed incident across process steps, systems, teams, queues, or providers; evaluate impact, containment, recovery and prevention. Not for diagram-only requests.",
-      "version": "0.2.3",
-      "maturity": "beta",
-      "main_file": "workflow-failure-analysis/SKILL.md",
+      "aliases": [],
       "category": "AI and workflows",
-      "tags": [
-        "workflow",
-        "failure",
-        "analysis"
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Reconstruct an observed incident across process steps, systems, teams, queues, or providers; evaluate impact, containment, recovery and prevention. Not for diagram-only requests.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "workflow-failure-analysis/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Explain how purchase orders flow through approval and payment; no failure occurred."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "timeline",
+        "5 Whys",
+        "fault tree"
       ],
       "related_skills": [
         "complex-workflow-mapper",
         "evidence-driven-technical-troubleshooter"
       ],
-      "negative_triggers": [
-        "Explain how purchase orders flow through approval and payment; no failure occurred."
+      "required_tools": [],
+      "skill_id": "workflow-failure-analysis",
+      "synonyms": [
+        "postmortem",
+        "process incident",
+        "failure mode"
       ],
-      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "optional_tools": [],
-      "last_evaluated": null,
-      "eval_score": null
-    }
-  ],
-  "relationships": [
-    {
-      "from": "product-management-and-specification",
-      "to": "fintech-payments-product-specifier",
-      "type": "specialize",
-      "required": false
-    },
-    {
-      "from": "product-management-and-specification",
-      "to": "business-analysis-and-requirements",
-      "type": "handoff",
-      "required": false
-    },
-    {
-      "from": "business-analysis-and-requirements",
-      "to": "software-requirements-specifier",
-      "type": "handoff",
-      "required": false
-    },
-    {
-      "from": "software-requirements-specifier",
-      "to": "api-integration-contract-reviewer",
-      "type": "handoff",
-      "required": false
-    },
-    {
-      "from": "product-management-and-specification",
-      "to": "product-analytics-and-experimentation",
-      "type": "handoff",
-      "required": false
-    },
-    {
-      "from": "data-quality-validation-auditor",
-      "to": "product-analytics-and-experimentation",
-      "type": "handoff",
-      "required": false
-    },
-    {
-      "from": "ai-agent-workflow-architect",
-      "to": "ai-workflow-security-privacy-reviewer",
-      "type": "handoff",
-      "required": false
-    },
-    {
-      "from": "ai-model-workflow-benchmark-selector",
-      "to": "ai-model-evaluation-troubleshooter",
-      "type": "alternative",
-      "required": false
-    },
-    {
-      "from": "complex-workflow-mapper",
-      "to": "workflow-failure-analysis",
-      "type": "alternative",
-      "required": false
-    },
-    {
-      "from": "evidence-driven-technical-troubleshooter",
-      "to": "workflow-failure-analysis",
-      "type": "alternative",
-      "required": false
-    },
-    {
-      "from": "research-resource-discovery",
-      "to": "evidence-synthesis-and-appraisal",
-      "type": "handoff",
-      "required": false
-    },
-    {
-      "from": "research-design-methodology-auditor",
-      "to": "research-resource-discovery",
-      "type": "optional",
-      "required": false
-    },
-    {
-      "from": "reference-record-verifier",
-      "to": "reference-recovery-citation-auditor",
-      "type": "integrated",
-      "required": false
-    },
-    {
-      "from": "citation-consistency-auditor",
-      "to": "reference-recovery-citation-auditor",
-      "type": "integrated",
-      "required": false
-    },
-    {
-      "from": "evidence-driven-document-enricher",
-      "to": "research-to-document-enricher",
-      "type": "integrated",
-      "required": false
-    },
-    {
-      "from": "evidence-synthesis-and-appraisal",
-      "to": "research-to-document-enricher",
-      "type": "integrated",
-      "required": false
-    },
-    {
-      "from": "document-diff-auditor",
-      "to": "document-revision-integrity-manager",
-      "type": "integrated",
-      "required": false
-    },
-    {
-      "from": "long-document-integrity-editor",
-      "to": "document-revision-integrity-manager",
-      "type": "integrated",
-      "required": false
-    },
-    {
-      "from": "book-manuscript-developmental-reviewer",
-      "to": "manuscript-copy-and-line-editor",
-      "type": "handoff",
-      "required": false
-    },
-    {
-      "from": "multilingual-document-formatter-qa",
-      "to": "persian-document-formatter-qa",
-      "type": "specialize",
-      "required": false
-    },
-    {
-      "from": "presentation-architecture-and-storytelling",
-      "to": "thesis-defense-presentation-planner",
-      "type": "specialize",
-      "required": false
-    },
-    {
-      "from": "evidence-to-infographic",
-      "to": "evidence-to-visual-publication",
-      "type": "integrated",
-      "required": false
-    },
-    {
-      "from": "safe-batch-text-replacement",
-      "to": "safe-batch-file-text-automator",
-      "type": "integrated",
-      "required": false
-    },
-    {
-      "from": "safe-file-batch-organizer",
-      "to": "safe-batch-file-text-automator",
-      "type": "integrated",
-      "required": false
-    },
-    {
-      "from": "experience-to-skill-extractor",
-      "to": "project-skill-orchestrator",
-      "type": "alternative",
-      "required": false
+      "tags": [
+        "workflow failure",
+        "incident analysis",
+        "corrective action",
+        "تحلیل شکست فرایند",
+        "تحلیل ریشه ای"
+      ],
+      "tool_terms": [
+        "timeline",
+        "5 Whys",
+        "fault tree"
+      ],
+      "version": "0.2.3"
     }
   ]
 }

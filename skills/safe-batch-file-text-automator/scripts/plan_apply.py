@@ -5,6 +5,7 @@ Only use in a quiescent user-controlled tree. Requires hard-link support.
 Retains staged originals on interruption or failure. Never auto-deletes them.
 """
 import argparse
+import errno
 import hashlib
 import json
 import os
@@ -35,12 +36,15 @@ def apply(root, moves):
             for i, (src, dst) in enumerate(moves):
                 checked_path(root, src.relative_to(root).as_posix())
                 checked_path(root, dst.relative_to(root).as_posix())
-                if src.stat().st_dev != stage.stat().st_dev:
-                    raise ValueError("cross-filesystem moves are unsupported")
                 temp = stage / str(i)
                 sha = digest(src)
                 record("planned", slot=str(i), src=src.relative_to(root).as_posix(), dst=dst.relative_to(root).as_posix(), sha256=sha)
-                os.link(src, temp, follow_symlinks=False)
+                try:
+                    os.link(src, temp, follow_symlinks=False)
+                except OSError as exc:
+                    if exc.errno == errno.EXDEV:
+                        raise ValueError("source and staging directory are on different filesystems") from None
+                    raise
                 if not temp.is_file() or temp.is_symlink() or digest(temp) != sha:
                     raise ValueError("source changed during staging")
                 rows.append((src, dst, temp, sha))
@@ -58,7 +62,12 @@ def apply(root, moves):
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 checked_path(root, dst.relative_to(root).as_posix())
                 record("publish-intent", slot=str(i))
-                os.link(temp, dst, follow_symlinks=False)  # Atomic no-clobber.
+                try:
+                    os.link(temp, dst, follow_symlinks=False)  # Atomic no-clobber.
+                except OSError as exc:
+                    if exc.errno == errno.EXDEV:
+                        raise ValueError("staging and destination directories are on different filesystems") from None
+                    raise
                 if digest(dst) != sha:
                     raise ValueError("destination validation failed")
                 record("published", slot=str(i))

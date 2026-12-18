@@ -1,7 +1,15 @@
 # Release process
 
-A release requires: (1) privacy and secret review, (2) specification, catalog, and metadata validation, (3) executable tests for included utilities, (4) behavioral evaluation with actual outcomes clearly distinguished from scenario definitions, (5) dependency and compatibility review, (6) archive and link verification, (7) changelog and version update, and (8) license status confirmation. Run `python scripts/validate_collection.py --run-tests` and the package unit suites. CI is a repeatable check, not proof of general model behavior or platform compatibility.
+Before publishing a collection version:
 
-Do not publish a stable release while a known critical privacy or security issue remains open. Experimental skills must be labeled. A release report must list commands, environment, test counts, failures, skipped checks, and unverified platforms.
+1. Review every added and changed file for privacy, secrets, copied material and licensing.
+2. Run `python -m pip install -r requirements-dev.txt` and `python scripts/check_dependencies.py`.
+3. Run `python scripts/build_catalog.py --check`, `python scripts/validate_collection.py --run-tests`, `python scripts/run_unit_tests.py`, and `python scripts/check_secrets.py`.
+4. Confirm the full CI matrix, Gitleaks history scan and pip-audit dependency scan; review findings and resolve or explicitly document them. Treat CI as repeatable checks, not proof of general model behavior or platform compatibility.
+5. Review the generated catalog, registry, schemas, manifest, evaluation cases, and package hashes. Build and inspect archives in a fresh directory.
+6. Update the changelog and collection version. Keep skill maturity accurate; a version bump does not establish empirical quality.
+7. Write a release report with commands, environment, test counts, failures, skipped checks and unverified platforms.
 
-Generate and inspect registry changes; verify package checksums and build the standalone archives in a fresh directory. Record evaluated host/model/commit and coverage if a live evaluation is performed. Run the high-signal secret check in addition to human review, and review dependencies and their advisories. Refer to [quality](QUALITY.md) for evaluation and [installation](INSTALL.md) for package export.
+Do not promote a skill to stable while a known critical privacy or security issue remains open. Experimental packages must be labeled. Record actual host/model/revision evaluation results only when those runs have been performed and reviewed. Do not present designed prompts as observed outcomes.
+
+Create the GitHub release from the reviewed main commit and tag it `v<version>`. Link the release report and changelog. If the release UI or permissions are unavailable, leave the commit ready and report the exact blocker rather than claiming that a tag or release exists.

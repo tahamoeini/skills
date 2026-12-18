@@ -9,9 +9,10 @@ Optional offline shortlist from a reviewed registry checkout:
 ```bash
 python scripts/find_skills.py --query "product requirements acceptance criteria"
 python scripts/find_skills.py --list-categories
+python scripts/find_skills.py --query "MCP tool schema" --intent tool
 ```
 
-This is keyword ranking, not semantic activation or authorization. Check the returned negative triggers and read each candidate's full instructions.
+This is curated lexical ranking, not semantic activation or authorization. Check the returned matched terms and negative-trigger cautions, then read each candidate's full instructions.
 
 ## Project-local paths
 
@@ -23,7 +24,7 @@ Examples verified against host documentation on 2026-12-18; use the repository r
 | Claude Code | `.claude/skills/` | [Claude Code skill discovery](https://code.claude.com/docs/en/skills) |
 | Other hosts | See current host documentation | Host-specific configuration |
 
-Replace `<host-skill-directory>` below with the full project-specific path. Do not write to global or user-level locations unless requested.
+Replace `<host-skill-directory>` with the full project-specific path. Do not write to global or user-level locations unless requested.
 
 ## Manual installation
 
@@ -34,14 +35,20 @@ Replace `<host-skill-directory>` below with the full project-specific path. Do n
 
 ## Reviewed-checkout installer
 
-Python 3.11+ and Git; run from a clean, pinned clone. This tool copies and verifies files; it does not fetch, execute scripts, install dependencies, configure the host or enable automatic activation.
+Python 3.11+ and Git; run from a clean, pinned clone. This tool copies and verifies files; it does not fetch code, execute package scripts, install dependencies, configure the host or enable automatic activation.
 
 ```bash
 python scripts/install_skill.py product-management-and-specification --source-commit <reviewed-full-sha> --target <host-skill-directory>
 python scripts/install_skill.py product-management-and-specification --source-commit <reviewed-full-sha> --target <host-skill-directory> --apply
 ```
 
-The first invocation previews. Save the JSON result for provenance. A destination that exists is a conflict, not an update. Work in a quiescent tree. Review backups and ownership before replacing or removing a package. On an incomplete install, inspect the reported newly created directory; do not delete unrelated files. The hashes verify package consistency at the pinned revision, not publisher identity or security. Preserve the root MIT license when distributing skills.
+The first invocation previews. Save the JSON result for provenance. A destination that exists is a conflict, not an update. The installer canonicalizes ancestor aliases (including platform paths such as macOS `/var`) while rejecting a symlink at the destination itself. It stages and verifies every requested package before publishing any. If ordinary publication fails, it attempts to remove only package directories it created and can verify as unchanged; it leaves the journal and staging data for recovery. A concurrent change or failed rollback is preserved and reported. Run against a quiescent project tree and inspect the journal before retrying.
+
+The installer records a local manifest under `.taha-skill-installs/`, including source commit, package versions and hashes. Hashes verify package consistency at the pinned revision, not publisher identity or security. Preserve the repository's root MIT license when distributing skills. The tool does not update an existing package; inspect and back it up separately before replacement.
+
+## Optional package dependencies
+
+Install only dependencies required by the selected utility. Skill-level `requirements.txt` files document standalone package needs. `requirements-dev.txt` is the consolidated superset used to validate the repository; CI checks that shared constraints agree.
 
 ## Build standalone archives
 
@@ -49,4 +56,4 @@ The first invocation previews. Save the JSON result for provenance. A destinatio
 python scripts/package_skills.py --output /path/to/new-output-directory
 ```
 
-Packages are exported separately with their license and an archive hash manifest. This is a local export, not a signed release. See [release process](RELEASES.md).
+Packages are exported separately with their license and an archive hash manifest. This is a local export, not a signed release. See the [release process](RELEASES.md).

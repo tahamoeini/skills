@@ -3,8 +3,11 @@
 import argparse, json, re, subprocess, sys, tempfile
 from pathlib import Path
 from urllib.parse import unquote
-import yaml
-import jsonschema
+try:
+    import yaml
+    import jsonschema
+except ImportError as exc:
+    raise SystemExit("Install repository validation dependencies with: python -m pip install -r requirements-dev.txt") from exc
 import build_catalog
 
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -14,6 +17,9 @@ VERSION = re.compile(r"^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$")
 def inspect(root, dirs):
     errors=[]
     for path in dirs:
+        if path.is_symlink():
+            errors.append(f"{path.relative_to(root)}: skill package directory must not be a symlink")
+            continue
         main=path/'SKILL.md'
         try:
             m=build_catalog.meta(main)
@@ -51,8 +57,19 @@ def inspect(root, dirs):
         for path, content in build_catalog.generated().items():
             if not path.exists() or path.read_text(encoding="utf-8")!=content:
                 errors.append(f"{path}: generated artifact drift; run build_catalog.py")
-        schema=json.loads((root/"evals/schema.json").read_text(encoding="utf-8"))
-        jsonschema.validate(json.loads((root/"evals/cases.json").read_text(encoding="utf-8")),schema)
+        checks=[
+            (root/"skills/collection.json",root/"schemas/collection.schema.json"),
+            (root/"skills/REGISTRY.json",root/"schemas/registry.schema.json"),
+            (root/"evals/cases.json",root/"evals/schema.json"),
+        ]
+        for data_path,schema_path in checks:
+            schema=json.loads(schema_path.read_text(encoding="utf-8"))
+            validator=jsonschema.validators.validator_for(schema)
+            validator.check_schema(schema)
+            validator(schema,format_checker=jsonschema.FormatChecker()).validate(json.loads(data_path.read_text(encoding="utf-8")))
+        dependency_check=subprocess.run([sys.executable,str(root/"scripts/check_dependencies.py"),"--root",str(root)],capture_output=True,text=True)
+        if dependency_check.returncode:
+            errors.append("dependency alignment: "+(dependency_check.stdout+dependency_check.stderr).strip())
     except (OSError,ValueError,KeyError,TypeError,yaml.YAMLError,jsonschema.ValidationError) as exc:
         errors.append(f"catalog/evals: {exc}")
     for source,name in [("safe-batch-text-replacement","safe_replace.py"),("safe-file-batch-organizer","file_plan.py"),("safe-file-batch-organizer","plan_apply.py")]:

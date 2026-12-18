@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skills collection source metadata",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "skills",
+    "relationships"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "skills": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z0-9]+(?:-[a-z0-9]+)*$": {
+          "type": "object",
+          "required": [
+            "category",
+            "tags",
+            "synonyms",
+            "tools",
+            "aliases"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tags": {
+              "$ref": "#/$defs/terms"
+            },
+            "synonyms": {
+              "$ref": "#/$defs/terms"
+            },
+            "tools": {
+              "$ref": "#/$defs/terms"
+            },
+            "aliases": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/skillId"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "type",
+          "required"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "from": {
+            "$ref": "#/$defs/skillId"
+          },
+          "to": {
+            "$ref": "#/$defs/skillId"
+          },
+          "type": {
+            "enum": [
+              "specialize",
+              "handoff",
+              "alternative",
+              "integrated",
+              "optional"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "skillId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "terms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
