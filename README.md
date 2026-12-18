@@ -31,7 +31,7 @@ See [installation and packaging](docs/INSTALL.md), [host compatibility](docs/COM
 - Beta status does not imply production validation or compatibility with every agent platform.
 - Skills, scripts, documentation, and examples are MIT licensed; the [branding assets](branding/README.md) are excluded. See [licensing status](docs/LICENSING-STATUS.md).
 
-Run the [quality checks](docs/QUALITY.md) before contributing. CI includes cross-platform tests, history secret scanning and dependency vulnerability auditing. Read [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), the [skill ID and deprecation policy](docs/DEPRECATION.md), [repository structure](docs/REPOSITORY_STRUCTURE.md), and the [upstream review](docs/UPSTREAM-RESEARCH.md).
+Run the [quality checks](docs/QUALITY.md) before contributing. CI includes cross-platform tests, Gitleaks scans of pushed changes, and dependency auditing. A manually dispatched validation run scans the full Git history. Read [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), the [skill ID and deprecation policy](docs/DEPRECATION.md), [repository structure](docs/REPOSITORY_STRUCTURE.md), the [upstream review](docs/UPSTREAM-RESEARCH.md), and the [v0.4.0 verification report](docs/RELEASE-REPORT-0.4.0.md).
 
 ## Identity
 

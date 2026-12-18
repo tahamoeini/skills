@@ -14,7 +14,7 @@ The 18 December review reports were used as testable design input. Existing pack
 | Eleven newer skills need deeper operating methods | Added on-demand methodological references for product management, business analysis, analytics, software requirements, API protocols, agent patterns, AI threat assessment, data profiling, multilingual QA, presentation profiles and editing modes. Added reusable decision/traceability templates. | All local links and package metadata are checked by the collection validator. |
 | Data-quality skill lacks a deterministic first-pass tool | Added a standard-library CSV structure profiler that reports headers, row-width defects and missing-cell counts without printing cell values. | Unit tests cover BOM/CRLF, ragged rows, declared null markers, duplicate/blank headers and invalid input. |
 | Missing schemas and alias lifecycle guidance | Added collection/registry schemas and a skill-ID/deprecation policy. Discovery metadata is now sourced from `skills/collection.json`. | Validator checks collection, registry and evaluation schemas plus generator drift. |
-| Supply-chain review is too narrow | CI adds Gitleaks history scanning and pip-audit over declared requirements; the local high-signal scanner remains a fast check. | CI security job output is included in the release report. |
+| Supply-chain review is too narrow | CI runs Gitleaks on pushed commit ranges, supports a full-history scan through manual workflow dispatch, and runs pip-audit over declared requirements; the local high-signal scanner remains a fast check. | The v0.4.0 report records the exact scan mode and CI run. |
 
 ## Maturity and evidence limits
 

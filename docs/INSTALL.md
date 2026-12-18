@@ -33,6 +33,8 @@ Replace `<host-skill-directory>` with the full project-specific path. Do not wri
 3. Copy the complete selected folder from `skills/`, preserving the directory name and relative resources. Do not overwrite an existing version. Inspect before using.
 4. Verify `SKILL.md`, the name and local references. Follow the workflow manually if the host does not discover skills automatically. Restart/reload only if the host requires it.
 
+Manual copying is the simplest route, but it does not verify package hashes or record provenance. Use the reviewed-checkout installer when those checks are needed; it is deliberately explicit about the destination and does not auto-detect or modify host configuration.
+
 ## Reviewed-checkout installer
 
 Python 3.11+ and Git; run from a clean, pinned clone. This tool copies and verifies files; it does not fetch code, execute package scripts, install dependencies, configure the host or enable automatic activation.

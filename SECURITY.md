@@ -6,7 +6,7 @@ This repository must contain only material intentionally approved for public dis
 ## Before publishing
 - Inspect every added and changed file, including archives, images, metadata, examples, and test fixtures.
 - Use synthetic data and obvious placeholders such as `YOUR_TOKEN_HERE`.
-- Run the local high-signal scan and inspect its findings manually. CI also scans Git history with Gitleaks and audits declared Python dependencies with pip-audit; neither automated scan proves that a repository is clean.
+- Run the local high-signal scan and inspect its findings manually. On pushes and pull requests, CI uses Gitleaks to scan the relevant commit range; manually dispatching the validation workflow scans the full Git history. CI also audits declared Python dependencies with pip-audit. Neither automated scan proves that a repository is clean.
 - Check document properties, EXIF, comments, tracked changes, hidden sheets, and embedded objects.
 - Do not upload entire personal workspaces or archives without reviewing their contents.
 
