@@ -1,0 +1,55 @@
+skill_id,category,version,entrypoint_lines,description_chars,positive_cases,negative_cases,entrypoint_local_links,release_disposition,review_note
+agent-state-and-handoff-manager,AI and workflows,0.1.0,34,183,2,1,0,retain,No removal or rename proposed.
+ai-agent-workflow-architect,AI and workflows,0.1.1,51,198,2,1,4,retain,No removal or rename proposed.
+ai-model-evaluation-troubleshooter,AI and workflows,0.2.4,89,142,5,1,2,retain,No removal or rename proposed.
+ai-model-workflow-benchmark-selector,AI and workflows,0.2.4,145,137,12,1,6,retain,No removal or rename proposed.
+ai-workflow-security-privacy-reviewer,AI and workflows,0.1.1,51,190,2,1,5,retain,No removal or rename proposed.
+api-integration-contract-reviewer,Product and engineering,0.1.1,51,186,2,1,4,retain,No removal or rename proposed.
+artifact-acceptance-auditor,AI and workflows,0.1.0,35,185,2,1,0,retain,Artifact profiles are bundled in the skill package.
+author-voice-calibrator,Writing and documents,0.1.0,31,194,2,1,0,retain,No removal or rename proposed.
+book-manuscript-developmental-reviewer,Writing and documents,0.1.2,92,173,2,1,3,retain,No removal or rename proposed.
+business-analysis-and-requirements,Product and engineering,0.1.1,50,193,2,1,4,retain,No removal or rename proposed.
+citation-consistency-auditor,Research and evidence,0.2.3,79,169,2,1,2,retain,No removal or rename proposed.
+complex-workflow-mapper,AI and workflows,0.2.3,128,174,8,1,6,retain,No removal or rename proposed.
+data-quality-validation-auditor,Product and engineering,0.1.1,51,183,2,1,5,retain,No removal or rename proposed.
+document-diff-auditor,Writing and documents,0.2.3,132,175,8,1,5,retain,No removal or rename proposed.
+document-revision-integrity-manager,Writing and documents,0.2.3,78,163,2,1,2,retain,No removal or rename proposed.
+evidence-driven-document-enricher,Research and evidence,0.2.3,127,168,8,1,5,retain,No removal or rename proposed.
+evidence-driven-technical-troubleshooter,Product and engineering,0.2.3,128,187,8,1,5,retain,No removal or rename proposed.
+evidence-synthesis-and-appraisal,Research and evidence,0.2.3,79,179,2,1,2,retain,No removal or rename proposed.
+evidence-to-infographic,Visual communication,0.2.3,134,184,8,1,5,retain,No removal or rename proposed.
+evidence-to-visual-publication,Visual communication,0.2.3,78,170,2,1,2,retain,No removal or rename proposed.
+experience-to-skill-extractor,AI and workflows,0.2.3,131,200,7,1,6,retain,No removal or rename proposed.
+fintech-payments-product-specifier,Product and engineering,0.1.3,98,189,4,1,4,retain,No removal or rename proposed.
+iranian-administrative-process-research,Research and evidence,0.1.0,30,183,2,1,0,retain,No removal or rename proposed.
+iranian-business-correspondence,Writing and documents,0.1.0,29,183,2,1,0,retain,No removal or rename proposed.
+iranian-data-normalizer,Product and engineering,0.1.0,34,173,2,1,0,retain,No removal or rename proposed.
+iranian-market-research,Research and evidence,0.1.0,30,182,2,1,1,retain,No removal or rename proposed.
+iranian-regulatory-research,Research and evidence,0.1.0,29,195,2,1,1,retain,No removal or rename proposed.
+long-document-integrity-editor,Writing and documents,0.2.3,133,171,8,1,5,retain,No removal or rename proposed.
+manuscript-copy-and-line-editor,Writing and documents,0.1.1,50,190,2,1,4,retain,No removal or rename proposed.
+multilingual-document-formatter-qa,Writing and documents,0.1.2,61,179,7,1,6,retain,No removal or rename proposed.
+persian-academic-writing,Research and evidence,0.1.0,30,196,2,1,1,retain,No removal or rename proposed.
+persian-document-formatter-qa,Writing and documents,0.1.3,110,162,10,1,8,retain,No removal or rename proposed.
+persian-language-editor,Writing and documents,0.1.0,29,200,2,1,1,retain,Persian language guide is bundled in the skill package.
+persian-localization-engineer,Product and engineering,0.1.0,33,183,2,1,0,retain,No removal or rename proposed.
+persian-ocr-and-text-recovery,Writing and documents,0.1.0,29,158,2,1,0,retain,No removal or rename proposed.
+persian-speech-processing,AI and workflows,0.1.0,32,172,2,1,0,retain,No removal or rename proposed.
+persian-translation-reviewer,Writing and documents,0.1.0,29,164,2,1,0,retain,No removal or rename proposed.
+presentation-architecture-and-storytelling,Visual communication,0.1.2,58,199,6,2,4,retain,No removal or rename proposed.
+product-analytics-and-experimentation,Product and engineering,0.1.1,55,172,2,1,5,retain,No removal or rename proposed.
+product-management-and-specification,Product and engineering,0.1.1,58,200,2,1,7,retain,No removal or rename proposed.
+project-skill-orchestrator,AI and workflows,0.1.5,149,211,6,1,2,retain,Network metadata is declared at source; host runtime claims remain unmeasured.
+reference-record-verifier,Research and evidence,0.2.3,79,168,2,1,2,retain,No removal or rename proposed.
+reference-recovery-citation-auditor,Research and evidence,0.2.3,126,152,8,1,5,retain,No removal or rename proposed.
+research-design-methodology-auditor,Research and evidence,0.1.2,92,155,2,1,4,retain,No removal or rename proposed.
+research-resource-discovery,Research and evidence,0.3.4,152,181,12,2,20,retain,Compatibility source map is retained for existing consumers.
+research-to-document-enricher,Research and evidence,0.2.3,80,182,2,1,2,retain,No removal or rename proposed.
+safe-batch-file-text-automator,File automation,0.2.3,132,174,8,1,5,retain,No removal or rename proposed.
+safe-batch-text-replacement,File automation,0.2.3,81,160,2,1,2,retain,No removal or rename proposed.
+safe-file-batch-organizer,File automation,0.2.3,92,158,2,1,3,retain,No removal or rename proposed.
+software-requirements-specifier,Product and engineering,0.1.2,68,201,6,1,5,retain,No removal or rename proposed.
+thesis-defense-presentation-planner,Visual communication,0.1.2,98,178,2,1,3,retain,No removal or rename proposed.
+verified-artifact-acquisition,AI and workflows,0.1.0,36,186,2,1,0,retain,No removal or rename proposed.
+visual-design-calibrator,Visual communication,0.1.0,32,201,2,1,0,retain,No removal or rename proposed.
+workflow-failure-analysis,AI and workflows,0.2.3,80,178,2,1,2,retain,No removal or rename proposed.

@@ -47,7 +47,7 @@ class MissionAssetTests(unittest.TestCase):
         from jsonschema import Draft202012Validator
         schema = json.loads((ROOT / "schemas" / "artifact-profile.schema.json").read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(schema)
-        paths = sorted((ROOT / "docs" / "artifact-profiles").glob("*.json"))
+        paths = sorted((ROOT / "skills" / "artifact-acceptance-auditor" / "profiles").glob("*.json"))
         self.assertGreaterEqual(len(paths), 8)
         for path in paths:
             with self.subTest(profile=path.name):

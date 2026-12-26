@@ -27,6 +27,8 @@ def load_collection(root=None):
         for field in ("tags", "synonyms", "tools"):
             if not isinstance(item.get(field),list) or not all(isinstance(v,str) and v.strip() for v in item[field]):
                 raise ValueError(f"{path}: {skill_id}.{field} must be a non-empty-string list")
+        if data["skills"][skill_id].get("network_access", "none") not in {"none", "optional", "required"}:
+            raise ValueError(f"{path}: invalid network_access for {skill_id}")
         if not isinstance(item.get("aliases",[]),list) or not all(isinstance(v,str) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",v) for v in item.get("aliases",[])):
             raise ValueError(f"{path}: {skill_id}.aliases must contain valid skill IDs")
     return data
@@ -83,7 +85,7 @@ def generated(root=None):
         if skill_id=="persian-document-formatter-qa": optional_tools += ["lxml (audit)","desktop Word (optional VBA)"]
         if skill_id=="evidence-to-infographic": optional_tools += ["jsonschema (optional validator)"]
         related=sorted({r["to"] if r["from"]==skill_id else r["from"] for r in collection["relationships"] if skill_id in (r["from"],r["to"])})
-        network="optional" if skill_id=="research-resource-discovery" else "none"
+        network=config.get("network_access", "none")
         records.append({"skill_id":skill_id,"description":m["description"],"version":m["metadata"]["version"],"maturity":m["metadata"]["maturity"],"main_file":f"{skill_id}/SKILL.md","category":config["category"],"tags":config["tags"],"synonyms":config["synonyms"],"tool_terms":config["tools"],"aliases":config.get("aliases",[]),"related_skills":related,"negative_triggers":[c["prompt"] for c in local_cases if not c["should_activate"]],"compatibility":m.get("compatibility","Agent Skills-compatible host or manual instructions; host behavior unmeasured"),"host_requirements":["Agent Skills-compatible host or manual use"],"required_tools":[],"optional_tools":optional_tools,"network_access":network,"last_evaluated":None,"eval_score":None})
         digests[skill_id]={p.relative_to(folder).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     relationship_keys=set()

@@ -13,7 +13,8 @@ skills/<skill-id>/
 skills/collection.json     # Source for categories, discovery terms, aliases and relationships
 schemas/                   # Schemas for collection metadata and generated registry
 evals/                     # Collection-wide designed evaluation corpus and schema
-docs/artifact-profiles/    # Reusable artifact acceptance profiles
+skills/artifact-acceptance-auditor/profiles/ # Self-contained artifact acceptance profiles
+docs/artifact-profiles/    # Profile index for repository readers
 docs/templates/            # Synthetic shared requirement and decision examples
 branding/                  # Collection identity assets
 scripts/                   # Collection-level validation, packaging and discovery

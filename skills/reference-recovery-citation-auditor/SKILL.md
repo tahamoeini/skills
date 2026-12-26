@@ -41,7 +41,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-For distinct stages, use [reference-record-verifier](../reference-record-verifier/SKILL.md) to verify metadata or [citation-consistency-auditor](../citation-consistency-auditor/SKILL.md) to reconcile citations and bibliography. Use [research-to-document-enricher](../research-to-document-enricher/SKILL.md) for evidence-backed manuscript revision.
+For separate stages, route metadata verification to `reference-record-verifier` and citation reconciliation to `citation-consistency-auditor`. For evidence-backed manuscript revision, route to `research-to-document-enricher` when those packages are available.
 
 ## Workflow
 

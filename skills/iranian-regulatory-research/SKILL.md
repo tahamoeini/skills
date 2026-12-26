@@ -23,7 +23,7 @@ Research an Iranian legal or regulatory question and produce a dated, source-gro
 7. Produce a source ledger with retrieval date, URL/document ID, authority, version/status, relevant passage and verification status.
 
 ## Output
-Use a concise answer, applicability matrix, change history, operational implications, uncertainty and source ledger. Mark unavailable or inaccessible primary text as unverified.
+Use a concise answer, applicability matrix, change history, operational implications, uncertainty and source ledger. Start from the [regulatory source log](templates/source-log.md) when the task needs a reusable evidence record. Mark unavailable or inaccessible primary text as unverified.
 
 ## Limits
 Do not present this skill as legal advice or a substitute for qualified counsel. Do not claim compliance from a checklist. Escalate ambiguous, conflicting or high-impact interpretation to the accountable legal professional.

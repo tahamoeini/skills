@@ -40,6 +40,9 @@
             "tools": {
               "$ref": "#/$defs/terms"
             },
+            "network_access": {
+              "enum": ["none", "optional", "required"]
+            },
             "aliases": {
               "type": "array",
               "uniqueItems": true,

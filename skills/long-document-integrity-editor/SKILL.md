@@ -44,7 +44,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use [document-revision-integrity-manager](../document-revision-integrity-manager/SKILL.md) when a long-document edit also requires a full before/after audit and change ledger.
+For a long-document edit that also requires a full before/after audit and change ledger, route to `document-revision-integrity-manager` when available.
 
 ## Workflow
 

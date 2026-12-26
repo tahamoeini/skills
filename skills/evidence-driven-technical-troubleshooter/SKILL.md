@@ -42,7 +42,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use [ai-model-evaluation-troubleshooter](../ai-model-evaluation-troubleshooter/SKILL.md) for AI model comparison plus diagnosis, or [workflow-failure-analysis](../workflow-failure-analysis/SKILL.md) when failures cross business and technical process steps.
+For AI model comparison plus diagnosis, route to `ai-model-evaluation-troubleshooter`. For failures across business and technical process steps, route to `workflow-failure-analysis` when those packages are available.
 
 ## Workflow
 

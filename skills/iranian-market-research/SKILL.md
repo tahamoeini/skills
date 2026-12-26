@@ -24,7 +24,7 @@ Analyze a defined market or competitive question in Iran. Browse current sources
 8. Maintain a source ledger and update trigger for fast-changing data.
 
 ## Output
-Provide market definition, evidence quality, segmentation, methodology, model inputs, competitor table, scenarios, uncertainty and decision implications.
+Provide market definition, evidence quality, segmentation, methodology, model inputs, competitor table, scenarios, uncertainty and decision implications. Use the [market evidence log](templates/market-evidence-log.md) when a structured record helps track claim sources, units and assumptions.
 
 ## Limits
 Do not fabricate market size, shares, customer behavior or competitor results. Secondary sources may support context but do not become measured facts.
