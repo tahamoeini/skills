@@ -555,18 +555,25 @@
       "tags": [
         "skill discovery",
         "skill installation",
+        "skill orchestration",
+        "use-case routing",
         "workflow routing",
         "پیدا کردن مهارت",
-        "نصب مهارت"
+        "نصب مهارت",
+        "هماهنگی مهارت‌ها"
       ],
       "synonyms": [
         "find project skills",
-        "select and apply skills"
+        "select and apply skills",
+        "skill workflow orchestration",
+        "find install and use skills",
+        "انتخاب و استفاده از مهارت"
       ],
       "tools": [
         "Git",
         "GitHub",
-        "Agent Skills"
+        "Agent Skills",
+        "project skill manifest"
       ],
       "aliases": []
     },

@@ -9,7 +9,7 @@
 - Capability traceability and mission validation records.
 
 ## Modified
-- Five existing skill capabilities: software requirements, AI benchmark selection, AI evaluation troubleshooting, multilingual document QA and presentation architecture.
+- Six existing skill capabilities: software requirements, AI benchmark selection, AI evaluation troubleshooting, multilingual document QA, presentation architecture and project skill orchestration.
 - Two existing specialists: research discovery and fintech payment product specification.
 - Skill collection metadata, generated catalog/registry/manifest/checksums and the structured evaluation corpus.
 - Contributor, quality, security and CI guidance.
