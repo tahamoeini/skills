@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private user preferences profile",
+  "description": "Public schema only; keep real profiles outside public repositories.",
+  "type": "object",
+  "required": ["schema_version", "profile_id", "updated_on", "preferences"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "profile_id": { "type": "string", "pattern": "^[a-z0-9-]{1,48}$" },
+    "updated_on": { "type": "string", "format": "date" },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "writing": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languages_or_varieties": { "type": "array", "items": { "type": "string" } },
+            "registers_by_context": { "type": "object", "additionalProperties": { "type": "string" } },
+            "preferred_terms": { "type": "array", "items": { "type": "string" } },
+            "avoid_terms": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "visual": { "type": "object", "additionalProperties": { "type": "string" } },
+        "hardware": { "type": "object", "additionalProperties": { "type": "string" } },
+        "budget": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean"] } },
+        "tools": { "type": "array", "items": { "type": "string" } },
+        "projects": { "type": "array", "items": { "type": "string" } },
+        "accessibility": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "retention_note": { "type": "string" }
+  }
+}

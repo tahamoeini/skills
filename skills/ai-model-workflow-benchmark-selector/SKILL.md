@@ -4,7 +4,7 @@ description: "Use to choose or benchmark candidate AI models and runtimes on a r
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -129,3 +129,17 @@ Input: three candidate models and a laptop with limited memory. Output: a task-s
 Read supporting resources only when they are relevant to the current task. Keep the main workflow focused and use the templates as starting points, not mandatory forms.
 
 Use the [provider verification record](references/provider-verification.md) for current model, cost, license and capability checks.
+
+## Reproducible evaluation contract
+
+Before scoring candidates, define the user objective as a construct and assess whether each metric measures it directly or acts only as a proxy. State the expected relationship and known blind spots. For example, image similarity cannot establish identity preservation; a language-model preference score cannot by itself prove factual correctness.
+
+Record:
+- Baseline, positive control and negative control, plus why each is suitable.
+- Fixed workload, data provenance, sample selection and contamination risks.
+- Hard eligibility constraints for license, privacy, cost, hardware, memory, runtime and quality floor.
+- Task-level metrics, rubric, thresholds and weights chosen before observing candidate results.
+- Exact candidate identity, version, quantization, provider, configuration, environment and run date.
+- Repeats, uncertainty, missing observations and human-review method.
+
+Apply hard constraints before any weighted score. Do not let an aggregate score compensate for a critical failure. Do not compare scores from incompatible task sets or methodologies as if they were equivalent. Separate measured results, provider claims, estimates and unknowns in the report.

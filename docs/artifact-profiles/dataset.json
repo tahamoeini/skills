@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile_id": "dataset",
+  "artifact_type": "dataset or spreadsheet",
+  "mandatory_checks": ["Check schema, types, missingness, uniqueness, validity and consistency.", "Confirm units, date basis and source/lineage.", "Assess fitness for the stated use and representativeness.", "Review personal or confidential data exposure."],
+  "optional_checks": ["Distribution shift, subgroup quality, outliers, formula integrity and reproducibility."],
+  "required_evidence": ["Dataset version/hash and scope.", "Profiling method and output.", "Known exclusions, transformations and uncertainty."],
+  "limitations": ["A clean schema does not establish representativeness or causal validity.", "Profiling may expose sensitive values unless masked."],
+  "fail_conditions": ["Critical values or units are ambiguous.", "Sensitive data is exposed without authorization.", "Dataset is unfit for the stated mandatory use."]
+}

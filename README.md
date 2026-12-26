@@ -2,17 +2,17 @@
 
 **A public collection of practical, portable AI skills.**
 
-**Current collection release: v0.4.0 (beta).** All 38 packages remain beta because model activation and output quality have not been empirically measured across hosts.
+**Published baseline:** v0.4.0 (beta), with 38 packages. This checkout prepares an unreleased 54-package candidate proposed as v0.5.0; all packages remain beta because model activation and output quality have not been empirically measured across hosts.
 
-The repository contains **38 independently installable beta skills** for research, evidence appraisal, writing, documents, RTL document formatting, workflow analysis, AI evaluation, visual communication, safe file operations, general and fintech product specification, software requirements, API integration, analytics, data quality, agent workflow architecture, AI security and privacy, research design review, book development, and thesis-defense planning.
+The unreleased candidate contains **54 independently installable beta skills** for research, evidence appraisal, writing, documents, Persian and RTL support, Iranian regional workflows, AI evaluation and acquisition, visual communication, safe file operations, product specification, software requirements, API integration, analytics, data quality, agent workflow architecture, AI security and privacy, research design review, book development, and thesis-defense planning.
 
 > **TAHA GENERATED** — authored and maintained by Taha. AI assistance may be used; each package's status and evaluation limits are documented.
 
 ## Explore the collection
 
-Browse the [skill catalog](skills/README.md). Each package lives under `skills/<skill-id>/` and contains a `SKILL.md` plus only the references, templates, scripts, assets, and designed evaluation cases it needs.
+Browse the [skill catalog](skills/README.md). Each package lives under `skills/<skill-id>/` and contains a `SKILL.md` plus only the references, templates, scripts, assets, and designed evaluation cases it needs. Persian-language documentation is available in [README.fa.md](README.fa.md) and [docs/FA_GUIDE.md](docs/FA_GUIDE.md).
 
-The [routing guide](docs/SKILL_RELATIONSHIPS.md) helps you choose between focused, integrated, generic, and specialist workflows. Start with one skill that covers the main deliverable.
+The [routing guide](docs/SKILL_RELATIONSHIPS.md) and [capability matrix](docs/CAPABILITY-ROUTING.md) help you choose focused, integrated, generic, and specialist workflows. Start with one skill that covers the main deliverable. See the [architecture guide](docs/ARCHITECTURE.md).
 
 ## Use a skill
 
@@ -31,7 +31,7 @@ See [installation and packaging](docs/INSTALL.md), [host compatibility](docs/COM
 - Beta status does not imply production validation or compatibility with every agent platform.
 - Skills, scripts, documentation, and examples are MIT licensed; the [branding assets](branding/README.md) are excluded. See [licensing status](docs/LICENSING-STATUS.md).
 
-Run the [quality checks](docs/QUALITY.md) before contributing. CI includes cross-platform tests, Gitleaks scans of pushed changes, and dependency auditing. A manually dispatched validation run scans the full Git history. Read [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), the [skill ID and deprecation policy](docs/DEPRECATION.md), [repository structure](docs/REPOSITORY_STRUCTURE.md), the [upstream review](docs/UPSTREAM-RESEARCH.md), and the [v0.4.0 verification report](docs/RELEASE-REPORT-0.4.0.md).
+Run the [quality checks](docs/QUALITY.md) before contributing. CI includes cross-platform tests, Gitleaks scans of pushed changes, dependency auditing, and a narrow bidi-control check that preserves Persian ZWNJ. A manually dispatched validation run scans the full Git history. Read [Security](SECURITY.md), [Contributing](CONTRIBUTING.md), the [skill ID and deprecation policy](docs/DEPRECATION.md), [repository structure](docs/REPOSITORY_STRUCTURE.md), the [upstream review](docs/UPSTREAM-RESEARCH.md), and the [v0.4.0 verification report](docs/RELEASE-REPORT-0.4.0.md). The unreleased mission audit and evidence are in [docs/MASTER-MISSION-AUDIT.md](docs/MASTER-MISSION-AUDIT.md).
 
 ## Identity
 

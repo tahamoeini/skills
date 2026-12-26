@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile_id": "pptx",
+  "artifact_type": "PowerPoint presentation",
+  "mandatory_checks": ["Verify actual slide count and order.", "Check substantive notes when notes are required.", "Check claim/source and numerical consistency.", "Render and inspect every slide when visual acceptance is required.", "Check overflow, hidden slides and unintended duplicates."],
+  "optional_checks": ["Compare to an accepted prior deck; inspect font embedding, contrast, reading order and charts."],
+  "required_evidence": ["Deck revision/hash.", "Slide-level content and notes findings.", "Renderer/version and slide render evidence.", "Requirement-to-slide mapping."],
+  "limitations": ["An empty notes container is not substantive speaker notes.", "Structural inspection cannot prove readability."],
+  "fail_conditions": ["A mandatory slide or note is missing.", "Text is outside the visible canvas.", "Mandatory render checks are unverified."]
+}

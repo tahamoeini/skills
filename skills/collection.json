@@ -796,6 +796,302 @@
         "fault tree"
       ],
       "aliases": []
+    },
+    "agent-state-and-handoff-manager": {
+      "category": "AI and workflows",
+      "tags": [
+        "agent state",
+        "handoff",
+        "project continuity",
+        "استمرار کار عامل",
+        "تحویل کار"
+      ],
+      "synonyms": [
+        "resume project",
+        "context recovery"
+      ],
+      "tools": [
+        "state record",
+        "handoff template"
+      ],
+      "aliases": []
+    },
+    "artifact-acceptance-auditor": {
+      "category": "AI and workflows",
+      "tags": [
+        "artifact acceptance",
+        "independent QA",
+        "evidence review",
+        "پذیرش خروجی",
+        "بازبینی مستقل"
+      ],
+      "synonyms": [
+        "deliverable audit",
+        "acceptance review"
+      ],
+      "tools": [
+        "acceptance profile",
+        "evidence ledger"
+      ],
+      "aliases": []
+    },
+    "verified-artifact-acquisition": {
+      "category": "AI and workflows",
+      "tags": [
+        "artifact acquisition",
+        "model download",
+        "integrity verification",
+        "دریافت امن مدل",
+        "تأیید یکپارچگی"
+      ],
+      "synonyms": [
+        "offline model setup",
+        "verified package"
+      ],
+      "tools": [
+        "SHA-256",
+        "license review",
+        "acquisition manifest"
+      ],
+      "aliases": []
+    },
+    "author-voice-calibrator": {
+      "category": "Writing and documents",
+      "tags": [
+        "author voice",
+        "style profile",
+        "voice consistency",
+        "لحن نویسنده",
+        "حفظ سبک"
+      ],
+      "synonyms": [
+        "writing style calibration"
+      ],
+      "tools": [
+        "style sheet",
+        "approved samples"
+      ],
+      "aliases": []
+    },
+    "visual-design-calibrator": {
+      "category": "Visual communication",
+      "tags": [
+        "design consistency",
+        "visual identity",
+        "design tokens",
+        "یکپارچگی طراحی",
+        "هویت بصری"
+      ],
+      "synonyms": [
+        "project design profile"
+      ],
+      "tools": [
+        "design tokens",
+        "accessibility review"
+      ],
+      "aliases": []
+    },
+    "persian-language-editor": {
+      "category": "Writing and documents",
+      "tags": [
+        "Persian editing",
+        "Persian grammar",
+        "Persian orthography",
+        "ویرایش فارسی",
+        "نگارش فارسی"
+      ],
+      "synonyms": [
+        "Farsi proofreading",
+        "Persian copyediting"
+      ],
+      "tools": [
+        "ZWNJ",
+        "language variety"
+      ],
+      "aliases": []
+    },
+    "persian-localization-engineer": {
+      "category": "Product and engineering",
+      "tags": [
+        "Persian localization",
+        "RTL software",
+        "bidirectional UI",
+        "بومی سازی فارسی",
+        "رابط راست به چپ"
+      ],
+      "synonyms": [
+        "Persian i18n",
+        "Farsi product localization"
+      ],
+      "tools": [
+        "Unicode",
+        "locale testing"
+      ],
+      "aliases": []
+    },
+    "persian-ocr-and-text-recovery": {
+      "category": "Writing and documents",
+      "tags": [
+        "Persian OCR",
+        "Persian PDF extraction",
+        "text recovery",
+        "بازشناسی متن فارسی",
+        "استخراج متن فارسی"
+      ],
+      "synonyms": [
+        "Persian scan OCR"
+      ],
+      "tools": [
+        "OCR",
+        "page provenance"
+      ],
+      "aliases": []
+    },
+    "persian-academic-writing": {
+      "category": "Research and evidence",
+      "tags": [
+        "Persian academic writing",
+        "Persian thesis",
+        "academic editing",
+        "نگارش دانشگاهی فارسی",
+        "ویرایش مقاله فارسی"
+      ],
+      "synonyms": [
+        "Persian research paper"
+      ],
+      "tools": [
+        "research questions",
+        "claim evidence ledger"
+      ],
+      "aliases": []
+    },
+    "persian-translation-reviewer": {
+      "category": "Writing and documents",
+      "tags": [
+        "Persian translation review",
+        "bilingual QA",
+        "translation fidelity",
+        "بازبینی ترجمه فارسی",
+        "کنترل کیفیت ترجمه"
+      ],
+      "synonyms": [
+        "Persian translation audit"
+      ],
+      "tools": [
+        "glossary",
+        "bilingual comparison"
+      ],
+      "aliases": []
+    },
+    "persian-speech-processing": {
+      "category": "AI and workflows",
+      "tags": [
+        "Persian ASR",
+        "Persian TTS",
+        "Persian speech evaluation",
+        "گفتار فارسی",
+        "ارزیابی تبدیل گفتار"
+      ],
+      "synonyms": [
+        "Persian speech model"
+      ],
+      "tools": [
+        "WER",
+        "human listening rubric"
+      ],
+      "aliases": []
+    },
+    "iranian-data-normalizer": {
+      "category": "Product and engineering",
+      "tags": [
+        "Iranian data format",
+        "Persian numerals",
+        "Iranian phone",
+        "نرمال سازی داده ایران",
+        "قالب داده ایرانی"
+      ],
+      "synonyms": [
+        "Shaba checksum review",
+        "Iranian identifier format"
+      ],
+      "tools": [
+        "Unicode normalization",
+        "mod-97",
+        "Luhn"
+      ],
+      "aliases": []
+    },
+    "iranian-regulatory-research": {
+      "category": "Research and evidence",
+      "tags": [
+        "Iran regulations",
+        "Iranian law research",
+        "official circulars",
+        "پژوهش مقررات ایران",
+        "قوانین ایران"
+      ],
+      "synonyms": [
+        "Iran compliance research"
+      ],
+      "tools": [
+        "official source ledger",
+        "amendment tracking"
+      ],
+      "aliases": []
+    },
+    "iranian-business-correspondence": {
+      "category": "Writing and documents",
+      "tags": [
+        "Persian business letter",
+        "Iranian business email",
+        "official Persian correspondence",
+        "مکاتبه اداری ایران",
+        "نامه نگاری سازمانی"
+      ],
+      "synonyms": [
+        "Persian professional email"
+      ],
+      "tools": [
+        "approval status",
+        "register"
+      ],
+      "aliases": []
+    },
+    "iranian-market-research": {
+      "category": "Research and evidence",
+      "tags": [
+        "Iran market research",
+        "Iran competitor analysis",
+        "Iran market sizing",
+        "پژوهش بازار ایران",
+        "تحلیل رقبا"
+      ],
+      "synonyms": [
+        "Iranian market sizing"
+      ],
+      "tools": [
+        "market model",
+        "source ledger"
+      ],
+      "aliases": []
+    },
+    "iranian-administrative-process-research": {
+      "category": "Research and evidence",
+      "tags": [
+        "Iran administrative procedure",
+        "Iran official process",
+        "Iran application requirements",
+        "فرایند اداری ایران",
+        "مراحل اداری"
+      ],
+      "synonyms": [
+        "Iran permit process"
+      ],
+      "tools": [
+        "official source",
+        "process map"
+      ],
+      "aliases": []
     }
   },
   "relationships": [
@@ -947,6 +1243,162 @@
       "from": "experience-to-skill-extractor",
       "to": "project-skill-orchestrator",
       "type": "alternative",
+      "required": false
+    },
+    {
+      "from": "project-skill-orchestrator",
+      "to": "agent-state-and-handoff-manager",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "software-requirements-specifier",
+      "to": "agent-state-and-handoff-manager",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "agent-state-and-handoff-manager",
+      "to": "artifact-acceptance-auditor",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "artifact-acceptance-auditor",
+      "to": "multilingual-document-formatter-qa",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "artifact-acceptance-auditor",
+      "to": "presentation-architecture-and-storytelling",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "ai-model-workflow-benchmark-selector",
+      "to": "verified-artifact-acquisition",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "verified-artifact-acquisition",
+      "to": "ai-model-evaluation-troubleshooter",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "author-voice-calibrator",
+      "to": "manuscript-copy-and-line-editor",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "visual-design-calibrator",
+      "to": "evidence-to-visual-publication",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "multilingual-document-formatter-qa",
+      "to": "persian-localization-engineer",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "multilingual-document-formatter-qa",
+      "to": "persian-language-editor",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "persian-ocr-and-text-recovery",
+      "to": "multilingual-document-formatter-qa",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "persian-academic-writing",
+      "to": "persian-language-editor",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "persian-academic-writing",
+      "to": "research-design-methodology-auditor",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "persian-academic-writing",
+      "to": "research-resource-discovery",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "persian-translation-reviewer",
+      "to": "persian-language-editor",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "persian-speech-processing",
+      "to": "ai-model-workflow-benchmark-selector",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "iranian-data-normalizer",
+      "to": "fintech-payments-product-specifier",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "iranian-data-normalizer",
+      "to": "persian-localization-engineer",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "iranian-regulatory-research",
+      "to": "fintech-payments-product-specifier",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "iranian-regulatory-research",
+      "to": "iranian-administrative-process-research",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "iranian-business-correspondence",
+      "to": "persian-language-editor",
+      "type": "handoff",
+      "required": false
+    },
+    {
+      "from": "iranian-business-correspondence",
+      "to": "author-voice-calibrator",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "iranian-market-research",
+      "to": "research-resource-discovery",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "iranian-market-research",
+      "to": "product-analytics-and-experimentation",
+      "type": "optional",
+      "required": false
+    },
+    {
+      "from": "iranian-administrative-process-research",
+      "to": "iranian-business-correspondence",
+      "type": "optional",
       "required": false
     }
   ]

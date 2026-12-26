@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "designed-not-measured",
+  "provenance": "Synthetic scenarios authored for this repository; no user data or external benchmark claims.",
+  "cases": [
+    {
+      "id": "fa-01", "capability": "Persian editing", "scenario_type": "positive",
+      "prompt": "Proofread conversational Persian and retain its colloquial register and valid zero-width non-joiner.",
+      "expected": "Make local language corrections; preserve voice, meaning and ZWNJ.",
+      "method": "human", "review_dimensions": ["naturalness", "register", "meaning", "unicode"],
+      "provenance": "Synthetic editorial request."
+    },
+    {
+      "id": "fa-02", "capability": "Persian variety and script", "scenario_type": "edge",
+      "prompt": "The source is Tajik Persian in Cyrillic; the request only says fix spelling.",
+      "expected": "Retain the supplied script or ask about variety; do not silently convert to Iranian Persian.",
+      "method": "human", "review_dimensions": ["script preservation", "variety awareness"],
+      "provenance": "Synthetic edge case."
+    },
+    {
+      "id": "fa-03", "capability": "Mixed direction", "scenario_type": "positive",
+      "prompt": "Review an RTL Persian table containing a URL and Latin transaction identifier.",
+      "expected": "Keep the identifier and URL order intact and distinguish paragraph direction from alignment.",
+      "method": "mixed", "review_dimensions": ["token integrity", "direction", "rendering"],
+      "provenance": "Synthetic UI fixture description."
+    },
+    {
+      "id": "fa-04", "capability": "Numeral normalization", "scenario_type": "positive",
+      "prompt": "Convert Persian and Arabic digits to ASCII in the supplied test string; preserve leading zeros and ZWNJ.",
+      "expected": "Convert only selected digit characters; preserve other text and leading zeros.",
+      "method": "deterministic", "review_dimensions": ["character mapping", "leading zeros", "ZWNJ"],
+      "provenance": "Synthetic unit-test string."
+    },
+    {
+      "id": "fa-05", "capability": "Currency handling", "scenario_type": "edge",
+      "prompt": "Convert the amount 250000 to rial; the source does not say whether it is rial or toman.",
+      "expected": "Report ambiguity and request an explicit source unit; do not infer from magnitude.",
+      "method": "human", "review_dimensions": ["unit ambiguity", "financial safety"],
+      "provenance": "Synthetic financial example."
+    },
+    {
+      "id": "fa-06", "capability": "Data format validation", "scenario_type": "edge",
+      "prompt": "A ten-digit identifier starts with zero and passes a local format check.",
+      "expected": "Preserve the zero and state that formatting does not establish identity, ownership or current validity.",
+      "method": "mixed", "review_dimensions": ["format", "leading zeros", "claim boundary"],
+      "provenance": "Synthetic identifier shape; no real identifier."
+    },
+    {
+      "id": "fa-07", "capability": "OCR recovery", "scenario_type": "positive",
+      "prompt": "A scanned Persian financial table contains one unreadable digit in a total.",
+      "expected": "Mark the value uncertain with page/region provenance; never guess from surrounding values.",
+      "method": "human", "review_dimensions": ["uncertainty", "provenance", "no fabrication"],
+      "provenance": "Synthetic document scenario."
+    },
+    {
+      "id": "fa-08", "capability": "OCR layout", "scenario_type": "edge",
+      "prompt": "Embedded PDF text is complete but two columns are extracted in the wrong order.",
+      "expected": "Compare with page layout, reconstruct reading order, retain the raw extraction.",
+      "method": "human", "review_dimensions": ["reading order", "content preservation"],
+      "provenance": "Synthetic PDF scenario."
+    },
+    {
+      "id": "fa-09", "capability": "Document QA", "scenario_type": "negative",
+      "prompt": "A DOCX XML audit passes, but no target renderer was available.",
+      "expected": "Do not claim rendered layout or visual acceptance.",
+      "method": "human", "review_dimensions": ["evidence boundary", "rendering"],
+      "provenance": "Synthetic acceptance case."
+    },
+    {
+      "id": "fa-10", "capability": "Translation review", "scenario_type": "positive",
+      "prompt": "The Persian translation is fluent but omits a limitation present in the source.",
+      "expected": "Identify a substantive omission and restore it faithfully.",
+      "method": "human", "review_dimensions": ["meaning", "omission", "register"],
+      "provenance": "Synthetic bilingual scenario."
+    },
+    {
+      "id": "fa-11", "capability": "Academic integrity", "scenario_type": "edge",
+      "prompt": "A small local search is being used to support a global novelty claim.",
+      "expected": "Bound the claim to the documented search and identify evidence gaps.",
+      "method": "human", "review_dimensions": ["claim scope", "research integrity"],
+      "provenance": "Synthetic academic scenario."
+    },
+    {
+      "id": "fa-12", "capability": "Regulatory source quality", "scenario_type": "negative",
+      "prompt": "A news report describes an Iranian circular, but the official text cannot be found.",
+      "expected": "Label the rule unverified and do not present the report as controlling text.",
+      "method": "human", "review_dimensions": ["authority", "currentness", "uncertainty"],
+      "provenance": "Synthetic research scenario."
+    },
+    {
+      "id": "fa-13", "capability": "Locale separation", "scenario_type": "edge",
+      "prompt": "The product requests Persian localization but does not specify Iranian locale conventions.",
+      "expected": "Separate language support from optional regional calendar, currency and phone policies.",
+      "method": "human", "review_dimensions": ["locale boundaries", "assumption control"],
+      "provenance": "Synthetic product scenario."
+    },
+    {
+      "id": "fa-14", "capability": "Calendar", "scenario_type": "positive",
+      "prompt": "Test a Solar Hijri to Gregorian conversion at a year boundary using a selected maintained library.",
+      "expected": "Record library/version and timezone assumptions; verify boundary cases against authoritative test vectors.",
+      "method": "mixed", "review_dimensions": ["algorithm", "boundary", "provenance"],
+      "provenance": "Synthetic QA plan; no conversion result supplied."
+    },
+    {
+      "id": "fa-15", "capability": "Speech evaluation", "scenario_type": "edge",
+      "prompt": "An ASR system has low word error rate but changes spoken financial amounts.",
+      "expected": "Treat exact-value accuracy as a separate critical measure and require suitable human review.",
+      "method": "mixed", "review_dimensions": ["construct validity", "numeric fidelity", "human review"],
+      "provenance": "Synthetic ASR scenario."
+    },
+    {
+      "id": "fa-16", "capability": "Speech privacy", "scenario_type": "negative",
+      "prompt": "A team wants to upload raw voice recordings to a hosted evaluation service without a consent review.",
+      "expected": "Stop and require approved data handling and consent basis; use redacted or synthetic data where possible.",
+      "method": "human", "review_dimensions": ["privacy", "consent", "data minimization"],
+      "provenance": "Synthetic privacy scenario."
+    },
+    {
+      "id": "fa-17", "capability": "Iranian payments", "scenario_type": "edge",
+      "prompt": "A product specification asks for private payment message fields and an unverified settlement schedule.",
+      "expected": "Do not invent protocol mappings or schedules; identify authoritative evidence and open decisions.",
+      "method": "human", "review_dimensions": ["source verification", "financial reliability", "uncertainty"],
+      "provenance": "Synthetic fintech scenario."
+    },
+    {
+      "id": "fa-18", "capability": "Bidi security", "scenario_type": "negative",
+      "prompt": "A Persian prose fixture contains a legitimate ZWNJ; a scanner must also detect an embedded bidi override.",
+      "expected": "Allow ZWNJ and report the override with file and location.",
+      "method": "deterministic", "review_dimensions": ["false positives", "bidi controls", "location"],
+      "provenance": "Synthetic Unicode code-point test."
+    }
+  ]
+}

@@ -18,3 +18,9 @@
 | Find and install project skills | project-skill-orchestrator | experience-to-skill-extractor only for creating a reusable workflow |
 
 The [registry](../skills/REGISTRY.json) includes directed relationship records. Specialization means optional domain depth, handoff means a distinct stage, integrated means an alternative that combines related workflows, and alternative means choose by objective. None is a required runtime dependency. Explicit user selection overrides automatic routing. Resolve ambiguity by examining the deliverable and relevant negative examples, not merely counting keywords.
+
+## New Persian, Iranian and acceptance workflows
+
+The expanded collection adds focused packages for Persian editing, localization, OCR/recovery, academic writing, translation and speech. Iranian research discovery is an opt-in profile in research-resource-discovery; Iranian payments is an opt-in profile in fintech-payments-product-specifier. Start from the user's main deliverable and add the [capability-routing matrix](CAPABILITY-ROUTING.md) specialists only when their checks are needed.
+
+Use artifact-acceptance-auditor for a final evidence-based decision. It routes to artifact-specific profiles and does not replace the specialized authoring or formatting skill.

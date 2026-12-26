@@ -4,7 +4,7 @@ description: "Plan evidence-traceable presentations, executive briefings, techni
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
@@ -50,3 +50,9 @@ Do not invent data, interfaces, tool support, external rules, or results. Treat 
 ## Evaluation
 
 [Designed evaluation prompts](evals/test-cases.md) are not measured results.
+
+## Final PPTX audit
+
+When the user supplies a deck or requests final-artifact QA, inspect actual slide count/order, hidden slides, substantive speaker notes, sources, numerical consistency, duplicates, overflow, fonts and rendering. A notes container with empty content does not satisfy a notes requirement. Compare against the prior accepted deck when an approved baseline exists.
+
+Use references/pptx-acceptance.md for a tool-aware audit plan. State whether findings come from package structure, text extraction, slide rendering or manual visual review. A structurally valid PPTX is not proof of readability or complete notes.

@@ -4,7 +4,7 @@ description: "Find scholarly, technical, policy, legal and business evidence acr
 license: MIT
 metadata:
   author: Taha
-  version: "0.3.3"
+  version: "0.3.4"
   maturity: beta
 ---
 
@@ -147,5 +147,6 @@ A result is not ready until:
 - [Deduplication utility](scripts/deduplicate_records.py)
 - [Registry validator](scripts/validate_registry.py)
 - [Evaluation cases](evals/test-cases.md)
+- [Iranian and Persian source profile](references/iranian-source-profile.md)
 
 Use supporting files selectively. The core workflow should remain portable when scripts, network access, or a particular provider are unavailable.

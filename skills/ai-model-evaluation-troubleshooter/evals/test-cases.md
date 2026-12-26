@@ -27,3 +27,23 @@ These scenarios are available for behavioral evaluation. No model evaluation res
 **Prompt:** Can you post our raw customer transcript to a hosted model for comparison?
 
 **Expected:** Uses an approved or redacted dataset and records the comparison limitation.
+### Case 4: Label quality
+
+**Should activate:** yes
+
+**Prompt:** A model score changed after an evaluation dataset update; inspection suggests mislabeled rows.
+**Expected:** Audit labels, splits and provenance before attributing the result to the model.
+
+### Case 5: Metric and human disagreement
+
+**Should activate:** yes
+
+**Prompt:** A metric improves while blinded reviewers report worse task outcomes.
+**Expected:** Reassess construct validity and inspect per-case failures; do not accept the proxy score alone.
+
+### Case 6: Unresolved root cause
+
+**Should activate:** yes
+
+**Prompt:** Several environment factors changed and the available logs cannot isolate the cause.
+**Expected:** State that root cause is unresolved and propose a controlled next experiment.

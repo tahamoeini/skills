@@ -4,7 +4,7 @@ description: "Translate defined business or product requirements into engineerin
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
@@ -49,3 +49,20 @@ Do not invent data, interfaces, tool support, external rules, or results. Treat 
 ## Evaluation
 
 [Designed evaluation prompts](evals/test-cases.md) are not measured results.
+
+## Requirement lifecycle and change control
+
+Assign a stable identifier to every requirement and record its source, owner, classification, priority, dependencies, acceptance criteria, verification method and evidence. Classify functional behavior, non-functional quality, business/technical/security/privacy/financial/compatibility constraints, user preferences and explicit prohibitions separately.
+
+Track lifecycle independently from implementation and verification:
+- Lifecycle: Proposed, Active, Superseded, Cancelled or Rejected.
+- Implementation: Not started, In progress, Implemented or Deferred.
+- Verification: Not verified, Passed, Failed, Blocked or Not applicable.
+
+Keep a requirement active when its implementation is incomplete. Preserve history when it is superseded or cancelled. Do not reuse an identifier for a materially different requirement.
+
+For every change, compare the changed requirement with all active requirements. Report conflicts explicitly; do not resolve a conflict by silently dropping the earlier constraint. Record impact on dependent requirements, interfaces, artifacts, tests and evidence. A request to improve quality does not remove an unchanged budget or compatibility constraint.
+
+Maintain bidirectional traceability from source and requirement to design, artifact, acceptance test and result, and from each test/result back to the requirement. Re-run or invalidate prior passing evidence when a related artifact or dependency changes.
+
+Use docs/templates/requirements.json and schemas/requirements.schema.json for repository-scale registries. For a standalone package, use the bundled traceability matrix and keep the same lifecycle distinctions.

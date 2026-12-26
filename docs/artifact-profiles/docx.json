@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile_id": "docx",
+  "artifact_type": "DOCX document",
+  "mandatory_checks": ["Inspect document structure and required sections.", "Compare text, links, citations, tables and fields before and after changes.", "Render with the target office application when visual acceptance is required.", "Inspect page numbering, breaks, tables, headers and footers."],
+  "optional_checks": ["Accessibility tags, comments, tracked changes, document properties and embedded objects."],
+  "required_evidence": ["File revision/hash.", "Structural check result.", "Renderer and version or explicit unavailable status.", "Page-level findings and content preservation result."],
+  "limitations": ["OOXML inspection alone cannot establish visual quality.", "Rendering can vary by office version, fonts and platform."],
+  "fail_conditions": ["Required content or links were lost.", "Mandatory visual criteria are unverified.", "Material layout defects remain."]
+}

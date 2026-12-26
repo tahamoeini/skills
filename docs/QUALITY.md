@@ -11,6 +11,7 @@ python scripts/build_catalog.py --check
 python scripts/validate_collection.py --run-tests
 python scripts/run_unit_tests.py
 python scripts/check_secrets.py
+python scripts/check_bidi_controls.py --fail-on-findings
 ```
 
 Metadata is parsed as YAML. Validation checks skill IDs and descriptions, schemas for collection metadata, registry and evaluation data, local links, generated artifact and package-hash drift, designed activation boundaries, dependency alignment and duplicated shared helpers. The link check verifies local file existence, not external links or anchors. The secret check is a limited, high-signal pattern scan; it does not replace manual privacy review or dedicated dependency/secret scanning.
@@ -21,7 +22,7 @@ On pushes and pull requests, Gitleaks scans the relevant commit range. A `workfl
 
 ## Designed versus observed evaluation
 
-Each package has designed positive and negative activation prompts. Four additional multi-skill cases specify expected skill sets for realistic handoffs and adjacent-task boundaries. These are review hypotheses, not benchmark results.
+Each package has designed positive and negative activation prompts. Multi-skill cases specify expected skill sets for realistic handoffs and adjacent-task boundaries. Persian capability fixtures include deterministic, human and mixed evaluation methods. These are review hypotheses, not benchmark results.
 
 Export blind prompts:
 

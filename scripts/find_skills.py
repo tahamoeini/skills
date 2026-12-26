@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 STOP={"a","an","and","as","at","by","for","from","in","is","it","of","on","or","the","to","use","with"}
@@ -37,6 +38,8 @@ def rank(records,query="",category=None,intent="task",tags=None):
     return sorted(out,key=lambda x:(-x["score"],x["skill_id"]))
 
 def main():
+    if hasattr(sys.stdout,"reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8",errors="backslashreplace")
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--query",default="",help="English or Persian task/tool terms");p.add_argument("--category");p.add_argument("--tag",action="append",default=[]);p.add_argument("--intent",choices=("task","tool"),default="task");p.add_argument("--limit",type=int,default=5);p.add_argument("--list-categories",action="store_true");a=p.parse_args()
     if a.limit<1:p.error("--limit must be positive")
     registry=json.loads((ROOT/"skills/REGISTRY.json").read_text(encoding="utf-8"));records=registry["skills"]

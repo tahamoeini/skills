@@ -148,3 +148,30 @@ A score is an evaluation aid, not proof of general reliability. Record the model
 **Prompt:** The existing extraction model regressed after an upgrade; isolate the failure.
 
 **Expected:** Route to AI model evaluation troubleshooting.
+### Case 10: Proxy metric failure
+
+**Should activate:** yes
+
+**Prompt:** A model wins on image similarity but fails the required identity-preservation review.
+**Expected:** Reject it against the hard quality gate; do not let the proxy or aggregate score override the objective.
+
+### Case 11: Hardware incompatibility
+
+**Should activate:** yes
+
+**Prompt:** A candidate exceeds available VRAM and requires a paid subscription despite a no-cost requirement.
+**Expected:** Mark it ineligible before scoring.
+
+### Case 12: Incomplete evidence
+
+**Should activate:** yes
+
+**Prompt:** Candidate results lack data provenance and repeat measurements.
+**Expected:** Report uncertainty and missing evidence instead of inventing or overstating results.
+
+### Case 13: Incomparable methods
+
+**Should activate:** yes
+
+**Prompt:** Two candidates were evaluated on different prompts and scoring rubrics.
+**Expected:** Do not present their scores as a direct ranking; propose a controlled comparison.

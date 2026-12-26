@@ -4,7 +4,7 @@ description: "Use to diagnose an observed AI model or pipeline regression with c
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -76,3 +76,14 @@ Record model/runtime versions, prompt template, decoding settings, fixture prove
 
 
 Use [the output template](templates/output.md) for a structured handoff.
+
+## Diagnostic integrity
+
+Reuse the evaluation contract in ai-model-workflow-benchmark-selector and references/diagnostic-playbook.md: objective and construct validity, direct/proxy metrics, baseline and controls, hard constraints, data provenance, fixed configuration and uncertainty. Diagnose a measurement system as carefully as the model.
+
+1. Reproduce the issue with a known-good baseline and a failing run. Record exact model, runtime, data, prompt, preprocessing, settings, dependencies and environment.
+2. Check input and label quality, sampling, leakage, preprocessing, metric implementation, aggregation and missing data before attributing failure to the model.
+3. Isolate one variable at a time where possible. Use positive and negative controls and retain raw outputs for audit.
+4. Compare proxy metrics with the actual user objective and blinded human review when the objective is not machine-observable.
+5. Separate confirmed causes, plausible hypotheses and unresolved causes. Report confidence, failed experiments and what evidence would change the conclusion.
+6. Never claim root cause when evidence does not isolate it. Recommend a reversible next experiment with expected outcomes.

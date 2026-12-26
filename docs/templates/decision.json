@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "id": "DEC-001",
+  "date": "2026-01-01",
+  "status": "proposed",
+  "decision": "Use a synthetic fixture for the example.",
+  "rationale": "The public example must not contain a real person's data.",
+  "owner": null,
+  "evidence": [],
+  "alternatives": [],
+  "supersedes": [],
+  "constraints_affected": []
+}
