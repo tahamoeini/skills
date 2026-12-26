@@ -43,7 +43,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use [evidence-to-visual-publication](../evidence-to-visual-publication/SKILL.md) when source appraisal, claim traceability, accessibility, and visual production need to be handled as one publication workflow.
+When source appraisal, claim traceability, accessibility, and visual production belong in one publication workflow, route to `evidence-to-visual-publication` when available.
 
 ## Workflow
 

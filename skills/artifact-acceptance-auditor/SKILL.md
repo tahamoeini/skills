@@ -11,7 +11,7 @@ metadata:
 # Artifact Acceptance Auditor
 
 ## Purpose and activation
-Make an evidence-based acceptance decision for a finished or candidate artifact. Choose the smallest suitable profile from docs/artifact-profiles. Delegate specialized checks to the relevant skill and retain the evidence in one acceptance record.
+Make an evidence-based acceptance decision for a finished or candidate artifact. Choose the smallest suitable profile from this package's `profiles/` directory. Delegate specialized checks to the relevant skill and retain the evidence in one acceptance record.
 
 ## Required inputs
 Artifact and revision, active requirement IDs, acceptance criteria, intended audience and use, risk level, available renderers or runtime, and permitted inspection scope. If the artifact or criteria are unavailable, return Blocked with the missing evidence.

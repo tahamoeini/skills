@@ -7,6 +7,7 @@
 - Added requirement/decision schemas, evidence and skill contracts, artifact acceptance profiles, a synthetic Persian evaluation suite, private-profile schema, Persian normalizer tests and a bidi-control CI check that permits ZWNJ/ZWJ.
 - Added Persian-language documentation, routing, architecture, security and release-preparation reports. All new designed cases remain unmeasured.
 - Refined the existing project skill orchestrator with use-case routing, host-aware loading limits, distinct acquisition/install/use status, a reviewable execution plan, and additional designed cases.
+- Made artifact acceptance profiles and Persian language guidance available in their standalone packages; replaced package-external sibling links with skill IDs and aligned network metadata with remote workflows.
 
 ## 0.4.0 — 2026-12-18 (beta collection release)
 

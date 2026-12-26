@@ -44,7 +44,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use [safe-batch-text-replacement](../safe-batch-text-replacement/SKILL.md) for text-only replacement or [safe-file-batch-organizer](../safe-file-batch-organizer/SKILL.md) for renaming, moving, and extraction. Keep this original skill for mixed batch-operation planning; its bundled helpers cover bounded UTF-8 replacements and validated same-filesystem file moves.
+For text-only replacement, route to `safe-batch-text-replacement`. For renaming, moving, and extraction, route to `safe-file-batch-organizer` when available. Keep this skill for mixed batch-operation planning. Its bundled helpers cover bounded UTF-8 replacements and validated same-filesystem file moves.
 
 ## Workflow
 

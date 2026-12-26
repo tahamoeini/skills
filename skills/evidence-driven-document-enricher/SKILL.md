@@ -41,7 +41,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use [research-to-document-enricher](../research-to-document-enricher/SKILL.md) for a full discovery-to-revision lifecycle. For source discovery or appraisal as a distinct task, use [research-resource-discovery](../research-resource-discovery/SKILL.md) or [evidence-synthesis-and-appraisal](../evidence-synthesis-and-appraisal/SKILL.md).
+For a full discovery-to-revision lifecycle, route to `research-to-document-enricher`. For source discovery or appraisal as a distinct task, route to `research-resource-discovery` or `evidence-synthesis-and-appraisal` when those packages are available.
 
 ## Workflow
 

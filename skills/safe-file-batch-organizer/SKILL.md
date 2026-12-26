@@ -76,6 +76,8 @@ Use file_plan.py to preview and plan_apply.py for explicitly authorized staged m
 
 Plan format:
 
+See [move-plan.example.json](examples/move-plan.example.json) for a minimal relative-path input.
+
 ```json
 {"moves":[{"src":"incoming/report.txt","dst":"archive/2026/report.txt"}]}
 ```

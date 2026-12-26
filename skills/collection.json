@@ -575,7 +575,8 @@
         "Agent Skills",
         "project skill manifest"
       ],
-      "aliases": []
+      "aliases": [],
+      "network_access": "optional"
     },
     "reference-record-verifier": {
       "category": "Research and evidence",
@@ -660,7 +661,8 @@
         "Europe PMC",
         "web search"
       ],
-      "aliases": []
+      "aliases": [],
+      "network_access": "optional"
     },
     "research-to-document-enricher": {
       "category": "Research and evidence",

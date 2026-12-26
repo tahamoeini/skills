@@ -21,7 +21,7 @@ Support Persian-language academic framing, drafting and editing while preserving
 5. Draft results and discussion separately where appropriate; connect claims to evidence and include limitations, alternative explanations and scope.
 6. Maintain a term list for Persian and English terminology. Check citation/reference consistency with the appropriate repository skill.
 7. Review Persian academic register and document conventions without claiming that stylistic polish validates the research.
-8. Deliver a section outline or revised text with a claim/evidence ledger and unresolved issues.
+8. Deliver a section outline or revised text with a claim/evidence ledger and unresolved issues. Use the [academic preflight](templates/academic-preflight.md) when planning a full document or checking institutional requirements.
 
 ## Quality checks
 Every major claim has supplied or verified support; research questions align with constructs and method; limitations remain visible; citations are not invented; terminology stays consistent.

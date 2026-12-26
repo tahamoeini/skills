@@ -41,7 +41,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use [workflow-failure-analysis](../workflow-failure-analysis/SKILL.md) when reconstructing a broken process and evaluating recovery options.
+For reconstructing a broken process and evaluating recovery options, route to `workflow-failure-analysis` when available.
 
 ## Workflow
 
@@ -122,6 +122,7 @@ Input: a customer returns an online purchase. Output: an actor map, normal refun
 - [Quality gates](references/quality-gates.md) when reviewing a final deliverable.
 - [Intake template](templates/intake.md) when several inputs or constraints need tracking.
 - [Deliverable template](templates/deliverable.md) when a reusable handoff is needed.
+- [Diagram patterns](references/diagram-patterns.md) when a Mermaid example helps choose a representation.
 - [Evaluation cases](evals/test-cases.md)
 
 Read supporting resources only when they are relevant to the current task. Keep the main workflow focused and use the templates as starting points, not mandatory forms.

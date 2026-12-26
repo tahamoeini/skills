@@ -43,7 +43,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use [document-revision-integrity-manager](../document-revision-integrity-manager/SKILL.md) when editing and auditing a long document end to end. The bundled `compare_text.py` helper compares extracted UTF-8 text/Markdown; it does not parse DOCX/PDF or compare layout. Use format-aware extraction/rendering for those formats and disclose conversion limits.
+For end-to-end editing and auditing of a long document, route to `document-revision-integrity-manager` when available. The bundled `compare_text.py` helper compares extracted UTF-8 text/Markdown; it does not parse DOCX/PDF or compare layout. Use format-aware extraction/rendering for those formats and disclose conversion limits.
 
 ## Workflow
 

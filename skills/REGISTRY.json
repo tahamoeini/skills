@@ -2128,7 +2128,7 @@
       "negative_triggers": [
         "Turn this solved repeatable process into a reusable skill."
       ],
-      "network_access": "none",
+      "network_access": "optional",
       "optional_tools": [
         "Git",
         "GitHub",

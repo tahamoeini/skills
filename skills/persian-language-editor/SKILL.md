@@ -26,4 +26,4 @@ Edit Persian-language text at the requested level: proofreading, line editing, r
 Do not invent facts or correct a disputed claim without evidence. Preserve uncertainty, numbers, names and citations. Tajik Persian commonly uses Cyrillic; request or retain the supplied script rather than applying Persian-script normalization.
 
 ## Evaluation
-See evals/test-cases.md. Shared linguistic guidance is in the repository-level docs/PERSIAN-LANGUAGE-GUIDE.md.
+See evals/test-cases.md and the bundled [Persian language guide](references/persian-language-guide.md) when variety, orthography, register or mixed-script choices need a shared reference.

@@ -42,7 +42,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use [ai-model-evaluation-troubleshooter](../ai-model-evaluation-troubleshooter/SKILL.md) when model selection is coupled with runtime or quality fault diagnosis.
+For model selection coupled with runtime or quality fault diagnosis, route to `ai-model-evaluation-troubleshooter` when that package is available.
 
 ## Workflow
 
