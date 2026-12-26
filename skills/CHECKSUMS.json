@@ -273,9 +273,9 @@
       "templates/product-decision-record.md": "c8a09289a7aa2c7f74a0b4b6a1089f2c050210504467da815c84334cd899f38c"
     },
     "project-skill-orchestrator": {
-      "SKILL.md": "63033ab05573fe210ca2c25a4b0657c4aacc2cb65a1d4f370cc6f59e7723fa3a",
-      "evals/test-cases.md": "5928b726f78f308d5cb48e01a096a82bc0a03e7b25c68e6764f4fea461d3f339",
-      "templates/output.md": "69f7c12c0e921c6deb5e749c6059b23e0f04cb98cb14bf8951463de359acabcf"
+      "SKILL.md": "a124c73804eb0b9ab68fe535362e23c697702dc910dcd7f40feaefbc40b84f6e",
+      "evals/test-cases.md": "f1ca61572e18c4d5f78a10885a92e69ea761ca1fa1489a9362ee039d584e6efa",
+      "templates/output.md": "57846ab1669179f48a6e5d210a4b08b79a1fe94304dffedefbb2789f80e6263a"
     },
     "reference-record-verifier": {
       "SKILL.md": "214f57dc48199555397ee2627d48cd6090b5e4a187a5d372f1581da9b7db616d",

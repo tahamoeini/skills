@@ -2106,6 +2106,28 @@
       "title": "Neighboring task"
     },
     {
+      "expected_behavior": "Verify the stated host behavior, install only the selected packages, read their instructions directly if available, and apply them in the current context. Report installation, host discovery, loading and use as separate statuses; do not claim automatic activation.",
+      "expected_skills": [
+        "project-skill-orchestrator"
+      ],
+      "id": "project-skill-orchestrator:6",
+      "prompt": "Install the two selected skills in this project. This host only discovers skills when a new session starts; use them for the task now if you can.",
+      "should_activate": true,
+      "skill": "project-skill-orchestrator",
+      "title": "Install does not imply current-session activation"
+    },
+    {
+      "expected_behavior": "Inspect the existing package and provenance when available, use it if accessible, and skip fetching or installing a duplicate. Report if its instructions cannot be loaded in the current host.",
+      "expected_skills": [
+        "project-skill-orchestrator"
+      ],
+      "id": "project-skill-orchestrator:7",
+      "prompt": "Use the installed project skill `api-integration-contract-reviewer` to review this API proposal. Do not update the skill.",
+      "should_activate": true,
+      "skill": "project-skill-orchestrator",
+      "title": "Exact skill already installed"
+    },
+    {
       "expected_behavior": "Compares DOI, title, contributor, and version at authoritative records. Reports field evidence and leaves ambiguous changes unresolved.",
       "expected_skills": [
         "reference-record-verifier"

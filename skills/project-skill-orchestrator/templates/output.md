@@ -1,17 +1,29 @@
 # Handoff template
 
-## Scope, inputs and assumptions
+## Use case and verified host context
 
-## Deliverables
+- User outcome:
+- Deliverable:
+- Host and confirmed loading/invocation capabilities:
+- Constraints and assumptions:
 
-For a successful operation, report:
+## Skill routing and execution
 
-- Selected package names and the task stage each supports.
-- Project-relative install paths and version/license information.
-- Source repository and resolved ref/commit.
-- Whether the guidance was applied in this run or only installed.
-- Any conflicts, unverified dependencies, or host reload limitations.
+| Stage | Skill ID | Why needed | Availability/version | Loaded or manually read | Applied and evidence |
+|---|---|---|---|---|---|
+| | | | | | |
 
-## Evidence, open decisions and limitations
+## Acquisition and installation status
 
-## Verification status
+For each selected skill, distinguish source verified, acquired, integrity checked, installed, host-visible, loaded, applied and outcome verified. Record `unknown`, `blocked` or `not applicable` where evidence is missing.
+
+| Skill ID | Project path | Version/license | Source and commit | Status and evidence |
+|---|---|---|---|---|
+| | | | | |
+
+## Deliverables, open decisions and limits
+
+- Final deliverable:
+- Verification evidence:
+- Conflicts, unverified dependencies or host reload limits:
+- Next action:

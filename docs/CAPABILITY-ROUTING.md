@@ -2,6 +2,7 @@
 
 | Task | Start with | Add only when needed | Boundary |
 |---|---|---|---|
+| Find, install and coordinate task skills | project-skill-orchestrator | verified-artifact-acquisition, agent-state-and-handoff-manager, artifact-acceptance-auditor | Verify host loading; registry relationships do not invoke skills at runtime. |
 | Long-running project | agent-state-and-handoff-manager | requirements, evidence, relevant domain skill, artifact acceptance | Do not activate state files for a one-step task. |
 | Independent deliverable acceptance | artifact-acceptance-auditor | artifact-specific skill/profile | Unverified mandatory criteria block a pass. |
 | Model install or transfer | verified-artifact-acquisition | benchmark selector, requirements, troubleshooter | Download, install and runtime are separate statuses. |

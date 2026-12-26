@@ -30,3 +30,7 @@ Static, schema, catalog and unit checks support repository consistency and deter
 ## Release status
 
 The candidate is prepared but not release-ready. Cross-platform CI, candidate dependency audit, full-history secret scan, independent Persian review and maintainer approval remain outstanding. No tag or public release was created.
+
+## Follow-up: project-skill-orchestrator v0.1.5
+
+The existing orchestrator package was refined after the full 45-test and 4-smoke-check run above. The skill-creator validator passed, catalog generation and `python scripts/build_catalog.py --check` passed, and `python scripts/validate_collection.py` inspected 54 skills. The full unit and smoke suites, candidate archives and cross-platform jobs have not been rerun for this follow-up; the corresponding release checklist items remain open. The new orchestration cases are designed expectations, not measured host behavior.

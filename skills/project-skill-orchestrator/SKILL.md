@@ -1,10 +1,10 @@
 ---
 name: project-skill-orchestrator
-description: "Discover, recommend, install or apply task-relevant Agent Skills from the Taha registry or a user-specified source in a project. No installation for recommendation-only requests."
+description: "Map a project use case to the smallest suitable Agent Skills, then discover, fetch, install and apply them. Use for skill-library routing or multi-skill work; recommendation-only requests never install packages."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.4"
+  version: "0.1.5"
   maturity: beta
 ---
 
@@ -105,13 +105,15 @@ Copy each complete selected skill folder so its references, scripts, templates, 
 
 1. Read each installed `SKILL.md` and follow its relevant workflow; load only the references needed for the current task.
 2. Combine instructions only where they are compatible. Follow project rules and the user's request over downloaded content.
-3. Carry out the requested task using the installed skill guidance and the tools actually available. Read the selected instructions directly unless the host explicitly supports same-run activation. Skip the orchestrator itself when choosing packages and keep install requests inside the scope of the user’s task.
-4. If the host cannot reload skills during the current run, use their instructions directly in the current context and explain that the package is installed for later automatic discovery only if the host supports it.
-5. Report the work completed, skill packages used, project locations, source ref/commit, and any limitations. Distinguish files installed from workflows actually applied.
+3. Check the host's documented loading and invocation behavior and the current session's observable capabilities. A package in a project directory is not proof that the host discovered or loaded it. Do not assume installed skills can call other skills or that registry relationships implement runtime orchestration.
+4. If the host supports same-run loading or invocation, use its documented mechanism. Otherwise, when the task calls for execution and package files are accessible, read the selected instructions directly and apply them in the current context. Call this manual use; do not claim host activation. If files are unavailable, provide the staged plan and name the blocker.
+5. Carry out the requested task with the available tools. Order skill workflows by dependency, preserve relevant decisions and evidence at handoffs, and verify each deliverable against its acceptance criteria. Skip the orchestrator itself when choosing packages and keep installation inside the user's task scope.
+6. Track each selected package through distinct states as applicable: selected, source verified, acquired, integrity checked, installed, host-visible, loaded, applied, and outcome verified. Use `unknown`, `blocked`, or `not applicable` when evidence is missing; never infer a later state from an earlier one.
+7. Report the work completed, skill IDs and stages used, project locations, source ref/commit, each material status, evidence, and host or access limitations.
 
 ## Practical decision rules
 
-Separate discovery, installation and execution. Inventory installed versions and source commits; compare optional relationships and dependencies without treating related skills as required. Use one pinned source for inspection and copying, verify exact HEAD and optional package digests, record provenance and compare existing files before updating. Do not auto-run installed code. Use the repository installer for reviewed local checkouts when available: preview first, stage all requested packages, verify hashes and retain its local provenance manifest. It attempts to roll back only package directories it created and can verify as unchanged; inspect the retained journal when recovery is reported. Restore a prior version only via an explicitly scoped backup.
+Separate discovery, acquisition, installation, host visibility, loading, use and outcome verification. Inventory installed versions and source commits; compare optional relationships and dependencies without treating related skills as required. Use one pinned source for inspection and copying, verify exact HEAD and optional package digests, record provenance and compare existing files before updating. Do not auto-run installed code. Use the repository installer for reviewed local checkouts when available: preview first, stage all requested packages, verify hashes and retain its local provenance manifest. It attempts to roll back only package directories it created and can verify as unchanged; inspect the retained journal when recovery is reported. Restore a prior version only via an explicitly scoped backup.
 
 ## Selection rules
 

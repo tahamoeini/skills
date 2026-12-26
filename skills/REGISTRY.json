@@ -2117,7 +2117,7 @@
       "aliases": [],
       "category": "AI and workflows",
       "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "description": "Discover, recommend, install or apply task-relevant Agent Skills from the Taha registry or a user-specified source in a project. No installation for recommendation-only requests.",
+      "description": "Map a project use case to the smallest suitable Agent Skills, then discover, fetch, install and apply them. Use for skill-library routing or multi-skill work; recommendation-only requests never install packages.",
       "eval_score": null,
       "host_requirements": [
         "Agent Skills-compatible host or manual use"
@@ -2132,7 +2132,8 @@
       "optional_tools": [
         "Git",
         "GitHub",
-        "Agent Skills"
+        "Agent Skills",
+        "project skill manifest"
       ],
       "related_skills": [
         "agent-state-and-handoff-manager",
@@ -2142,21 +2143,28 @@
       "skill_id": "project-skill-orchestrator",
       "synonyms": [
         "find project skills",
-        "select and apply skills"
+        "select and apply skills",
+        "skill workflow orchestration",
+        "find install and use skills",
+        "انتخاب و استفاده از مهارت"
       ],
       "tags": [
         "skill discovery",
         "skill installation",
+        "skill orchestration",
+        "use-case routing",
         "workflow routing",
         "پیدا کردن مهارت",
-        "نصب مهارت"
+        "نصب مهارت",
+        "هماهنگی مهارت‌ها"
       ],
       "tool_terms": [
         "Git",
         "GitHub",
-        "Agent Skills"
+        "Agent Skills",
+        "project skill manifest"
       ],
-      "version": "0.1.4"
+      "version": "0.1.5"
     },
     {
       "aliases": [],

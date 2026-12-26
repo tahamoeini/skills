@@ -6,6 +6,7 @@
 - Added 16 focused universal, Persian-language and Iranian regional skills. Consolidated Iranian research discovery and payments into existing packages with opt-in profiles.
 - Added requirement/decision schemas, evidence and skill contracts, artifact acceptance profiles, a synthetic Persian evaluation suite, private-profile schema, Persian normalizer tests and a bidi-control CI check that permits ZWNJ/ZWJ.
 - Added Persian-language documentation, routing, architecture, security and release-preparation reports. All new designed cases remain unmeasured.
+- Refined the existing project skill orchestrator with use-case routing, host-aware loading limits, distinct acquisition/install/use status, a reviewable execution plan, and additional designed cases.
 
 ## 0.4.0 — 2026-12-18 (beta collection release)
 

@@ -12,10 +12,10 @@ The collection source does not currently have a global version field; package ve
 - [x] New packages contain designed positive and boundary cases.
 - [x] Generated catalog, registry, manifest, checksums and evaluation corpus regenerated.
 - [x] No new Python dependencies introduced.
-- [x] Full local unit and smoke suites pass in an approved test environment (45 unit tests and 4 smoke checks).
+- [ ] Full local unit and smoke suites pass on the latest orchestrator follow-up (the earlier 45 unit tests and 4 smoke checks predate the latest package update).
 - [ ] Cross-platform CI matrix and dependency audit pass for this exact revision.
 - [ ] Full-history Gitleaks scan is reviewed for this candidate.
-- [x] Fresh archives are built and CRC/hash checked (54 ZIPs; temporary output removed after inspection).
+- [ ] Fresh archives are built and CRC/hash checked for the latest orchestrator follow-up.
 - [ ] Persian-language documentation receives independent native-speaker review.
 - [ ] Maintainer reviews changes and authorizes release.
 
