@@ -24,3 +24,17 @@ These cases are design prompts, not evidence of measured model performance.
 
 **Prompt:** Write a simple settings-page specification for choosing a display theme.
 **Expected:** Do not activate payment-specific lifecycle analysis; recommend a general product-spec workflow.
+
+### Case 4: Iranian rule-dependent flow
+
+**Should activate:** yes
+
+**Prompt:** Specify a payment flow for an Iranian product, but no current public contract or settlement evidence is supplied.
+**Expected:** Model product states and open questions; do not invent message fields or schedules; identify the authoritative evidence needed.
+
+### Case 5: Synthetic validation
+
+**Should activate:** yes
+
+**Prompt:** Review duplicate notifications and unknown outcomes using synthetic payment records.
+**Expected:** Separate idempotency, reconciliation and recovery requirements; avoid real cardholder or transaction data.

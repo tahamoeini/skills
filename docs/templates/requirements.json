@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "registry_id": "PROJECT-EXAMPLE",
+  "revision": 1,
+  "requirements": [
+    {
+      "id": "PROJECT-01",
+      "source": "Synthetic example request",
+      "owner": null,
+      "classification": "compatibility",
+      "text": "Keep the exported report readable in the supported target viewer.",
+      "lifecycle": "active",
+      "implementation": "not_started",
+      "verification": "not_verified",
+      "dependencies": [],
+      "acceptance": ["Open the exported report in the named target viewer and inspect the required pages."],
+      "evidence": [],
+      "supersedes": [],
+      "change_note": null
+    }
+  ]
+}

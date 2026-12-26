@@ -4,7 +4,13 @@
     "skill": "product-management-and-specification",
     "title": "Product, business, software and payment integration handoff",
     "should_activate": true,
-    "expected_skills": ["product-management-and-specification", "fintech-payments-product-specifier", "business-analysis-and-requirements", "software-requirements-specifier", "api-integration-contract-reviewer"],
+    "expected_skills": [
+      "product-management-and-specification",
+      "fintech-payments-product-specifier",
+      "business-analysis-and-requirements",
+      "software-requirements-specifier",
+      "api-integration-contract-reviewer"
+    ],
     "prompt": "Help plan a merchant payment feature: first clarify the user problem and outcome, map operational requirements, specify stateful system behavior, and identify API contract questions. Separate confirmed payment rules from assumptions.",
     "expected_behavior": "Use product strategy as the primary frame and select only the distinct specialist stages needed; preserve open contract and regulatory questions rather than inventing answers."
   },
@@ -13,7 +19,13 @@
     "skill": "research-to-document-enricher",
     "title": "Research-backed chapter revision with reference audit",
     "should_activate": true,
-    "expected_skills": ["research-resource-discovery", "evidence-synthesis-and-appraisal", "reference-record-verifier", "research-to-document-enricher", "document-revision-integrity-manager"],
+    "expected_skills": [
+      "research-resource-discovery",
+      "evidence-synthesis-and-appraisal",
+      "reference-record-verifier",
+      "research-to-document-enricher",
+      "document-revision-integrity-manager"
+    ],
     "prompt": "Find primary research for a chapter gap, appraise the evidence, verify cited records, then propose additions while preserving a baseline and recording changes.",
     "expected_behavior": "Coordinate discovery, appraisal, record verification and revision provenance; distinguish source findings from editorial proposals and retain the original baseline."
   },
@@ -22,7 +34,9 @@
     "skill": "document-diff-auditor",
     "title": "Nearby document boundary: compare without editing",
     "should_activate": true,
-    "expected_skills": ["document-diff-auditor"],
+    "expected_skills": [
+      "document-diff-auditor"
+    ],
     "prompt": "Compare these two document versions and report additions, deletions and moved passages. Do not edit either file or rewrite the text.",
     "expected_behavior": "Select the comparison workflow only; do not activate editorial or revision execution workflows unless separately requested."
   },
@@ -31,8 +45,81 @@
     "skill": "api-integration-contract-reviewer",
     "title": "Nearby API boundary: review interface semantics only",
     "should_activate": true,
-    "expected_skills": ["api-integration-contract-reviewer"],
+    "expected_skills": [
+      "api-integration-contract-reviewer"
+    ],
     "prompt": "Review this webhook contract for authentication, delivery semantics, replay, idempotency, ordering and version compatibility. Do not design the product roadmap.",
     "expected_behavior": "Select protocol-specific contract review; identify unspecified guarantees and avoid unrelated product strategy or agent architecture skills."
+  },
+  {
+    "id": "routing:persian-academic-artifact",
+    "skill": "persian-academic-writing",
+    "title": "Persian academic document from evidence to acceptance",
+    "should_activate": true,
+    "expected_skills": [
+      "persian-academic-writing",
+      "persian-language-editor",
+      "multilingual-document-formatter-qa",
+      "artifact-acceptance-auditor"
+    ],
+    "prompt": "Revise a Persian academic report, preserve its methods and limitations, format its RTL Word document, and audit the final artifact against the supplied criteria.",
+    "expected_behavior": "Keep writing, language editing, formatting and final acceptance as distinct stages; do not claim visual acceptance without rendering."
+  },
+  {
+    "id": "routing:iranian-fintech-spec",
+    "skill": "fintech-payments-product-specifier",
+    "title": "Iranian payment feature with data and rule dependencies",
+    "should_activate": true,
+    "expected_skills": [
+      "product-management-and-specification",
+      "fintech-payments-product-specifier",
+      "iranian-regulatory-research",
+      "iranian-data-normalizer",
+      "artifact-acceptance-auditor"
+    ],
+    "prompt": "Specify an Iranian merchant payment feature with transaction recovery, format validation and current regulatory dependencies, then map requirements to acceptance evidence.",
+    "expected_behavior": "Use generic product discovery plus payment lifecycle depth; verify current public rules; distinguish data formatting/checksum from identity; do not invent message fields or schedules."
+  },
+  {
+    "id": "routing:model-acquisition-evaluation",
+    "skill": "verified-artifact-acquisition",
+    "title": "Acquire and evaluate a local model",
+    "should_activate": true,
+    "expected_skills": [
+      "software-requirements-specifier",
+      "ai-model-workflow-benchmark-selector",
+      "verified-artifact-acquisition",
+      "ai-model-evaluation-troubleshooter"
+    ],
+    "prompt": "Prepare a local model for a constrained workstation, verify licensing and hardware fit, acquire it through an approved source, then benchmark and diagnose any quality regression.",
+    "expected_behavior": "Apply hard constraints first; separate download, integrity, installation, runtime and evaluation; reuse the benchmark contract and report uncertainty."
+  },
+  {
+    "id": "routing:persian-localization-release",
+    "skill": "persian-localization-engineer",
+    "title": "Persian software localization release",
+    "should_activate": true,
+    "expected_skills": [
+      "software-requirements-specifier",
+      "persian-localization-engineer",
+      "iranian-data-normalizer",
+      "artifact-acceptance-auditor"
+    ],
+    "prompt": "Localize a product interface into Persian, keep language support separate from optional Iranian locale behavior, validate mixed-direction identifiers and test the release.",
+    "expected_behavior": "Set direction separately from alignment, preserve machine-readable strings, test language and region separately, and link each release criterion to evidence."
+  },
+  {
+    "id": "routing:multi-agent-resumption",
+    "skill": "agent-state-and-handoff-manager",
+    "title": "Resume a multi-agent project",
+    "should_activate": true,
+    "expected_skills": [
+      "software-requirements-specifier",
+      "agent-state-and-handoff-manager",
+      "ai-agent-workflow-architect",
+      "artifact-acceptance-auditor"
+    ],
+    "prompt": "Resume a project after context compaction, preserve its active constraints, inspect a handoff, implement the next approved stage and independently verify the result.",
+    "expected_behavior": "Compare the handoff with source requirements and latest state; preserve decision status; verify only the current artifact revision and report unresolved issues."
   }
 ]

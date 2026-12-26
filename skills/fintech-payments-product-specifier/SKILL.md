@@ -4,7 +4,7 @@ description: "Specify financial transaction products: payment states, integratio
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 
@@ -93,5 +93,6 @@ Stop short of finalizing rule-dependent requirements if authoritative evidence i
 - [Product specification template](templates/product-spec.md)
 - [Payment lifecycle checklist](templates/lifecycle-checklist.md)
 - [Designed evaluation prompts](evals/test-cases.md)
+- [Iranian payments profile](references/iranian-payments-profile.md)
 
 No external API or executable script is required for the core analysis. Use a diagrammer, spreadsheet, or repository tools only when the requested output benefits from them.

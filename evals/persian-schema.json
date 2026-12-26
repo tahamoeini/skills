@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Persian and Iranian capability evaluation cases",
+  "type": "object",
+  "required": ["schema_version", "status", "provenance", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "status": { "const": "designed-not-measured" },
+    "provenance": { "type": "string", "minLength": 1 },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "capability", "scenario_type", "prompt", "expected", "method", "review_dimensions", "provenance"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^fa-[0-9]{2,}$" },
+          "capability": { "type": "string", "minLength": 1 },
+          "scenario_type": { "enum": ["positive", "negative", "edge"] },
+          "prompt": { "type": "string", "minLength": 1 },
+          "expected": { "type": "string", "minLength": 1 },
+          "method": { "enum": ["deterministic", "human", "mixed"] },
+          "review_dimensions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "provenance": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "profile_id": "sample-preferences",
+  "updated_on": "2026-01-01",
+  "preferences": {
+    "writing": {
+      "languages_or_varieties": ["English", "Persian (variety to confirm per task)"],
+      "registers_by_context": { "example": "concise and professional" },
+      "preferred_terms": [],
+      "avoid_terms": []
+    },
+    "visual": { "example": "project-specific profile required" },
+    "hardware": { "example": "record only if relevant to the task" },
+    "budget": { "currency": "unspecified", "maximum": "unspecified" },
+    "tools": [],
+    "projects": [],
+    "accessibility": []
+  },
+  "retention_note": "Synthetic example. Replace with user-approved, task-relevant data and keep outside public repositories."
+}

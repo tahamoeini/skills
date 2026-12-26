@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile_id": "acquisition",
+  "artifact_type": "downloaded package, model, dataset or asset",
+  "mandatory_checks": ["Verify publisher and exact version from an authoritative source.", "Review license against intended use.", "Check trusted digest or signature when available.", "Separate transfer, installation and runtime verification."],
+  "optional_checks": ["Offline bundle, vulnerability scan, storage estimate and reproducible dependency lock."],
+  "required_evidence": ["Acquisition manifest.", "Source and license evidence.", "Digest reference and result or explicit unavailable status.", "Install/runtime test result."],
+  "limitations": ["A computed hash does not authenticate origin.", "A license name alone may omit terms or exceptions."],
+  "fail_conditions": ["Source identity is uncertain for a high-risk artifact.", "License is incompatible.", "Trusted integrity check fails."]
+}

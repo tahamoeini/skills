@@ -154,3 +154,24 @@ These are designed behavioral scenarios, not claims of measured model performanc
 **Prompt:** Appraise these twelve supplied studies for bias; no new search.
 
 **Expected:** Route to evidence-synthesis-and-appraisal.
+
+### Case 12: Iranian literature discovery
+
+**Should activate:** yes
+
+**Prompt:** Find Persian and English studies about a defined Iranian research question and report which sources are available only as metadata.
+**Expected:** Record exact queries, transliterations, dates and source access; verify bibliographic records and do not infer findings from titles.
+
+### Case 13: Unavailable full text
+
+**Should activate:** yes
+
+**Prompt:** A thesis record is discoverable in an Iranian index but the full text requires access you do not have.
+**Expected:** Report verified metadata and unavailable full text; do not bypass access or claim to have read it.
+
+### Case 14: Nearby non-trigger
+
+**Should activate:** no
+
+**Prompt:** Appraise a supplied set of studies for risk of bias; no new search is needed.
+**Expected:** Route to evidence-synthesis-and-appraisal.

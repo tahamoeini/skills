@@ -4,7 +4,7 @@ description: "Audit and format multilingual documents for script direction, font
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
@@ -53,3 +53,9 @@ Do not invent data, interfaces, tool support, external rules, or results. Treat 
 ## Evaluation
 
 [Designed evaluation prompts](evals/test-cases.md) are not measured results.
+
+## Artifact and platform-specific acceptance
+
+For DOCX, PDF, PPTX, HTML, Markdown or ODT, identify which operations the available tool actually supports. Inspect semantic structure and preserved content, then render through the target application when possible. Keep structural findings and visual findings in separate evidence columns.
+
+For Google Docs, verify current official API and connector capabilities before editing. Record document ID/revision, request scope, fields changed, and a saved-document readback. Check direction, alignment, named styles, page breaks, headings, tables, text runs and hyperlinks. Do not infer support from an API field name or a successful write call. If readback or rendering is unavailable, mark that criterion unverified. Use references/google-docs-profile.md.

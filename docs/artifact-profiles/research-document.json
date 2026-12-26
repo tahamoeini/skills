@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile_id": "research-document",
+  "artifact_type": "research paper, report or specification",
+  "mandatory_checks": ["Trace material claims to sources or supplied evidence.", "Verify reference identity and citation consistency.", "Check research question, method, results and claims for alignment.", "Preserve limitations and uncertainty."],
+  "optional_checks": ["Journal/institution formatting, reproducibility artifacts and independent specialist review."],
+  "required_evidence": ["Source ledger and retrieval dates.", "Citation/reference audit.", "Methodological review scope and unresolved questions."],
+  "limitations": ["Bibliographic verification does not validate findings.", "Editorial review is not peer review or legal approval."],
+  "fail_conditions": ["Material citations are fabricated or unsupported.", "Findings exceed the evidence.", "Mandatory methodological evidence is missing."]
+}

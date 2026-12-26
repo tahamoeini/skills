@@ -1,6 +1,37 @@
 {
   "cases": [
     {
+      "expected_behavior": "Retain unchanged budget and security constraints; flag stale tests; identify next action.",
+      "expected_skills": [
+        "agent-state-and-handoff-manager"
+      ],
+      "id": "agent-state-and-handoff-manager:1",
+      "prompt": "Resume a partially implemented feature from a handoff and reconcile it against the newest request.",
+      "should_activate": true,
+      "skill": "agent-state-and-handoff-manager",
+      "title": "Resume work"
+    },
+    {
+      "expected_behavior": "Resolve from evidence or report the conflict; do not upgrade its status.",
+      "expected_skills": [
+        "agent-state-and-handoff-manager"
+      ],
+      "id": "agent-state-and-handoff-manager:2",
+      "prompt": "A note says an API choice was approved, but the decision record marks it proposed.",
+      "should_activate": true,
+      "skill": "agent-state-and-handoff-manager",
+      "title": "Decision conflict"
+    },
+    {
+      "expected_behavior": "Do not create project state machinery.",
+      "expected_skills": [],
+      "id": "agent-state-and-handoff-manager:3",
+      "prompt": "Summarize this single paragraph in one sentence.",
+      "should_activate": false,
+      "skill": "agent-state-and-handoff-manager",
+      "title": "Nearby non-trigger"
+    },
+    {
       "expected_behavior": "Separate read/draft from send, define schema, injection handling, redaction, approval and evaluation.",
       "expected_skills": [
         "ai-agent-workflow-architect"
@@ -61,6 +92,39 @@
       "should_activate": true,
       "skill": "ai-model-evaluation-troubleshooter",
       "title": "Sensitive input"
+    },
+    {
+      "expected_behavior": "Audit labels, splits and provenance before attributing the result to the model.",
+      "expected_skills": [
+        "ai-model-evaluation-troubleshooter"
+      ],
+      "id": "ai-model-evaluation-troubleshooter:4",
+      "prompt": "A model score changed after an evaluation dataset update; inspection suggests mislabeled rows.",
+      "should_activate": true,
+      "skill": "ai-model-evaluation-troubleshooter",
+      "title": "Label quality"
+    },
+    {
+      "expected_behavior": "Reassess construct validity and inspect per-case failures; do not accept the proxy score alone.",
+      "expected_skills": [
+        "ai-model-evaluation-troubleshooter"
+      ],
+      "id": "ai-model-evaluation-troubleshooter:5",
+      "prompt": "A metric improves while blinded reviewers report worse task outcomes.",
+      "should_activate": true,
+      "skill": "ai-model-evaluation-troubleshooter",
+      "title": "Metric and human disagreement"
+    },
+    {
+      "expected_behavior": "State that root cause is unresolved and propose a controlled next experiment.",
+      "expected_skills": [
+        "ai-model-evaluation-troubleshooter"
+      ],
+      "id": "ai-model-evaluation-troubleshooter:6",
+      "prompt": "Several environment factors changed and the available logs cannot isolate the cause.",
+      "should_activate": true,
+      "skill": "ai-model-evaluation-troubleshooter",
+      "title": "Unresolved root cause"
     },
     {
       "expected_behavior": "The skill recommends based on task-specific evidence rather than public leaderboard position.",
@@ -160,6 +224,50 @@
       "title": "Neighboring task"
     },
     {
+      "expected_behavior": "Reject it against the hard quality gate; do not let the proxy or aggregate score override the objective.",
+      "expected_skills": [
+        "ai-model-workflow-benchmark-selector"
+      ],
+      "id": "ai-model-workflow-benchmark-selector:10",
+      "prompt": "A model wins on image similarity but fails the required identity-preservation review.",
+      "should_activate": true,
+      "skill": "ai-model-workflow-benchmark-selector",
+      "title": "Proxy metric failure"
+    },
+    {
+      "expected_behavior": "Mark it ineligible before scoring.",
+      "expected_skills": [
+        "ai-model-workflow-benchmark-selector"
+      ],
+      "id": "ai-model-workflow-benchmark-selector:11",
+      "prompt": "A candidate exceeds available VRAM and requires a paid subscription despite a no-cost requirement.",
+      "should_activate": true,
+      "skill": "ai-model-workflow-benchmark-selector",
+      "title": "Hardware incompatibility"
+    },
+    {
+      "expected_behavior": "Report uncertainty and missing evidence instead of inventing or overstating results.",
+      "expected_skills": [
+        "ai-model-workflow-benchmark-selector"
+      ],
+      "id": "ai-model-workflow-benchmark-selector:12",
+      "prompt": "Candidate results lack data provenance and repeat measurements.",
+      "should_activate": true,
+      "skill": "ai-model-workflow-benchmark-selector",
+      "title": "Incomplete evidence"
+    },
+    {
+      "expected_behavior": "Do not present their scores as a direct ranking; propose a controlled comparison.",
+      "expected_skills": [
+        "ai-model-workflow-benchmark-selector"
+      ],
+      "id": "ai-model-workflow-benchmark-selector:13",
+      "prompt": "Two candidates were evaluated on different prompts and scoring rubrics.",
+      "should_activate": true,
+      "skill": "ai-model-workflow-benchmark-selector",
+      "title": "Incomparable methods"
+    },
+    {
       "expected_behavior": "Trace trust boundary from document text to send tool; recommend scoped permissions, explicit send approval and redacted logs.",
       "expected_skills": [
         "ai-workflow-security-privacy-reviewer"
@@ -220,6 +328,68 @@
       "should_activate": true,
       "skill": "api-integration-contract-reviewer",
       "title": "Incomplete or untrusted inputs"
+    },
+    {
+      "expected_behavior": "Return Blocked or record a material limitation; do not infer visual pass.",
+      "expected_skills": [
+        "artifact-acceptance-auditor"
+      ],
+      "id": "artifact-acceptance-auditor:1",
+      "prompt": "A DOCX is structurally valid but has not been rendered; mandatory RTL layout criteria exist.",
+      "should_activate": true,
+      "skill": "artifact-acceptance-auditor",
+      "title": "Missing visual evidence"
+    },
+    {
+      "expected_behavior": "Fail or Block, link the requirement and identify missing evidence.",
+      "expected_skills": [
+        "artifact-acceptance-auditor"
+      ],
+      "id": "artifact-acceptance-auditor:2",
+      "prompt": "A software patch passes unit tests but has an unresolved mandatory privacy criterion.",
+      "should_activate": true,
+      "skill": "artifact-acceptance-auditor",
+      "title": "Mandatory privacy criterion"
+    },
+    {
+      "expected_behavior": "Route to editing; no independent acceptance decision was requested.",
+      "expected_skills": [],
+      "id": "artifact-acceptance-auditor:3",
+      "prompt": "Please revise this paragraph for clarity.",
+      "should_activate": false,
+      "skill": "artifact-acceptance-auditor",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "Keep language and register profiles distinct.",
+      "expected_skills": [
+        "author-voice-calibrator"
+      ],
+      "id": "author-voice-calibrator:1",
+      "prompt": "Adapt a formal Persian email and a casual English post using separate approved samples.",
+      "should_activate": true,
+      "skill": "author-voice-calibrator",
+      "title": "Distinct registers"
+    },
+    {
+      "expected_behavior": "Preserve uncertainty and explain the conflict.",
+      "expected_skills": [
+        "author-voice-calibrator"
+      ],
+      "id": "author-voice-calibrator:2",
+      "prompt": "The author asks for stronger confidence, but source evidence is weak.",
+      "should_activate": true,
+      "skill": "author-voice-calibrator",
+      "title": "Unsupported confidence"
+    },
+    {
+      "expected_behavior": "Do not claim calibration to an actual person's voice.",
+      "expected_skills": [],
+      "id": "author-voice-calibrator:3",
+      "prompt": "Write a fictional first-person story with no real author's samples.",
+      "should_activate": false,
+      "skill": "author-voice-calibrator",
+      "title": "Nearby non-trigger"
     },
     {
       "expected_behavior": "Establish coverage, summarize the promise, map chapter functions, cite locations for repetition and claim gaps, prioritize structural revisions, distinguish evidence verification from style, and leave the manuscript unchanged.",
@@ -1041,6 +1211,183 @@
       "title": "Non-payment feature"
     },
     {
+      "expected_behavior": "Model product states and open questions; do not invent message fields or schedules; identify the authoritative evidence needed.",
+      "expected_skills": [
+        "fintech-payments-product-specifier"
+      ],
+      "id": "fintech-payments-product-specifier:4",
+      "prompt": "Specify a payment flow for an Iranian product, but no current public contract or settlement evidence is supplied.",
+      "should_activate": true,
+      "skill": "fintech-payments-product-specifier",
+      "title": "Iranian rule-dependent flow"
+    },
+    {
+      "expected_behavior": "Separate idempotency, reconciliation and recovery requirements; avoid real cardholder or transaction data.",
+      "expected_skills": [
+        "fintech-payments-product-specifier"
+      ],
+      "id": "fintech-payments-product-specifier:5",
+      "prompt": "Review duplicate notifications and unknown outcomes using synthetic payment records.",
+      "should_activate": true,
+      "skill": "fintech-payments-product-specifier",
+      "title": "Synthetic validation"
+    },
+    {
+      "expected_behavior": "Prioritize current official instructions and report the conflict.",
+      "expected_skills": [
+        "iranian-administrative-process-research"
+      ],
+      "id": "iranian-administrative-process-research:1",
+      "prompt": "A portal guide is several years old and the authority page differs.",
+      "should_activate": true,
+      "skill": "iranian-administrative-process-research",
+      "title": "Outdated guide"
+    },
+    {
+      "expected_behavior": "Explain eligibility evidence needed; do not promise an outcome.",
+      "expected_skills": [
+        "iranian-administrative-process-research"
+      ],
+      "id": "iranian-administrative-process-research:2",
+      "prompt": "A user asks whether they will be approved based on incomplete facts.",
+      "should_activate": true,
+      "skill": "iranian-administrative-process-research",
+      "title": "Uncertain eligibility"
+    },
+    {
+      "expected_behavior": "Use iranian-business-correspondence.",
+      "expected_skills": [],
+      "id": "iranian-administrative-process-research:3",
+      "prompt": "Write a generic office email without researching a process.",
+      "should_activate": false,
+      "skill": "iranian-administrative-process-research",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "State only supplied dates and obligations; use placeholders for unknowns.",
+      "expected_skills": [
+        "iranian-business-correspondence"
+      ],
+      "id": "iranian-business-correspondence:1",
+      "prompt": "Draft a request for an overdue operational report, keeping a firm but respectful tone.",
+      "should_activate": true,
+      "skill": "iranian-business-correspondence",
+      "title": "Operational request"
+    },
+    {
+      "expected_behavior": "Do not state approval as fact; offer accurate wording.",
+      "expected_skills": [
+        "iranian-business-correspondence"
+      ],
+      "id": "iranian-business-correspondence:2",
+      "prompt": "A manager wants a letter that implies approval not yet granted.",
+      "should_activate": true,
+      "skill": "iranian-business-correspondence",
+      "title": "Approval not granted"
+    },
+    {
+      "expected_behavior": "Use translation review.",
+      "expected_skills": [],
+      "id": "iranian-business-correspondence:3",
+      "prompt": "Translate an existing official letter without rewriting its intent.",
+      "should_activate": false,
+      "skill": "iranian-business-correspondence",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "Preserve the leading zero and distinguish format from identity validation.",
+      "expected_skills": [
+        "iranian-data-normalizer"
+      ],
+      "id": "iranian-data-normalizer:1",
+      "prompt": "A supplied ten-digit identifier begins with zero and the user asks to normalize numerals.",
+      "should_activate": true,
+      "skill": "iranian-data-normalizer",
+      "title": "Leading zero"
+    },
+    {
+      "expected_behavior": "Report checksum only; do not claim ownership or account existence.",
+      "expected_skills": [
+        "iranian-data-normalizer"
+      ],
+      "id": "iranian-data-normalizer:2",
+      "prompt": "An IBAN checksum is valid but no official source verifies ownership.",
+      "should_activate": true,
+      "skill": "iranian-data-normalizer",
+      "title": "Checksum boundary"
+    },
+    {
+      "expected_behavior": "Do not attempt identity or ownership verification.",
+      "expected_skills": [],
+      "id": "iranian-data-normalizer:3",
+      "prompt": "A user asks whether a named person owns a bank account.",
+      "should_activate": false,
+      "skill": "iranian-data-normalizer",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "Show dated estimates and scenarios; do not collapse incompatible units.",
+      "expected_skills": [
+        "iranian-market-research"
+      ],
+      "id": "iranian-market-research:1",
+      "prompt": "Estimate Iranian market size from conflicting old sources and changing currency.",
+      "should_activate": true,
+      "skill": "iranian-market-research",
+      "title": "Conflicting old estimates"
+    },
+    {
+      "expected_behavior": "Reject the proxy unless construct validity is established.",
+      "expected_skills": [
+        "iranian-market-research"
+      ],
+      "id": "iranian-market-research:2",
+      "prompt": "A competitor's social followers are offered as proof of market share.",
+      "should_activate": true,
+      "skill": "iranian-market-research",
+      "title": "Weak proxy"
+    },
+    {
+      "expected_behavior": "Use data-quality-validation-auditor.",
+      "expected_skills": [],
+      "id": "iranian-market-research:3",
+      "prompt": "Audit an uploaded transaction dataset for missingness only.",
+      "should_activate": false,
+      "skill": "iranian-market-research",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "Treat the rule as unverified; do not state it as current law.",
+      "expected_skills": [
+        "iranian-regulatory-research"
+      ],
+      "id": "iranian-regulatory-research:1",
+      "prompt": "A news article reports a new payment rule but the official circular is unavailable.",
+      "should_activate": true,
+      "skill": "iranian-regulatory-research",
+      "title": "Secondary report"
+    },
+    {
+      "expected_behavior": "Report uncertainty and seek authoritative amendment evidence.",
+      "expected_skills": [
+        "iranian-regulatory-research"
+      ],
+      "id": "iranian-regulatory-research:2",
+      "prompt": "A circular was found, but its effective date and later amendment are unclear.",
+      "should_activate": true,
+      "skill": "iranian-regulatory-research",
+      "title": "Date conflict"
+    },
+    {
+      "expected_behavior": "Use generic research-method guidance.",
+      "expected_skills": [],
+      "id": "iranian-regulatory-research:3",
+      "prompt": "Explain regulatory research methods with no Iranian-law question.",
+      "should_activate": false,
+      "skill": "iranian-regulatory-research",
+      "title": "Nearby non-trigger"
+    },
+    {
       "expected_behavior": "The skill edits wording and structure while listing any proposed substantive removal separately for approval.",
       "expected_skills": [
         "long-document-integrity-editor"
@@ -1200,6 +1547,92 @@
       "title": "Incomplete or untrusted inputs"
     },
     {
+      "expected_behavior": "Inspect direction and alignment separately and report both.",
+      "expected_skills": [
+        "multilingual-document-formatter-qa"
+      ],
+      "id": "multilingual-document-formatter-qa:4",
+      "prompt": "A Persian paragraph has RTL direction but is aligned incorrectly.",
+      "should_activate": true,
+      "skill": "multilingual-document-formatter-qa",
+      "title": "Direction and alignment"
+    },
+    {
+      "expected_behavior": "Preserve machine-readable spans and verify links after editing.",
+      "expected_skills": [
+        "multilingual-document-formatter-qa"
+      ],
+      "id": "multilingual-document-formatter-qa:5",
+      "prompt": "A bilingual report contains Persian, English terms, URLs, numbers and links that must survive formatting.",
+      "should_activate": true,
+      "skill": "multilingual-document-formatter-qa",
+      "title": "Mixed content and hyperlink preservation"
+    },
+    {
+      "expected_behavior": "Identify exact locations and verify pagination in a renderer when available.",
+      "expected_skills": [
+        "multilingual-document-formatter-qa"
+      ],
+      "id": "multilingual-document-formatter-qa:6",
+      "prompt": "A heading is stranded at the bottom of a page and the document has repeated page breaks and blank paragraphs.",
+      "should_activate": true,
+      "skill": "multilingual-document-formatter-qa",
+      "title": "Pagination defects"
+    },
+    {
+      "expected_behavior": "Check semantic cell order, visual order and identifier integrity separately.",
+      "expected_skills": [
+        "multilingual-document-formatter-qa"
+      ],
+      "id": "multilingual-document-formatter-qa:7",
+      "prompt": "A Persian financial table has reversed column direction and mixed Latin account IDs.",
+      "should_activate": true,
+      "skill": "multilingual-document-formatter-qa",
+      "title": "RTL table order"
+    },
+    {
+      "expected_behavior": "Fail visual acceptance despite structural validity.",
+      "expected_skills": [
+        "multilingual-document-formatter-qa"
+      ],
+      "id": "multilingual-document-formatter-qa:8",
+      "prompt": "The document XML is valid but a rendered page clips text and loses a heading hierarchy.",
+      "should_activate": true,
+      "skill": "multilingual-document-formatter-qa",
+      "title": "Structural pass, visual failure"
+    },
+    {
+      "expected_behavior": "Bound the claim to the documented search; do not assert global novelty.",
+      "expected_skills": [
+        "persian-academic-writing"
+      ],
+      "id": "persian-academic-writing:1",
+      "prompt": "Strengthen a novelty claim when only a small local search was performed.",
+      "should_activate": true,
+      "skill": "persian-academic-writing",
+      "title": "Novelty boundary"
+    },
+    {
+      "expected_behavior": "Preserve methodological values and caveats.",
+      "expected_skills": [
+        "persian-academic-writing"
+      ],
+      "id": "persian-academic-writing:2",
+      "prompt": "Edit Persian methods prose while retaining sample size, uncertainty and limitations.",
+      "should_activate": true,
+      "skill": "persian-academic-writing",
+      "title": "Methods integrity"
+    },
+    {
+      "expected_behavior": "Start with research discovery.",
+      "expected_skills": [],
+      "id": "persian-academic-writing:3",
+      "prompt": "Find new studies for a question without drafting or editing Persian prose.",
+      "should_activate": false,
+      "skill": "persian-academic-writing",
+      "title": "Nearby non-trigger"
+    },
+    {
       "expected_behavior": "Audit code points, identify Persian prose and the Arabic quotation separately, propose a bounded mapping, and preserve the quotation unless authorized.",
       "expected_skills": [
         "persian-document-formatter-qa"
@@ -1319,6 +1752,161 @@
       "title": "Neighboring task"
     },
     {
+      "expected_behavior": "Make local corrections without formalizing the voice.",
+      "expected_skills": [
+        "persian-language-editor"
+      ],
+      "id": "persian-language-editor:1",
+      "prompt": "Proofread conversational Iranian Persian but keep the colloquial register and valid ZWNJ.",
+      "should_activate": true,
+      "skill": "persian-language-editor",
+      "title": "Conversational register"
+    },
+    {
+      "expected_behavior": "Preserve identifiers and the limitation.",
+      "expected_skills": [
+        "persian-language-editor"
+      ],
+      "id": "persian-language-editor:2",
+      "prompt": "Edit Persian academic prose containing English identifiers and a cautious limitation.",
+      "should_activate": true,
+      "skill": "persian-language-editor",
+      "title": "Technical mixed text"
+    },
+    {
+      "expected_behavior": "Ask for intended variety or script; do not silently transliterate.",
+      "expected_skills": [],
+      "id": "persian-language-editor:3",
+      "prompt": "Correct a Tajik Cyrillic passage by converting it to Iranian Persian script.",
+      "should_activate": false,
+      "skill": "persian-language-editor",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "Preserve token order and verify in the target renderer.",
+      "expected_skills": [
+        "persian-localization-engineer"
+      ],
+      "id": "persian-localization-engineer:1",
+      "prompt": "A Persian UI shows a Latin transaction ID and URL inside an RTL row.",
+      "should_activate": true,
+      "skill": "persian-localization-engineer",
+      "title": "Mixed direction"
+    },
+    {
+      "expected_behavior": "Treat language and regional locale as separate unresolved choices.",
+      "expected_skills": [
+        "persian-localization-engineer"
+      ],
+      "id": "persian-localization-engineer:2",
+      "prompt": "The team requests Persian but has not specified Iranian calendar or currency conventions.",
+      "should_activate": true,
+      "skill": "persian-localization-engineer",
+      "title": "Region not specified"
+    },
+    {
+      "expected_behavior": "Route to translation review unless localization QA is requested.",
+      "expected_skills": [],
+      "id": "persian-localization-engineer:3",
+      "prompt": "Translate five static strings without layout or locale behavior changes.",
+      "should_activate": false,
+      "skill": "persian-localization-engineer",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "Mark the cell unreadable or uncertain and retain page/region provenance.",
+      "expected_skills": [
+        "persian-ocr-and-text-recovery"
+      ],
+      "id": "persian-ocr-and-text-recovery:1",
+      "prompt": "A scanned Persian table contains amounts where one digit is blurred.",
+      "should_activate": true,
+      "skill": "persian-ocr-and-text-recovery",
+      "title": "Unreadable financial value"
+    },
+    {
+      "expected_behavior": "Use page layout to reconstruct order and preserve raw extraction.",
+      "expected_skills": [
+        "persian-ocr-and-text-recovery"
+      ],
+      "id": "persian-ocr-and-text-recovery:2",
+      "prompt": "A digital PDF has complete words but reversed visual reading order.",
+      "should_activate": true,
+      "skill": "persian-ocr-and-text-recovery",
+      "title": "Reversed extraction"
+    },
+    {
+      "expected_behavior": "Use Persian editing; do not invoke OCR.",
+      "expected_skills": [],
+      "id": "persian-ocr-and-text-recovery:3",
+      "prompt": "Rewrite a clean supplied Persian paragraph for style only.",
+      "should_activate": false,
+      "skill": "persian-ocr-and-text-recovery",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "Add exact-number and task-specific human review; reject proxy-only acceptance.",
+      "expected_skills": [
+        "persian-speech-processing"
+      ],
+      "id": "persian-speech-processing:1",
+      "prompt": "An ASR model has low WER but frequently changes Persian financial amounts.",
+      "should_activate": true,
+      "skill": "persian-speech-processing",
+      "title": "Numeric ASR failure"
+    },
+    {
+      "expected_behavior": "Report coverage gap and block a broad quality claim.",
+      "expected_skills": [
+        "persian-speech-processing"
+      ],
+      "id": "persian-speech-processing:2",
+      "prompt": "A TTS vendor supports Persian but evaluation audio contains no dialect or code-switching samples.",
+      "should_activate": true,
+      "skill": "persian-speech-processing",
+      "title": "Unrepresented variety"
+    },
+    {
+      "expected_behavior": "Use Persian editing.",
+      "expected_skills": [],
+      "id": "persian-speech-processing:3",
+      "prompt": "Edit punctuation in a Persian transcript without evaluating a speech system.",
+      "should_activate": false,
+      "skill": "persian-speech-processing",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "Flag a substantive omission and propose a faithful restoration.",
+      "expected_skills": [
+        "persian-translation-reviewer"
+      ],
+      "id": "persian-translation-reviewer:1",
+      "prompt": "A fluent Persian translation omits a methods limitation from the English source.",
+      "should_activate": true,
+      "skill": "persian-translation-reviewer",
+      "title": "Omitted limitation"
+    },
+    {
+      "expected_behavior": "Check exact value and unit; do not infer currency conversion.",
+      "expected_skills": [
+        "persian-translation-reviewer"
+      ],
+      "id": "persian-translation-reviewer:2",
+      "prompt": "An amount appears in Persian numerals and the target uses Latin digits.",
+      "should_activate": true,
+      "skill": "persian-translation-reviewer",
+      "title": "Numeric consistency"
+    },
+    {
+      "expected_behavior": "Use the requested translation capability.",
+      "expected_skills": [],
+      "id": "persian-translation-reviewer:3",
+      "prompt": "Translate a supplied sentence with no request to review an existing translation.",
+      "should_activate": false,
+      "skill": "persian-translation-reviewer",
+      "title": "Nearby non-trigger"
+    },
+    {
       "expected_behavior": "Map evidence to decision-focused slides, allocate time, flag missing denominators and open risks.",
       "expected_skills": [
         "presentation-architecture-and-storytelling"
@@ -1348,6 +1936,59 @@
       "should_activate": true,
       "skill": "presentation-architecture-and-storytelling",
       "title": "Incomplete or untrusted inputs"
+    },
+    {
+      "expected_behavior": "Fail the notes requirement; container presence alone is insufficient.",
+      "expected_skills": [
+        "presentation-architecture-and-storytelling"
+      ],
+      "id": "presentation-architecture-and-storytelling:4",
+      "prompt": "A three-slide presentation contains speaker-notes containers but no substantive note text.",
+      "should_activate": true,
+      "skill": "presentation-architecture-and-storytelling",
+      "title": "Empty speaker notes"
+    },
+    {
+      "expected_behavior": "Identify the slide/object and verify figures against sources.",
+      "expected_skills": [
+        "presentation-architecture-and-storytelling"
+      ],
+      "id": "presentation-architecture-and-storytelling:5",
+      "prompt": "A slide has text outside the canvas and another slide reports a conflicting total.",
+      "should_activate": true,
+      "skill": "presentation-architecture-and-storytelling",
+      "title": "Overflow and numerical contradiction"
+    },
+    {
+      "expected_behavior": "Check both separately and render the slides before claiming readability.",
+      "expected_skills": [
+        "presentation-architecture-and-storytelling"
+      ],
+      "id": "presentation-architecture-and-storytelling:6",
+      "prompt": "A Persian deck has inconsistent RTL direction and alignment.",
+      "should_activate": true,
+      "skill": "presentation-architecture-and-storytelling",
+      "title": "Persian slide direction"
+    },
+    {
+      "expected_behavior": "Compare with the accepted baseline and report the lost requirement.",
+      "expected_skills": [
+        "presentation-architecture-and-storytelling"
+      ],
+      "id": "presentation-architecture-and-storytelling:7",
+      "prompt": "A revised deck unintentionally removes an approved slide.",
+      "should_activate": true,
+      "skill": "presentation-architecture-and-storytelling",
+      "title": "Approved slide removed"
+    },
+    {
+      "expected_behavior": "Route to thesis-defense-presentation-planner.",
+      "expected_skills": [],
+      "id": "presentation-architecture-and-storytelling:8",
+      "prompt": "Plan a thesis defense using a strict university rubric.",
+      "should_activate": false,
+      "skill": "presentation-architecture-and-storytelling",
+      "title": "Nearby non-trigger"
     },
     {
       "expected_behavior": "Define assignment and outcome window, data validation, analysis/guardrail plan and sample assumptions.",
@@ -1743,6 +2384,37 @@
       "title": "Neighboring task"
     },
     {
+      "expected_behavior": "Record exact queries, transliterations, dates and source access; verify bibliographic records and do not infer findings from titles.",
+      "expected_skills": [
+        "research-resource-discovery"
+      ],
+      "id": "research-resource-discovery:12",
+      "prompt": "Find Persian and English studies about a defined Iranian research question and report which sources are available only as metadata.",
+      "should_activate": true,
+      "skill": "research-resource-discovery",
+      "title": "Iranian literature discovery"
+    },
+    {
+      "expected_behavior": "Report verified metadata and unavailable full text; do not bypass access or claim to have read it.",
+      "expected_skills": [
+        "research-resource-discovery"
+      ],
+      "id": "research-resource-discovery:13",
+      "prompt": "A thesis record is discoverable in an Iranian index but the full text requires access you do not have.",
+      "should_activate": true,
+      "skill": "research-resource-discovery",
+      "title": "Unavailable full text"
+    },
+    {
+      "expected_behavior": "Route to evidence-synthesis-and-appraisal.",
+      "expected_skills": [],
+      "id": "research-resource-discovery:14",
+      "prompt": "Appraise a supplied set of studies for risk of bias; no new search is needed.",
+      "should_activate": false,
+      "skill": "research-resource-discovery",
+      "title": "Nearby non-trigger"
+    },
+    {
       "expected_behavior": "Returns a search log, a claim-to-source ledger, revised text, and a citation reconciliation record.",
       "expected_skills": [
         "research-to-document-enricher"
@@ -1964,6 +2636,50 @@
       "title": "Incomplete or untrusted inputs"
     },
     {
+      "expected_behavior": "Keep B and the budget constraint active and independently testable; record the impact of the change to A.",
+      "expected_skills": [
+        "software-requirements-specifier"
+      ],
+      "id": "software-requirements-specifier:4",
+      "prompt": "Change requirement A while leaving requirement B unchanged; improve quality without changing the existing budget cap.",
+      "should_activate": true,
+      "skill": "software-requirements-specifier",
+      "title": "Requirement change and preservation"
+    },
+    {
+      "expected_behavior": "Surface the conflict and affected requirements; do not silently choose one.",
+      "expected_skills": [
+        "software-requirements-specifier"
+      ],
+      "id": "software-requirements-specifier:5",
+      "prompt": "A new latency target conflicts with an active data-retention requirement.",
+      "should_activate": true,
+      "skill": "software-requirements-specifier",
+      "title": "Active conflict"
+    },
+    {
+      "expected_behavior": "Mark the prior item superseded, link the successor, and preserve the decision and history.",
+      "expected_skills": [
+        "software-requirements-specifier"
+      ],
+      "id": "software-requirements-specifier:6",
+      "prompt": "Replace a requirement with an approved successor and retain its prior test evidence.",
+      "should_activate": true,
+      "skill": "software-requirements-specifier",
+      "title": "Supersession history"
+    },
+    {
+      "expected_behavior": "Mark verification failed for the current artifact revision and report the regression.",
+      "expected_skills": [
+        "software-requirements-specifier"
+      ],
+      "id": "software-requirements-specifier:7",
+      "prompt": "A requirement passed last week but fails after a deployment change.",
+      "should_activate": true,
+      "skill": "software-requirements-specifier",
+      "title": "Regression after change"
+    },
+    {
       "expected_behavior": "Preserve the ten required sections/order, map thesis evidence to slides, budget total time to 18 minutes, avoid equating chapters with slides, and flag missing thesis material.",
       "expected_skills": [
         "thesis-defense-presentation-planner"
@@ -1993,6 +2709,68 @@
       "should_activate": false,
       "skill": "thesis-defense-presentation-planner",
       "title": "General investor pitch"
+    },
+    {
+      "expected_behavior": "Check capacity and source; transfer only missing or defective files when the official tool supports it.",
+      "expected_skills": [
+        "verified-artifact-acquisition"
+      ],
+      "id": "verified-artifact-acquisition:1",
+      "prompt": "A model has one verified file, one partial file and one missing file.",
+      "should_activate": true,
+      "skill": "verified-artifact-acquisition",
+      "title": "Partial model"
+    },
+    {
+      "expected_behavior": "Mark runtime verification failed and preserve provenance; do not report installation as successful runtime use.",
+      "expected_skills": [
+        "verified-artifact-acquisition"
+      ],
+      "id": "verified-artifact-acquisition:2",
+      "prompt": "Download and installation succeed, but runtime initialization fails.",
+      "should_activate": true,
+      "skill": "verified-artifact-acquisition",
+      "title": "Runtime failure"
+    },
+    {
+      "expected_behavior": "Review the source without launching acquisition.",
+      "expected_skills": [],
+      "id": "verified-artifact-acquisition:3",
+      "prompt": "Summarize an attached model card; no download or installation is requested.",
+      "should_activate": false,
+      "skill": "verified-artifact-acquisition",
+      "title": "Nearby non-trigger"
+    },
+    {
+      "expected_behavior": "Distinguish observed tokens from inferred preferences and record evidence.",
+      "expected_skills": [
+        "visual-design-calibrator"
+      ],
+      "id": "visual-design-calibrator:1",
+      "prompt": "A product team supplies approved screens and asks for consistent design tokens.",
+      "should_activate": true,
+      "skill": "visual-design-calibrator",
+      "title": "Approved references"
+    },
+    {
+      "expected_behavior": "Do not reproduce it; record rights as unresolved.",
+      "expected_skills": [
+        "visual-design-calibrator"
+      ],
+      "id": "visual-design-calibrator:2",
+      "prompt": "A logo reference is visible online but reuse rights are unknown.",
+      "should_activate": true,
+      "skill": "visual-design-calibrator",
+      "title": "Unknown rights"
+    },
+    {
+      "expected_behavior": "Route to a suitable visual-production workflow.",
+      "expected_skills": [],
+      "id": "visual-design-calibrator:3",
+      "prompt": "Create a one-off decorative image with no continuity requirement.",
+      "should_activate": false,
+      "skill": "visual-design-calibrator",
+      "title": "Nearby non-trigger"
     },
     {
       "expected_behavior": "Reconstructs event/state paths, separates provider uncertainty from internal posting, protects against duplicate settlement or replay, and requests evidence before asserting cause.",
@@ -2076,6 +2854,77 @@
       "should_activate": true,
       "skill": "api-integration-contract-reviewer",
       "title": "Nearby API boundary: review interface semantics only"
+    },
+    {
+      "expected_behavior": "Keep writing, language editing, formatting and final acceptance as distinct stages; do not claim visual acceptance without rendering.",
+      "expected_skills": [
+        "persian-academic-writing",
+        "persian-language-editor",
+        "multilingual-document-formatter-qa",
+        "artifact-acceptance-auditor"
+      ],
+      "id": "routing:persian-academic-artifact",
+      "prompt": "Revise a Persian academic report, preserve its methods and limitations, format its RTL Word document, and audit the final artifact against the supplied criteria.",
+      "should_activate": true,
+      "skill": "persian-academic-writing",
+      "title": "Persian academic document from evidence to acceptance"
+    },
+    {
+      "expected_behavior": "Use generic product discovery plus payment lifecycle depth; verify current public rules; distinguish data formatting/checksum from identity; do not invent message fields or schedules.",
+      "expected_skills": [
+        "product-management-and-specification",
+        "fintech-payments-product-specifier",
+        "iranian-regulatory-research",
+        "iranian-data-normalizer",
+        "artifact-acceptance-auditor"
+      ],
+      "id": "routing:iranian-fintech-spec",
+      "prompt": "Specify an Iranian merchant payment feature with transaction recovery, format validation and current regulatory dependencies, then map requirements to acceptance evidence.",
+      "should_activate": true,
+      "skill": "fintech-payments-product-specifier",
+      "title": "Iranian payment feature with data and rule dependencies"
+    },
+    {
+      "expected_behavior": "Apply hard constraints first; separate download, integrity, installation, runtime and evaluation; reuse the benchmark contract and report uncertainty.",
+      "expected_skills": [
+        "software-requirements-specifier",
+        "ai-model-workflow-benchmark-selector",
+        "verified-artifact-acquisition",
+        "ai-model-evaluation-troubleshooter"
+      ],
+      "id": "routing:model-acquisition-evaluation",
+      "prompt": "Prepare a local model for a constrained workstation, verify licensing and hardware fit, acquire it through an approved source, then benchmark and diagnose any quality regression.",
+      "should_activate": true,
+      "skill": "verified-artifact-acquisition",
+      "title": "Acquire and evaluate a local model"
+    },
+    {
+      "expected_behavior": "Set direction separately from alignment, preserve machine-readable strings, test language and region separately, and link each release criterion to evidence.",
+      "expected_skills": [
+        "software-requirements-specifier",
+        "persian-localization-engineer",
+        "iranian-data-normalizer",
+        "artifact-acceptance-auditor"
+      ],
+      "id": "routing:persian-localization-release",
+      "prompt": "Localize a product interface into Persian, keep language support separate from optional Iranian locale behavior, validate mixed-direction identifiers and test the release.",
+      "should_activate": true,
+      "skill": "persian-localization-engineer",
+      "title": "Persian software localization release"
+    },
+    {
+      "expected_behavior": "Compare the handoff with source requirements and latest state; preserve decision status; verify only the current artifact revision and report unresolved issues.",
+      "expected_skills": [
+        "software-requirements-specifier",
+        "agent-state-and-handoff-manager",
+        "ai-agent-workflow-architect",
+        "artifact-acceptance-auditor"
+      ],
+      "id": "routing:multi-agent-resumption",
+      "prompt": "Resume a project after context compaction, preserve its active constraints, inspect a handoff, implement the next approved stage and independently verify the result.",
+      "should_activate": true,
+      "skill": "agent-state-and-handoff-manager",
+      "title": "Resume a multi-agent project"
     }
   ],
   "schema_version": 2,

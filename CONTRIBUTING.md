@@ -17,6 +17,8 @@ Contributions should improve practical utility, safety, clarity, or testability 
 
 Explain the user problem, behavior change, compatibility impact, required tools/dependencies, test commands, actual results, privacy review, and known limitations. Never claim a test passed unless it was run.
 
+Run the bidi-control scan with the rest of the quality checks. It reports directional formatting controls while allowing Persian ZWNJ and ZWJ.
+
 ## Naming and versioning
 
 Use stable lowercase kebab-case skill IDs. Keep original skills when adding focused splits or integrated workflows. Use semantic versions and mark maturity accurately; beta does not imply production validation or compatibility with every agent platform.

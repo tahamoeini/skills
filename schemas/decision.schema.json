@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Decision record",
+  "type": "object",
+  "required": ["schema_version", "id", "date", "status", "decision", "rationale"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^DEC-[0-9]{3,}$" },
+    "date": { "type": "string", "format": "date" },
+    "status": { "enum": ["proposed", "approved", "rejected", "superseded"] },
+    "decision": { "type": "string", "minLength": 1 },
+    "rationale": { "type": "string", "minLength": 1 },
+    "owner": { "type": ["string", "null"] },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "alternatives": { "type": "array", "items": { "type": "string" } },
+    "supersedes": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^DEC-[0-9]{3,}$" } },
+    "constraints_affected": { "type": "array", "items": { "type": "string" } }
+  }
+}

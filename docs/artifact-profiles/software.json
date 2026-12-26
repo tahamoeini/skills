@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile_id": "software",
+  "artifact_type": "software or source code",
+  "mandatory_checks": ["Map active requirements to implementation and acceptance checks.", "Run relevant unit and integration checks in a documented environment.", "Review secrets, permissions, unsafe input and dependency changes.", "Check regression impact against the previous accepted baseline."],
+  "optional_checks": ["Performance, accessibility, migration and deployment smoke tests when required by scope."],
+  "required_evidence": ["Revision and changed-file list.", "Commands, tool versions, observed results and failures.", "Traceability matrix for mandatory requirements."],
+  "limitations": ["A successful build does not prove runtime correctness.", "Static review does not prove production security."],
+  "fail_conditions": ["A mandatory requirement has no acceptance evidence.", "A known critical regression or exposed secret remains."]
+}

@@ -1,0 +1,30 @@
+---
+name: persian-academic-writing
+description: Plan, draft or edit rigorous Persian academic prose with traceable research questions, theory, method, evidence and limitations. Use alongside research discovery or methodology review when needed.
+license: MIT
+metadata:
+  author: Taha
+  version: "0.1.0"
+  maturity: beta
+---
+
+# Persian Academic Writing
+
+## Purpose and activation
+Support Persian-language academic framing, drafting and editing while preserving methodological precision and source traceability. Pair with research-design-methodology-auditor for design alignment and research-resource-discovery for sources.
+
+## Workflow
+1. Identify discipline, audience, document type, institutional or journal requirements, Persian variety, citation style and stage of work.
+2. Map problem, objectives, research questions, hypotheses, constructs and definitions. Mark missing evidence and inconsistencies rather than completing them by guess.
+3. Structure literature review by concepts, theories, methods, findings and disagreements. Distinguish a source's reported result from the writer's interpretation.
+4. Keep methodology, sample, measures, procedures and analysis faithful to supplied records. Do not fabricate data, ethics approval, findings or publication credentials.
+5. Draft results and discussion separately where appropriate; connect claims to evidence and include limitations, alternative explanations and scope.
+6. Maintain a term list for Persian and English terminology. Check citation/reference consistency with the appropriate repository skill.
+7. Review Persian academic register and document conventions without claiming that stylistic polish validates the research.
+8. Deliver a section outline or revised text with a claim/evidence ledger and unresolved issues.
+
+## Quality checks
+Every major claim has supplied or verified support; research questions align with constructs and method; limitations remain visible; citations are not invented; terminology stays consistent.
+
+## Limits
+Writing assistance is not independent research validation, statistical verification, ethics approval or journal acceptance. Follow the target institution's authorship and disclosure rules.

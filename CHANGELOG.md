@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — candidate for v0.5.0 (beta)
+
+- Upgraded requirements lifecycle, model benchmark validity, evaluation troubleshooting, multilingual document QA and presentation acceptance guidance.
+- Added 16 focused universal, Persian-language and Iranian regional skills. Consolidated Iranian research discovery and payments into existing packages with opt-in profiles.
+- Added requirement/decision schemas, evidence and skill contracts, artifact acceptance profiles, a synthetic Persian evaluation suite, private-profile schema, Persian normalizer tests and a bidi-control CI check that permits ZWNJ/ZWJ.
+- Added Persian-language documentation, routing, architecture, security and release-preparation reports. All new designed cases remain unmeasured.
+
 ## 0.4.0 — 2026-12-18 (beta collection release)
 
 - Fixed installer path handling for canonical platform aliases; added full-request staging, per-package integrity verification, local provenance manifests and guarded rollback for ordinary multi-package failures.
