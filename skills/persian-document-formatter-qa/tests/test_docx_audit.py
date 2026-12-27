@@ -78,6 +78,16 @@ class DocxAuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unsafe DTD/entity"):
                 audit_docx(path)
 
+    def test_rejects_utf16_dtd_beyond_four_kib(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "late-utf16-doctype.docx"
+            xml = ('<?xml version="1.0" encoding="UTF-16"?>' + " " * 5000
+                   + '<!DOCTYPE w:document [<!ENTITY payload "boom">]>'
+                   + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body/></w:document>').encode("utf-16")
+            self.make_docx(path, xml)
+            with self.assertRaisesRegex(ValueError, "Unsafe DTD/entity"):
+                audit_docx(path)
+
     def test_rejects_dtd(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "unsafe.docx"
