@@ -101,7 +101,11 @@ def _load_xml(data: bytes, part_name: str) -> etree._Element:
         recover=False,
         remove_comments=False,
     )
-    return etree.fromstring(data, parser=parser)
+    root = etree.fromstring(data, parser=parser)
+    # Parsed metadata covers UTF-16 and DTD declarations beyond the preamble.
+    if root.getroottree().docinfo.doctype:
+        raise ValueError(f"Unsafe DTD/entity declaration in {part_name}")
+    return root
 
 
 def _sample(text: str, limit: int = 120) -> str:
