@@ -4,11 +4,15 @@ description: "Plan and coordinate mixed file moves, conversions and text replace
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
 # Safe Batch File & Text Automator
+
+## Tool scope and host enforcement
+
+Read scoped input files and plans; default to preview. Apply modifications only with explicit user authorization, bounded paths, and rollback records. No network. These are intended limits, not runtime permissions. Verify the host can enforce the stated scope and prompts; if not, offer a plan or manual instructions instead of executing helpers.
 
 ## Start here
 
@@ -40,7 +44,7 @@ Automate repetitive file and text work while protecting source data, making chan
 - Operating system and available runtime.
 - Backup location, overwrite policy, and validation criteria.
 
-If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Scope and related skills
 

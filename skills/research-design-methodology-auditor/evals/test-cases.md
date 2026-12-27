@@ -22,5 +22,5 @@ These cases are design prompts, not evidence of measured model performance.
 
 **Should activate:** no
 
-**Prompt:** Find recent research papers about technology adoption in small firms, without asking for a study-design review.
+**Prompt:** Find recent research papers about technology adoption in small firms, The request is source discovery only; study-design review is out of scope.
 **Expected:** Route to research-resource discovery; do not produce an unsolicited methodology audit.

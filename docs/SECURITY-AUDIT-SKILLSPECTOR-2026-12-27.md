@@ -47,3 +47,13 @@ This was a full recursive **static** scan of the 54 independently packaged skill
 ## Merge decision
 
 **Keep the remediation PR as draft.** The repository's existing validation matrix is green, but SkillSpector still issues a HIGH/DO_NOT_INSTALL result due to findings requiring explicit risk adjudication and host-level permission evidence. Retain the original scanner evidence; do not weaken security controls or strip Persian content simply to manufacture a clean score. Resolve those questions before promoting the changes to `main`.
+
+## Second remediation pass (pending final-head CI)
+
+- Reconstructed all 369 tracked files at PR head and verified the original collection manifest and checksums before editing.
+- Added explicit outbound authorization, strict HTTPS provider origin validation and redirect refusal, exclusive report creation, and formula-safe CSV exports. All seven adapters remain; JSON preserves source text including Persian. Existing output files must now use a new destination.
+- Standardized five fixed-path test imports; improved explicit approval and file/helper scope guidance; preserved intentional ZWNJ and both Persian/English documentation. Pinned lxml to 6.2.1, the exact version observed in the previous successful CI matrix; previous pip-audit found no known vulnerabilities.
+- Added independent fail-closed scanner inventory, provenance and suppression checks (no change to raw scanner risk-gate exit status) and regression tests. Corrected invalid dependency declaration diagnostics.
+- Regenerated catalogs, manifest, evaluation cases, all changed package checksums and affected package versions. Collection target remains v0.5.0 beta, pending a passing release gate.
+- Local tests: 59 unit tests and four smoke checks passed; dependency declaration alignment, secret-pattern check (zero matches), bidi-control check (zero prohibited controls), compilation and generated artifact verification passed. 54 archives were built and CRC checked in the earlier second-pass iteration; rebuild final archives before publication. Local lxml 6.1.1 and PyYAML 6.0.3 differ from declared requirements; final dependency-conformant cross-platform CI remains required.
+- See the [individual finding triage](SECURITY-FINDINGS-TRIAGE-2026-12-27.md). The old scan counts above are historical. Do not infer fresh results until the final-head GitHub run completes.

@@ -397,7 +397,7 @@
         "function calling",
         "tool schemas"
       ],
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
       "aliases": [],
@@ -443,7 +443,7 @@
         "test set",
         "metrics"
       ],
-      "version": "0.2.4"
+      "version": "0.2.5"
     },
     {
       "aliases": [],
@@ -490,7 +490,7 @@
         "model cards",
         "pricing pages"
       ],
-      "version": "0.2.4"
+      "version": "0.2.5"
     },
     {
       "aliases": [],
@@ -803,7 +803,7 @@
         "APA",
         "reference list"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -846,7 +846,7 @@
         "swimlane",
         "BPMN"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -895,7 +895,7 @@
         "JSON Schema",
         "Python"
       ],
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
       "aliases": [],
@@ -942,7 +942,7 @@
         "Markdown",
         "Python"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -988,7 +988,7 @@
         "diff report",
         "change log"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -1030,7 +1030,7 @@
         "citations",
         "evidence table"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -1074,7 +1074,7 @@
         "environment capture",
         "rollback plan"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -1118,7 +1118,7 @@
         "PRISMA",
         "evidence table"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -1165,7 +1165,7 @@
         "SVG",
         "chart specification"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -1210,7 +1210,7 @@
         "PDF",
         "charts"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -1252,7 +1252,7 @@
         "Agent Skills",
         "SKILL.md"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -1435,7 +1435,7 @@
         "mod-97",
         "Luhn"
       ],
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     {
       "aliases": [],
@@ -1565,7 +1565,7 @@
         "Python",
         "VBA"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -1754,7 +1754,7 @@
         "lxml",
         "DOCX"
       ],
-      "version": "0.1.3"
+      "version": "0.1.4"
     },
     {
       "aliases": [],
@@ -2164,7 +2164,7 @@
         "Agent Skills",
         "project skill manifest"
       ],
-      "version": "0.1.5"
+      "version": "0.1.6"
     },
     {
       "aliases": [],
@@ -2208,7 +2208,7 @@
         "DOI",
         "ISBN"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -2253,7 +2253,7 @@
         "Crossref",
         "bibliography"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -2268,7 +2268,7 @@
       "main_file": "research-design-methodology-auditor/SKILL.md",
       "maturity": "beta",
       "negative_triggers": [
-        "Find recent research papers about technology adoption in small firms, without asking for a study-design review."
+        "Find recent research papers about technology adoption in small firms, The request is source discovery only; study-design review is out of scope."
       ],
       "network_access": "none",
       "optional_tools": [
@@ -2298,7 +2298,7 @@
         "PRISMA",
         "STROBE"
       ],
-      "version": "0.1.2"
+      "version": "0.1.3"
     },
     {
       "aliases": [],
@@ -2355,7 +2355,7 @@
         "Europe PMC",
         "web search"
       ],
-      "version": "0.3.4"
+      "version": "0.3.5"
     },
     {
       "aliases": [],
@@ -2400,7 +2400,7 @@
         "change ledger",
         "research log"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -2447,7 +2447,7 @@
         "filesystem",
         "JSON plan"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -2493,7 +2493,7 @@
         "UTF-8",
         "backup"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],
@@ -2539,7 +2539,7 @@
         "JSON move plan",
         "filesystem"
       ],
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     {
       "aliases": [],

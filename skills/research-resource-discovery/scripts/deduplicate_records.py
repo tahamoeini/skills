@@ -152,8 +152,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.output == "-":
         sys.stdout.write(output)
     else:
-        with open(args.output, "w", encoding="utf-8", newline="") as handle:
-            handle.write(output)
+        try:
+            with open(args.output, "x", encoding="utf-8", newline="") as handle:
+                handle.write(output)
+        except OSError:
+            print("Unable to create new output file", file=sys.stderr)
+            return 2
     return 0
 
 

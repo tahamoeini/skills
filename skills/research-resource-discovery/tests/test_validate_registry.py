@@ -1,11 +1,9 @@
-import importlib.util
+import sys
 import pathlib
 import unittest
 
-SCRIPT = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "validate_registry.py"
-SPEC = importlib.util.spec_from_file_location("validate_registry", SCRIPT)
-module = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(module)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+import validate_registry as module
 
 
 def sample_source(index):

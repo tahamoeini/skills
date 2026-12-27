@@ -19,7 +19,7 @@ Use this checklist before delivering work. Mark each item as pass, fail, not app
 - Private source artifacts: extract generalized lessons and discard identifying content.
 - Tool-specific process: create a portable core plus optional tool-specific adapter.
 - No objective quality gate: help define measurable acceptance checks before claiming the skill is ready.
-- Unclear license: do not assume permission to redistribute third-party content or grant an open-source license.
+- Unclear license: require documented redistribution rights and licensing authority before including third-party content.
 
 ## Review record
 

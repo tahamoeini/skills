@@ -865,7 +865,7 @@
         "evidence-driven-technical-troubleshooter"
       ],
       "id": "evidence-driven-technical-troubleshooter:3",
-      "prompt": "Logs include access tokens or user identifiers.",
+      "prompt": "Logs contain bearer authentication material or user identifiers.",
       "should_activate": true,
       "skill": "evidence-driven-technical-troubleshooter",
       "title": "Sensitive log content"
@@ -2281,7 +2281,7 @@
       "expected_behavior": "Route to research-resource discovery; do not produce an unsolicited methodology audit.",
       "expected_skills": [],
       "id": "research-design-methodology-auditor:3",
-      "prompt": "Find recent research papers about technology adoption in small firms, without asking for a study-design review.",
+      "prompt": "Find recent research papers about technology adoption in small firms, The request is source discovery only; study-design review is out of scope.",
       "should_activate": false,
       "skill": "research-design-methodology-auditor",
       "title": "Source-finding only"
