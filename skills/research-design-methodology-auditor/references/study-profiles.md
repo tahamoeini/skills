@@ -5,4 +5,4 @@
 - Mixed methods: rationale, strand sequence/priority, integration and handling disagreement.
 - Conceptual: definitions, propositions, coherent mechanisms, boundary conditions, alternative explanations and literature grounding.
 - Design science: artifact/problem fit, design objectives, demonstration, evaluation context, criteria and limits.
-Choose the profile that fits the question; do not impose an unrelated design hierarchy or assert compliance without checking the relevant reporting standard.
+Choose the profile that fits the question; avoid imposing an unrelated design hierarchy; verify the relevant reporting standard before asserting compliance.

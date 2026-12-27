@@ -4,7 +4,7 @@ description: "Use to choose or benchmark candidate AI models and runtimes on a r
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.4"
+  version: "0.2.5"
   maturity: beta
 ---
 
@@ -38,7 +38,7 @@ Select AI models based on measured performance on the intended workload and depl
 - Latency, quality, cost, throughput, and licensing priorities.
 - Evaluation data and any domain-specific acceptance thresholds.
 
-If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Scope and related skills
 

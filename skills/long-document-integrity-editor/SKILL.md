@@ -4,11 +4,15 @@ description: "Edit or restructure long documents while preserving agreed content
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
 # Long-Document Integrity Editor
+
+## Tool scope and host enforcement
+
+Read user-selected DOCX and reference files; write inventory and revised copies only at approved destinations. Preserve originals and avoid network disclosure. These are intended limits, not runtime permissions. Verify the host can enforce the stated scope and prompts; if not, offer a plan or manual instructions instead of executing helpers.
 
 ## Start here
 
@@ -40,7 +44,7 @@ Improve a long document without silently deleting substantive content, breaking 
 - Formatting specification, style guide, heading hierarchy, and reference style if available.
 - Known exclusions, such as folders or drafts not to use.
 
-If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Scope and related skills
 

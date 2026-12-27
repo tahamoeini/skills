@@ -389,11 +389,12 @@ def main() -> int:
         report = audit_docx(args.docx, include_samples=args.include_samples, max_samples=args.max_samples)
         rendered = json.dumps(report, ensure_ascii=False, indent=2)
         if args.output:
-            output = args.output.expanduser().resolve()
-            if output == args.docx.expanduser().resolve():
+            output = args.output.expanduser().absolute()
+            if output.resolve() == args.docx.expanduser().resolve():
                 raise ValueError("Report output must not overwrite the source DOCX.")
             output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_text(rendered + "\n", encoding="utf-8")
+            with output.open("x", encoding="utf-8") as handle:
+                handle.write(rendered + "\n")
         else:
             print(rendered)
         return 0

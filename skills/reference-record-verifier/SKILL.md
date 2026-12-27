@@ -4,7 +4,7 @@ description: "Verify or repair bibliographic identity and metadata for papers, b
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -34,7 +34,7 @@ Establish whether each bibliographic record identifies the intended work and rec
 - Citation style only if formatted output is also required.
 - Available registry, publisher, repository, or catalog access.
 
-If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
+If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Workflow
 

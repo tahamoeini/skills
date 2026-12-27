@@ -1,14 +1,75 @@
-import importlib.util
+import sys
 import pathlib
 import unittest
+import csv
+import io
+import tempfile
+from unittest.mock import patch
 
-SCRIPT = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "federated_search.py"
-SPEC = importlib.util.spec_from_file_location("federated_search", SCRIPT)
-module = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(module)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+import federated_search as module
 
 
 class FederatedSearchTests(unittest.TestCase):
+    def test_cli_requires_authorization_before_any_provider_call(self):
+        with patch.object(module, "run_provider") as run, patch("sys.stderr", new=io.StringIO()):
+            with self.assertRaises(SystemExit):
+                module.main(["--query", "private", "--providers", "openalex"])
+        run.assert_not_called()
+
+    def test_cli_refuses_existing_output_before_network(self):
+        with tempfile.TemporaryDirectory() as td:
+            target = pathlib.Path(td) / "results.json"
+            target.write_text("keep me", encoding="utf-8")
+            with patch.object(module, "run_provider") as run, patch("sys.stderr", new=io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    module.main(["--allow-network", "--query", "test", "--output", str(target)])
+            run.assert_not_called()
+            self.assertEqual(target.read_text(encoding="utf-8"), "keep me")
+
+    def test_cli_authorized_search_preserves_persian(self):
+        output = io.StringIO()
+        with patch.object(module, "run_provider", return_value=([], {"status": "success"})) as run, patch("sys.stdout", new=output):
+            self.assertEqual(module.main(["--allow-network", "--providers", "crossref", "--query", "پژوهش می‌روم"]), 0)
+        self.assertEqual(run.call_args.args[1], "پژوهش می‌روم")
+        self.assertIn("پژوهش می‌روم", output.getvalue())
+
+    def test_reject_unapproved_or_insecure_destinations_before_request(self):
+        for url in (
+            "http://api.openalex.org/works",
+            "https://api.openalex.org.attacker.example/works",
+            "https://api.openalex.org@attacker.example/works",
+            "https://api.openalex.org:8443/works",
+            "https://localhost/works",
+        ):
+            with self.subTest(url=url), patch.object(module.urllib.request, "build_opener") as build:
+                with self.assertRaises(module.ProviderError):
+                    module.fetch_bytes(url)
+                build.assert_not_called()
+
+    def test_approved_provider_requests_are_bounded(self):
+        with patch.object(module.urllib.request, "build_opener") as build:
+            response = build.return_value.open.return_value.__enter__.return_value
+            response.read.return_value = b"{}"
+            self.assertEqual(module.fetch_bytes("https://api.openalex.org/works", timeout=3), b"{}")
+            self.assertIsInstance(build.call_args.args[0], module.RejectRedirects)
+            response.read.assert_called_once_with(16 * 1024 * 1024 + 1)
+
+    def test_redirects_refused_even_with_provider_header(self):
+        request = module.urllib.request.Request("https://api.semanticscholar.org/graph/v1/paper/search", headers={"x-api-key": "fixture"})
+        handler = module.RejectRedirects()
+        for destination in ("https://attacker.example/", "http://api.semanticscholar.org/", "https://api.semanticscholar.org/new"):
+            with self.subTest(destination=destination), self.assertRaises(module.ProviderError):
+                handler.redirect_request(request, None, 302, "Found", {}, destination)
+
+    def test_csv_neutralizes_formulas_but_preserves_persian(self):
+        records = [module.make_record("test", "=1+1", authors=["@unsafe"], abstract="پژوهش می‌روم")]
+        row = next(csv.DictReader(io.StringIO(module.csv_text(records))))
+        self.assertEqual(row["title"], "'=1+1")
+        self.assertEqual(row["authors"], "'@unsafe")
+        self.assertEqual(row["abstract"], "پژوهش می‌روم")
+        self.assertEqual(records[0]["title"], "=1+1")
+
     def test_clean_doi(self):
         self.assertEqual(module.clean_doi("https://doi.org/10.1000/ABC"), "10.1000/abc")
         self.assertEqual(module.clean_doi("doi:10.1000/ABC"), "10.1000/abc")

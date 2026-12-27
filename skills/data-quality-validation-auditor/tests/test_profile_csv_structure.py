@@ -1,12 +1,10 @@
-import importlib.util
+import sys
 from pathlib import Path
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "profile_csv_structure.py"
-spec = importlib.util.spec_from_file_location("profile_csv_structure", SCRIPT)
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import profile_csv_structure as module
 
 
 class CsvStructureProfileTests(unittest.TestCase):

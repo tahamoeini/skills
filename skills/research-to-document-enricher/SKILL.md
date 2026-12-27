@@ -4,7 +4,7 @@ description: "Use for end-to-end research-backed document revision: discovery, a
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -34,7 +34,7 @@ Connect discovery to defensible document changes while keeping evidence, interpr
 - Questions/claims to address, audience, tone, scope, date/language boundaries, and source preferences.
 - Citation style and instructions for adding, moving, or preserving text.
 
-If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
+If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Workflow
 

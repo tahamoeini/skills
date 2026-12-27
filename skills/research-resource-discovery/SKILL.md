@@ -4,11 +4,15 @@ description: "Find scholarly, technical, policy, legal and business evidence acr
 license: MIT
 metadata:
   author: Taha
-  version: "0.3.4"
+  version: "0.3.5"
   maturity: beta
 ---
 
 # Atlas Research — Research Resource Discovery & Intelligence
+
+## Tool scope and host enforcement
+
+Read specified inputs and named provider environment settings only; write new reports at approved destinations. External requests require explicit authorization and are restricted to the documented HTTPS providers. These are intended limits, not runtime permissions. Verify the host can enforce the stated scope and prompts; if not, offer a plan or manual instructions instead of executing helpers.
 
 ## Start here
 
@@ -71,11 +75,11 @@ For a formal review, read [systematic-search reporting](references/systematic-se
 
 ## Tool and API rules
 
-- Use only available, authorized tools. If a browser or API is unavailable, state that limitation and continue with other available channels.
+- Use only available, authorized tools. Before an external search, review the exact query, selected destinations and configured provider identities; obtain explicit user authorization for sensitive or non-public data and never place secrets in queries. For the bundled CLI, pass `--allow-network` only after authorization for the selected public APIs. Use a new report path. If a browser or API is unavailable, state that limitation and continue with other available channels.
 - Do not invent tool names, API endpoints, query fields, or authentication schemes. Check the current official API documentation before using a new integration.
 - Prefer the API adapter's documented endpoints. Handle pagination, rate limits, retries, timeouts, and partial failures. Never launch uncontrolled parallel requests against public services.
-- Read credentials only from explicitly named environment variables or a user-authorized secret manager. Do not search arbitrary files such as .env for secrets. Never print, echo, store in provenance, or expose credentials or credential-bearing URLs.
-- Never ask the user to paste API keys into a public document or chat. Explain the required environment variable and let the user configure it locally.
+- Read credentials only from explicitly named environment variables or a user-authorized secret manager. Prohibit credential discovery in files, including dotenv configuration. Never print, echo, store in provenance, or expose credentials or credential-bearing URLs.
+- Keep API keys out of documents and chat; request local configuration through the named environment variable or authorized secret manager. Explain the required environment variable and let the user configure it locally.
 - Cache public metadata where permitted and identify the retrieval date. Do not assume API data can be redistributed; check provider terms and record licensing.
 - Do not download large corpora or full-text collections unless the user requested it and the access terms, storage, and resource impact are understood.
 

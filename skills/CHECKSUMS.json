@@ -7,20 +7,20 @@
       "templates/handoff.md": "66315244345c38f0ebfe1ed7a4a495336f283ee183e17c8af77ad5da44326959"
     },
     "ai-agent-workflow-architect": {
-      "SKILL.md": "6192c010c0b4f3b7b91783989a40dbe50292ef5aea0f97877dc1abd914e87f3a",
+      "SKILL.md": "5a4257bca0aa4dac5b50b6f73460568c5f9bf23180934cb551bd3b9086344862",
       "evals/test-cases.md": "875e80d51ab97f9a3b31b149e544627fa8eb49032742facc31f8290ba3f8caf9",
       "examples/worked-example.md": "999e28cfe533efb2fdcbedc1b0a2bb5c10c62cc7072f1547b1dd08abc9873e11",
       "references/architecture-patterns.md": "c0c98c995ca07edaca688699602e5b7f5314d16035893e8c82208911c67ec052",
       "templates/output.md": "07b253f11d77e0cf814d544a2ef3917e108012c1f34c42f72400b349915ea651"
     },
     "ai-model-evaluation-troubleshooter": {
-      "SKILL.md": "5cb2c6650683b1cd8a56eb92b54e710095b4956e2e5740e041224ae82b6c0fb1",
+      "SKILL.md": "05a2d403e66fb8b8448ce4177daa153e252b4896e860713c302a6cc6e047e927",
       "evals/test-cases.md": "53b20be3341d593c47d48f15eb5c7cb2363b63c022620cf6baf443d029025d5d",
       "references/diagnostic-playbook.md": "dbb06fe6d6c7d0cb320ee4ecd124d78081b0c94fdbefd81519704ac4e2cd9f79",
       "templates/output.md": "ed5590bebba89c551d1f960521fa06c5b3a9d98ad40932741692c6056c5fe81e"
     },
     "ai-model-workflow-benchmark-selector": {
-      "SKILL.md": "602bb1f4ebc9dcf84534974551404bdc96d64e29df29cb89096b6724e348c535",
+      "SKILL.md": "5823d62430e980bf007ecccb78fcefdee8154dcd4ab18623f4f51da32503069a",
       "evals/test-cases.md": "6ad2ac70f8c70dc6a266592dfd317b0b7a6b919d3865252859218cb620a11c12",
       "references/provider-verification.md": "fc1c897ccdb1d6e89b9577ec2c948866ed5fc00bb7b44b24d05785dcff828ddb",
       "references/quality-gates.md": "b1bdfcbdfad7e5e51390b0315a3925bd36ffe5af89652d26bab9cb85171a34e3",
@@ -75,12 +75,12 @@
       "templates/output.md": "ec523966616fb55579726fe34a844616f3612335642b5f65dc2eb80033d48fe1"
     },
     "citation-consistency-auditor": {
-      "SKILL.md": "29fbe7e3b0c289954cebf247c707be5af4a1a2d2cddc75d92f0f0150e8213367",
+      "SKILL.md": "9341542d4a66a0ec4748cd478bdd85bfa77d768b5496ddcf828dd33968e8f73d",
       "evals/test-cases.md": "83a27e5577f68d73d7ac66d8535243b445b384b8a1d3fdaad203c43f3487667b",
       "templates/output.md": "f4e1797b44711c279c7bf317c44d8013866a265dd011d3cf528b726edf7078f3"
     },
     "complex-workflow-mapper": {
-      "SKILL.md": "96af49d55624505908ccdb2d3c8371e62679cc65df17a1bb23abeea1088274e5",
+      "SKILL.md": "6c78bfa9eb12846a5e4f3f3d0fe88af3e2454a8b80c09adbe892456ea182dc91",
       "evals/test-cases.md": "d67d2a27c55c436e97f3e6b6bd5b763a4cf11d53ca78cbb9e118a844757ec13c",
       "references/diagram-patterns.md": "95e4a165f9d65353ef0ece05eb3765bf4cc03c999c18e86fb0a9184c12597001",
       "references/quality-gates.md": "e9e2c4ea6f72b124ffd2b4cda075f5a6bfb0273f73233ce5394e2ac35b323626",
@@ -89,16 +89,16 @@
       "templates/intake.md": "c296da4c8baa59cffd0d5d18279ecda9b45e616e0a6e5b573fba376ee4291fe7"
     },
     "data-quality-validation-auditor": {
-      "SKILL.md": "06c7655cc860093a4b2b7fd010a31cf0716d630f7d92d3fc93b8a12e0754f0e8",
+      "SKILL.md": "d59b2bc90ec2ca1a0346ae895ff9101cec41a6a8eaf4d5dbf22263dcd15b75fb",
       "evals/test-cases.md": "f760330cdf4c5bdd52fee7f4540b50548c78a8aed5fed0c47ce7b380ae5695fb",
       "examples/worked-example.md": "8849d9897561b2a36188ebe68120e806216bc99b69fd174416ea099c1028870b",
       "references/profiling-and-suitability.md": "e7c11a27f5aa00b2b4115ebabdfaf5abfa1a0da6d9772f264f0582c7df6cfa18",
       "scripts/profile_csv_structure.py": "cf48e98763666c03acc669d0dc858c7bf2d86e967b45a0d8e7f03f5dc52cda34",
       "templates/output.md": "556e1a50588278cf892a5710aec21c7738c8b791d7b0338d14e6d599a1c6dbab",
-      "tests/test_profile_csv_structure.py": "5545de1a2973074192033de88b0d79ecabe35e9b8c22e59c78cbaab3ce4a2a7a"
+      "tests/test_profile_csv_structure.py": "e997a3eda90e06c09d993508335516e3171d87fd36f7314f4cc8db016db45562"
     },
     "document-diff-auditor": {
-      "SKILL.md": "787d65ad7f8d9a0a58cae97b8f682a4d58cd2116bb65ffbd97dbbab01fd01f76",
+      "SKILL.md": "3f1c08741333a4eb395d19079d5bd00b07222ea405248c27c474a01a4513a2d9",
       "evals/test-cases.md": "9e13ef02427400244e660bc767fdc88edc443f7791db3b1b0cdff3033737bf61",
       "references/quality-gates.md": "771eb706368819669334e581a0a79fe686b2f55a297700dfcecd3b00a87bd319",
       "references/workflow-playbook.md": "961f8485daca1074abc0ed366e88e7d55164c8f699926392ca519df96a6a3cd9",
@@ -107,12 +107,12 @@
       "templates/intake.md": "81c9c9527ed8d713cd96a570db0fa4b12fe8ff3fe7f96615a5f7eae8e116bdec"
     },
     "document-revision-integrity-manager": {
-      "SKILL.md": "8cab8408c5decff6b54ceeff73d859cf0c35a060e7cee177038e346b6960952f",
+      "SKILL.md": "95fbfb3999d6dd6c8c0f5cac492f54175d14900fb830202cbc1cb4a614efa273",
       "evals/test-cases.md": "cd9fcc855c380c792aab049c377273a5f6ea8ec6ac50778ef1af6dc4455fe56b",
       "templates/output.md": "769a61e344a4e460b7429a9edd6d9d855a5d8ab1cd90c66bdc33e2e412d5b865"
     },
     "evidence-driven-document-enricher": {
-      "SKILL.md": "3474f705995f22bcb24857608dc202615d7b497b7ad4d53007cfaa0051b4105e",
+      "SKILL.md": "0c738a5817aec2897a722f5eb94d4358da657503b0e85f699bad73704c747c44",
       "evals/test-cases.md": "d434d47fe49a391eb05c8553bf933ae8ee2394bf537c8e0d66b1fb8b7e743fed",
       "references/quality-gates.md": "fb23b2a94824312f536d40080d9deb84be5ca74635f4a7f1bb32ab9cf079fdbb",
       "references/workflow-playbook.md": "cc48a2ed00bd385065f64fe1bc5998f599c31288c7f198729d08ab9819f6f0b5",
@@ -120,20 +120,20 @@
       "templates/intake.md": "ce4e8c0dcc4fe73e8708f93c0069b12afa7117bc2cf07be64f20002f5e054a70"
     },
     "evidence-driven-technical-troubleshooter": {
-      "SKILL.md": "fb108ffe2936fc42bbaa8f926cf52ef1739bbdbb140e1ac11826317d336401cd",
-      "evals/test-cases.md": "0c22756cf85fba86d96a2531f59a35972bb2a90aade195c009908cc5e657fbad",
+      "SKILL.md": "955ec1b9667ef29b0cdc66e1ad57e519c98f382973a6d77c9048586f4688b2b0",
+      "evals/test-cases.md": "e4e904598361fb4677da7234ea00aef82971b78cdc6fb4ee6713af56eaabb04f",
       "references/quality-gates.md": "2681b4d509c3f1c82335e5a113c0e0eae0fa730e6c01ae730b0d2f508b8cd4e9",
       "references/workflow-playbook.md": "9595217ac262cfa5765eca49d8631eb93f854e00107f5402a31105a3ace0ae7f",
       "templates/deliverable.md": "2528d11f39f2d15c07774f831a02d0ba2a86f5f1556f150c483148761390539b",
       "templates/intake.md": "53db260e308a94658b1ffc0b69e6c02d96c32af07d6f10584ee4810e6b1b9a11"
     },
     "evidence-synthesis-and-appraisal": {
-      "SKILL.md": "45c0c4bc295caa9447ac552bc4db01778dce657be6a2054baa10cc2a9a7e6acb",
+      "SKILL.md": "c37cfc7a454faf208b524537a6b51081a7a0900a3251b497c59a895b2299305c",
       "evals/test-cases.md": "0212025096e4692b0936b3b02dfa2c4cd624c4b1e5f4ca53f8d3dbb3fb0a281a",
       "templates/output.md": "23900537f116039e519aedc6315556ff0e94c81fd1c885ec2793636928b3e46e"
     },
     "evidence-to-infographic": {
-      "SKILL.md": "e72601675c954736d2a139401699a1c73b9e1d7d06120040c10e167787239570",
+      "SKILL.md": "c39f90d860de23cef35ed5f692ae579b4b48a73c6e9621ff74cf06e73404d285",
       "assets/content-model.example.json": "9b79325d34323eabc35bc7832e1142bfaaa68a4e7f8402021622cc7fe286e1e3",
       "assets/content-model.schema.json": "08385a0af1f76ceb4b71b123b4b7333aef8b3b191381afb7339c11bef8fdf7de",
       "evals/test-cases.md": "ef1cebb0c9d4ae4c003d3a78d4d0028fac756a1a50eb9dbba4ccd808e10f26e0",
@@ -145,15 +145,15 @@
       "templates/intake.md": "3c1af22c832d63a9921d31acb655bb4db5559c19cd1b23318519c4be68945090"
     },
     "evidence-to-visual-publication": {
-      "SKILL.md": "e6e4419eff5f85d6cc95abec06ecf94a61628de4ef4950d8976a82b8b32a7e35",
+      "SKILL.md": "0b9f9505fc611e41a65d86ac9ca91a8728c5ffff8364fcd70cb8503194ad2d84",
       "evals/test-cases.md": "803f77013e03550ce0a8312593a6ddef076fdd27ead2caa704dcea37163ed6c0",
       "templates/output.md": "32a00256e0a0dc8959b32678913bd39752bcef4dea68c8e60cd4c94188a89e0e"
     },
     "experience-to-skill-extractor": {
-      "SKILL.md": "e788ccd132246fef7f70caa00e3b147d5be9d6df0a1ca396dae3f72224320f1a",
+      "SKILL.md": "93db4b8509b21fd6a2ea23097336d5631c543fdc583c9e299f0ce22c86eae0f5",
       "evals/test-cases.md": "f02827a6f48f69f2d610ac7590347cb6b6a7850f765cf95405d42d02a9dff8b8",
       "references/agent-skills-format.md": "e02be74900b44c6a949dc9ef92be1e7b6730ba4f0523a9c479c535bb0b7213ad",
-      "references/quality-gates.md": "cbf74cf77b98be888b9ea848eccd9ed9a901491a4e7dde81663f6f1e60eeac48",
+      "references/quality-gates.md": "ea4a1cbd8e5cd2bacc50e73c4a9ce41b78d06b6f54b7c8f6a1bb587376e48c45",
       "references/workflow-playbook.md": "b0e6c3c83cc0ab4b26f01bbe7d197e0c674b891eaf2a9008339c7433f0a52fb2",
       "templates/deliverable.md": "0be755e91f46bfc0e640f368e183ea91411a78fe42cd0100643c4e400fdda874",
       "templates/intake.md": "c1fbc676958d3f219d8fd3cd9ad27464a3a2a6cfeddfeb24214369dfdf1fc600"
@@ -175,10 +175,10 @@
       "evals/test-cases.md": "dd9ae06c46a7f71fa698dd846bf064781d8b336a1592b6785b855dd2145ee27e"
     },
     "iranian-data-normalizer": {
-      "SKILL.md": "e954fbad7b376f52d2e20f7f8cfa4f2d37671a8fbb34227f2ed7760e002afd2f",
+      "SKILL.md": "c0251443422795df953e437f4970abc4622000a2faacaaf943436b7672b5fac0",
       "evals/test-cases.md": "4d86056a300d936f1580d02c455aeb6da9a71e1359070abfcc0eaadebd0c3fc7",
       "scripts/persian_text_normalizer.py": "19fd0d6c7d8571ae78b3b5376d1583c7ee05950e6f9a87100f1f5279aac4c078",
-      "tests/test_persian_text_normalizer.py": "888912657e7a3633f0b9cd4825f8bdea11d2e67ef260a04385c1e4f748ea6d4b"
+      "tests/test_persian_text_normalizer.py": "b6353a88b050be10302e60cfc9cd40f538723194c72213668ca089333cf849c2"
     },
     "iranian-market-research": {
       "SKILL.md": "938bf608f29ef6018e04013a7f153d890f110d9108408744d9ee991cd2586748",
@@ -191,7 +191,7 @@
       "templates/source-log.md": "4f3fa6479ea692390824c60515bef58bc1a06d31164ccfbf6d32085c7156848f"
     },
     "long-document-integrity-editor": {
-      "SKILL.md": "741f685dd0bdd80961bd1e571baee570bf66a2dd119727527717d1b6a524146a",
+      "SKILL.md": "33fba72754383a069ca79b105c315ff6d4fd20076a7f718171377eafc7344693",
       "evals/test-cases.md": "baa1bc49ad5c48c2ea8dcaa76a210efea6e07b427a218c4e8a28d8280ff787d0",
       "references/quality-gates.md": "001e6f4ef936062f8402f33ea71e12914cfe8f6de094e900a81d1f6e910eb458",
       "references/workflow-playbook.md": "7f162d7afbe02ca8d5f7e6ca4ca2449c6b30ec834c1d2fd9e6ca49fef5a9f3fe",
@@ -223,17 +223,17 @@
     "persian-document-formatter-qa": {
       "CHANGELOG.md": "de4700ac14ecfffe9a778efcab8c1d91ba9c94cff18326465a20b8db8b3bf7e3",
       "README.md": "931224211a0b5a0c53a4e506e56b07566295684be58090d673f6d5e18c56fc3c",
-      "SKILL.md": "a47463482aebdffa3a2e7895eb2637099f5e912dcff93ad99337bc5eb3c49531",
+      "SKILL.md": "a0355b4aa0bc74129fc911a6fcf4fda8b421e8a27f4eeab8545b41bea239951f",
       "evals/test-cases.md": "ca41139ebb9c422fe4c9bdaa0e9ccb73cd5a74792316fea3bc9432d105922312",
       "references/persian-unicode-policy.md": "26c4ac6bc957510e84b5a2e107f77b229ad7ed2567e7f5e6c23d613b387f1c3d",
       "references/word-rtl-ooxml.md": "62be050acfc4bc6822db6fbbbe7856b66379a473c2bc50a459da260b125c00a4",
       "references/word-wildcards-regex.md": "7f2aa8208c4efce6b455bacf277fbe7658ab06c563a34f43c6bb82456b71cb13",
-      "requirements.txt": "bdaef6e7b831f56d41f9fc7c09327717a8cb83da0bdac7de80df2dfe57eb551d",
-      "scripts/docx_audit.py": "698310c4783bda2f69ff1c8baa901195bc35879ec93e3e5f5410fdbe7435a859",
+      "requirements.txt": "4724f58145fc5680dd02f2828bb1a3734ad5f87b3eec20ed6e2fd9034ad81523",
+      "scripts/docx_audit.py": "e3083a20baec9a7b7b17a857548ac007d7c911191d882de7c71854bae76dd610",
       "scripts/word_formatters.bas": "b503c053484d709bf863ab25a80a1571a77aa9691035d8c03357c0a055a338de",
       "templates/audit-report.md": "13a5535cb0cd8d4727f8da7894b8408433d61f9c33d1ec49bc2d63a4333f9b0b",
       "templates/formatting-profile.example.json": "6c43d12c90282bd3cb15dde79a0cdb747cd5febcf8cb699c50925e41fa17597b",
-      "tests/test_docx_audit.py": "5cad1a3131dab2005cd174767c0deb4409c9a1c8bc1c810379c81e8c4616921b"
+      "tests/test_docx_audit.py": "77cb7a7cb4fa04cbe24109b1e18c0205a145942e8d9f97d504b2c6ef4fb6d878"
     },
     "persian-language-editor": {
       "SKILL.md": "2e26a2429551bad316d6fefe96513d7c37d0cd6a57e221c61e53d615d220a847",
@@ -282,17 +282,17 @@
       "templates/product-decision-record.md": "c8a09289a7aa2c7f74a0b4b6a1089f2c050210504467da815c84334cd899f38c"
     },
     "project-skill-orchestrator": {
-      "SKILL.md": "a124c73804eb0b9ab68fe535362e23c697702dc910dcd7f40feaefbc40b84f6e",
+      "SKILL.md": "83b5e1b4451fa1362ec6d2b80c8c198fd983d742cc909dc885e3d9753318571d",
       "evals/test-cases.md": "f1ca61572e18c4d5f78a10885a92e69ea761ca1fa1489a9362ee039d584e6efa",
       "templates/output.md": "57846ab1669179f48a6e5d210a4b08b79a1fe94304dffedefbb2789f80e6263a"
     },
     "reference-record-verifier": {
-      "SKILL.md": "214f57dc48199555397ee2627d48cd6090b5e4a187a5d372f1581da9b7db616d",
+      "SKILL.md": "c4e2c837be8b3a38a9ca7da2231e13730394dde72fe1283d3db910efd34ca0e1",
       "evals/test-cases.md": "1b75ce622e83b8f1478ea3fc2757e4a743ed3f1ca031ca872301738381b82e69",
       "templates/output.md": "05f76fc6ca9438eab0be564c8517bee979dfca8239019e16a752c69b6c77befd"
     },
     "reference-recovery-citation-auditor": {
-      "SKILL.md": "5dd621a652f5f1b0fa8843325701e4d2055a1f3907ab1bc1749d4de261d4f842",
+      "SKILL.md": "4f04ef054f946cddc335e9c1fd5d085700c798041d054eb9a6fb8f879f4610ac",
       "evals/test-cases.md": "dea7c140dbc7028bb7f8077fe1c7055b4536fba0ab3672be4b38b55fd2c458ee",
       "references/quality-gates.md": "5b9a856e31130dbb4f6aadee1d9396439c5249c8757e64ce06ed0626b0e73605",
       "references/workflow-playbook.md": "2c51ba99ba5243875304547b04b970c0dacba9503c9bc67bc90ba3e0b1b919a0",
@@ -300,45 +300,45 @@
       "templates/intake.md": "d0780d65174340af2b3c72d93500a0f9e968656ec42753dd1f1d085044e28bd4"
     },
     "research-design-methodology-auditor": {
-      "SKILL.md": "56b28c509b3df3299ab4116de1e2b4bda3738d864bc2cc6dddbe025f35ba375f",
-      "evals/test-cases.md": "8e15d17b8ac05da9269f9b705f1a96ad10e252976021e78e4bc0f1eec4a6cc88",
-      "references/study-profiles.md": "475e032e699619a53a1e4a35dbd0bc4732412c602af71cc245ba701045cbb6ae",
+      "SKILL.md": "6467c8b00e8c566e5a8c708c17b08ce31cdde0b73c84a21a87db26e1723362cb",
+      "evals/test-cases.md": "3ddf2c7856da4621c5e80e657b65cc183b5d0306ee8b746439bc7c4692fc34e0",
+      "references/study-profiles.md": "29dafcbc6ea26ee5d26fede84ed650458f39cd8ce16f2dc6d3cebdcc584a1b30",
       "templates/alignment-matrix.csv": "ea190c3ca6d4f4d5e3326511f55e6a38248772889fb51d08630ca2f1c2897cbe",
       "templates/audit-report.md": "15bae47d6f49d6dc43ea4b197642402764f2234e039e11e678ae5810666dc8fb"
     },
     "research-resource-discovery": {
-      "CHANGELOG.md": "dd758b38afcd95f85e996b0e9e37e612bbb76b06fab39dce2908ab0b769059b6",
-      "README.md": "c6df3f1cbaad817bb1e726a8daf09deb797106e0644a63f6d3305d98c0200496",
-      "SKILL.md": "c5b8848dfe12a31e0fcb5e2114be7d3f81a79f247608dbafec9ae16f46d5f6ad",
+      "CHANGELOG.md": "a62c64aaf29279554dfbf995bb78b9fa089d866f4d23de3e1080ff160b50534d",
+      "README.md": "07c15a75ad4ec1f2824f09387c951402e5a682d14465e234e40741b10f107352",
+      "SKILL.md": "b2a194e20f2ce5b7190be2d8997da3ca13430d498e64178e911289482ca7f539",
       "evals/test-cases.md": "7a2c63b773b68f701bcecbd78b9f7190349eb642fe5a058c7378264ab08509e8",
-      "references/api-integration.md": "afceeba778e7a910f97f108ef9487a3f1b683b045e3f55695ca15a27ad24a901",
+      "references/api-integration.md": "bf9450cd36d577f3f6d1427b595ca35e30f1414c46c5a6a227d422be7050f9ee",
       "references/iranian-source-profile.md": "7d4cc7263e77c8cf9fd04507509704f4cfd845705dd380b5dcfa080a00969ef0",
       "references/search-methodology.md": "1b726be9cfa006cdadafcf24dc3c633ad82ebe26affc9216c6afc3a175629ab6",
-      "references/search-workflow.md": "7077bbdf44880dd12103dfdc384907a82a25ee58acd0164eb7dc5993d918b735",
+      "references/search-workflow.md": "b782312c4fb513fbe9372b10937a46486e9b8d8f426b4f71b2d43e29556c7d99",
       "references/source-map.md": "c02ece6e7e36032232c6acbfc40961901a00582d49e6df827b8e9cf9943b14a7",
       "references/source-registry-guide.md": "f3f01e141a4119e49ee5d8a9ba204c9c07492c5ca421d4d7e6e019876566121a",
       "references/source-registry.json": "a3e291bf193cb006eb598048cb0c716ed0e3f2e7a1ab695fbc7fed31b2f4c42d",
       "references/systematic-search-reporting.md": "7c9113032c962f4c27190cdbe54d1d511a763ab40b0e17d2d4e9c3f8b1a1eeff",
       "references/verification-and-access.md": "3fa545b6f7efd1134a9ee52f47639f9ede32f9f54d9a11ecbf11da144a5c6bd6",
-      "scripts/deduplicate_records.py": "7fa95456b4db3a73a5aa0bc83fa76ac401864efe4a07331fca1002d381f60f6a",
-      "scripts/federated_search.py": "917d298f2c62d1b31e3bfcdadfcfab4269e75551ce4fc0aff3e3f2cf7f13acfd",
+      "scripts/deduplicate_records.py": "98f4bd6c038e07241cf67d8f22c51aa7d21b12c3f1afe345f6e685a43b4573a7",
+      "scripts/federated_search.py": "227c1fb35bcd85b306c14efd3bd7910cec3f125b636131ea339265e256310819",
       "scripts/validate_registry.py": "0b4c78a52ef2947a7697ca0767a038d99dd74b2dc95c01204dbaeedfa12327d4",
       "templates/discovery-report.md": "a148fb5810ba5482fd090b368d67b697ab01b7889fe77d59573af8f412aebb27",
       "templates/evidence-matrix.csv": "1a45c7e59545358e3b246d79d1f5cb7bbc6e28fe95268750519e0aeba6ae981d",
       "templates/search-log.csv": "7f7c9f215a3b1fef25e1d35b30506ac213f37a21891989bfd9bff0e42047df8c",
       "templates/search-plan.md": "6ad64d5eac9e86e7228f1270bd57ef0330bbeb387aba44232c6dbc9b7585cb2c",
       "templates/source-ledger.csv": "ea9c9d01ec915b8962537e4962ce48102e8ce3bee95202fc6b7fc58bdf924993",
-      "tests/test_deduplicate_records.py": "d9ef23da913f5460774adc0d15917287390ed39a6c6818e91bc1b012df30bfa0",
-      "tests/test_federated_search.py": "87f60095c690605e108fd880183f3cffdd35b447556b3d62206fa56e81f4186d",
-      "tests/test_validate_registry.py": "176b506e288c9f82cb3e80b6e90576417a41852ca8c9c850525baa48d9a6b4b2"
+      "tests/test_deduplicate_records.py": "9e806a536ee942f0c47e39583d03c9fee0dd776394a8f4dc637c20e0b336cbd1",
+      "tests/test_federated_search.py": "9cb49b689de0e26a09268d89f1709b4bf03fbc359d53219d3365e6fa53422f3e",
+      "tests/test_validate_registry.py": "8a00c68cdcb4b73eddb51a1eb61fc5192e08d2226ce67ce8a648e413553a496b"
     },
     "research-to-document-enricher": {
-      "SKILL.md": "3bd5bc96a4ad06c4940f2ff598c6b4a34165be116d0feb3e30d07e5dc676e038",
+      "SKILL.md": "b172916c9a31d34e782184ecf7631d38c370c88b20597038e2f3c01ae973802d",
       "evals/test-cases.md": "22753059582a1886772cb886e99861b5948b59d607693d434e5c3d402ce7172f",
       "templates/output.md": "aa196b2c3c70c662a9a62cc6dcc27fcdb8ff5fa00b15c0dc364af594d5e5b190"
     },
     "safe-batch-file-text-automator": {
-      "SKILL.md": "58cc989f52850b6e8e31ca587afda3dfaaad358e794d0d9f063600ce1793756f",
+      "SKILL.md": "34c5b53aacaecb50e3a0c4d274d28a848e1febc8d05edbcf6a80c3c90512a23c",
       "evals/test-cases.md": "aa6217e01b7bb678d5f94094fd222b9d0d972f7d0f67282b74148cb67dd25a48",
       "references/quality-gates.md": "6e6bd8bf793102ff0c588ba368630e54c639557d36d2caaa81e488110aa190ce",
       "references/workflow-playbook.md": "d882a5a9cabe1b9beaae1b11eaf629da7453d07fe5859bfa38f1c0dbc3aaafe4",
@@ -346,16 +346,16 @@
       "scripts/plan_apply.py": "c7bf32905baa410b1495918ab545ee3e9df339a17b8cf27aa42e4924a89ea345",
       "scripts/safe_replace.py": "3c619717cb3c165ff85823f06c2201138feb93745953f680d371890a0404d3ea",
       "templates/deliverable.md": "9671c5276f5ee85b74293b9f644b950bc13f750c7a35d40f56efe6168081c2c4",
-      "templates/intake.md": "fd2eae993a8a4edd6f0c29a28a3a7c0d35e90aae4d5834e0fb16b845178e4498"
+      "templates/intake.md": "bf9f6b9e87fe839bf4a1d21029c2f1d4f2e82cf6ad934ef27fba406ee9ae91a9"
     },
     "safe-batch-text-replacement": {
-      "SKILL.md": "48bb76e43f01b0a3322abbc5db4676a327707b8e9b748339bc5b67224387f8d5",
+      "SKILL.md": "927275e1e9ec51437badd6f5c4d48806a5d75db6c9003c6d03763262a2ffff22",
       "evals/test-cases.md": "b134bc382612cc43251361dc6bb35f78e3f3fe342bb26b540f204f0c9a44ca0f",
       "scripts/safe_replace.py": "3c619717cb3c165ff85823f06c2201138feb93745953f680d371890a0404d3ea",
       "templates/output.md": "71ecb29c01ee880cfe8ca6d0f7020cb8cb9050b193821b4104d8232d5b531a3a"
     },
     "safe-file-batch-organizer": {
-      "SKILL.md": "9d0cca9ce839cb2be850e8fb22fc113704a6112d0fd4806b1b3d600ea9978ae1",
+      "SKILL.md": "1b41e75eec3e0568f25e1730f137117ea9b88fa7fb17f4982341c308dcdd08d8",
       "evals/test-cases.md": "7fe7ac4502761cb8ae7585ee641b6767ecb69609dbb56668865168e8fb8711f9",
       "examples/move-plan.example.json": "dc376861940e3e0ec7ab535c34e40b7df8a8832e656c45aa814c45dc1db00d31",
       "scripts/file_plan.py": "fdda77f0117c7fe566ea892bfa3e6d608d2a2bad591b66d7c7de1c4928775d6f",

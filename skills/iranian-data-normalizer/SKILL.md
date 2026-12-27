@@ -4,7 +4,7 @@ description: Normalize and syntactically validate supplied Iranian-format data w
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: beta
 ---
 
