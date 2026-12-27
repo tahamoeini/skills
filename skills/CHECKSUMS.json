@@ -229,11 +229,11 @@
       "references/word-rtl-ooxml.md": "62be050acfc4bc6822db6fbbbe7856b66379a473c2bc50a459da260b125c00a4",
       "references/word-wildcards-regex.md": "7f2aa8208c4efce6b455bacf277fbe7658ab06c563a34f43c6bb82456b71cb13",
       "requirements.txt": "bdaef6e7b831f56d41f9fc7c09327717a8cb83da0bdac7de80df2dfe57eb551d",
-      "scripts/docx_audit.py": "23133f697d2342c34e828257a61c3da0ec6794ae5a9ed149dcee86e1b5d17223",
+      "scripts/docx_audit.py": "795da1f014a6431f5d08e9531b5eea62dd4aadc94ae64971a2f0bc7f7198be84",
       "scripts/word_formatters.bas": "b503c053484d709bf863ab25a80a1571a77aa9691035d8c03357c0a055a338de",
       "templates/audit-report.md": "13a5535cb0cd8d4727f8da7894b8408433d61f9c33d1ec49bc2d63a4333f9b0b",
       "templates/formatting-profile.example.json": "6c43d12c90282bd3cb15dde79a0cdb747cd5febcf8cb699c50925e41fa17597b",
-      "tests/test_docx_audit.py": "1bb6fdf40554e2d03897a4c4b74234538ea35169f28a706ffcee2dd554fb1bcb"
+      "tests/test_docx_audit.py": "1bdc949572641c5cc2576d2d54597cf07db3db5017e255ff7a9e324e73bbc070"
     },
     "persian-language-editor": {
       "SKILL.md": "2e26a2429551bad316d6fefe96513d7c37d0cd6a57e221c61e53d615d220a847",
