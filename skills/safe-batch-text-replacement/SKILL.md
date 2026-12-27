@@ -4,11 +4,15 @@ description: "Preview and apply exact case-sensitive replacements across support
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
 # Safe Batch Text Replacement
+
+## Tool scope and host enforcement
+
+Read files within the approved root; preview by default. Write only explicitly approved matches with external backup and explicit apply. No network. These are intended limits, not runtime permissions. Verify the host can enforce the stated scope and prompts; if not, offer a plan or manual instructions instead of executing helpers.
 
 ## Start here
 
@@ -33,7 +37,7 @@ Make predictable text-only bulk edits while proving the intended files and chang
 - Root directory, inclusion pattern, exact text to find, and replacement text.
 - Encoding expectations, preview or apply intent, and an external backup location for apply. The helper uses a case-sensitive match.
 
-If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
+If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Workflow
 

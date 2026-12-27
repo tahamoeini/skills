@@ -1,14 +1,24 @@
-import importlib.util
+import sys
 import pathlib
 import unittest
+import tempfile
+from unittest.mock import patch
+import io
 
-SCRIPT = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "deduplicate_records.py"
-SPEC = importlib.util.spec_from_file_location("deduplicate_records", SCRIPT)
-module = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(module)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
+import deduplicate_records as module
 
 
 class DeduplicateTests(unittest.TestCase):
+    def test_cli_refuses_to_overwrite_input(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = pathlib.Path(td) / "records.json"
+            original = '{"records":[]}'
+            path.write_text(original, encoding="utf-8")
+            with patch("sys.stderr", new=io.StringIO()):
+                self.assertEqual(module.main([str(path), "--output", str(path)]), 2)
+            self.assertEqual(path.read_text(encoding="utf-8"), original)
+
     def test_same_doi_is_merged(self):
         records = [
             {"provider": "openalex", "title": "A study", "doi": "https://doi.org/10.1/ABC", "authors": ["A B"], "year": 2024},

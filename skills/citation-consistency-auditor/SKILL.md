@@ -4,7 +4,7 @@ description: "Match in-text, numbered, footnote or endnote citations to bibliogr
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -34,7 +34,7 @@ Find inconsistencies between a manuscript's citations and its reference list whi
 - Citation style and edition, including local exceptions.
 - Treatment of footnotes, tables, figure notes, secondary citations, and non-Latin names.
 
-If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
+If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Workflow
 

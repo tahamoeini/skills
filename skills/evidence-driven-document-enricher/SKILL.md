@@ -4,7 +4,7 @@ description: "Fill specific evidence gaps in an existing document, integrating v
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -37,7 +37,7 @@ Improve an existing document by adding relevant, verifiable evidence exactly whe
 - Source requirements: date range, language, peer-reviewed or official sources, geographic scope.
 - Preservation rules and whether new sections may be added.
 
-If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Scope and related skills
 

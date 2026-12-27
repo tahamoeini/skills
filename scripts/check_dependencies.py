@@ -17,11 +17,11 @@ def parse(path):
             continue
         match = LINE.fullmatch(clean)
         if not match or clean.startswith(("-", ".", "/")):
-            raise ValueError(f"{path.relative_to(root)}:{number}: use a plain package requirement")
+            raise ValueError(f"{path}:{number}: use a plain package requirement")
         name, spec = match.groups()
         key = re.sub(r"[-_.]+", "-", name).casefold()
         if key in requirements:
-            raise ValueError(f"{path.relative_to(root)}:{number}: duplicate dependency {name}")
+            raise ValueError(f"{path}:{number}: duplicate dependency {name}")
         requirements[key] = (name, spec.replace(" ", ""))
     return requirements
 

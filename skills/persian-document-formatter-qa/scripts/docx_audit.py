@@ -90,8 +90,8 @@ def _visible_run_text(run: etree._Element) -> str:
 
 
 def _load_xml(data: bytes, part_name: str) -> etree._Element:
-    upper = data[:4096].upper()
-    if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:
+    # Inspect the entire bounded XML part; declarations can occur beyond 4 KiB.
+    if re.search(rb"<!DOCTYPE|<!ENTITY", data, flags=re.IGNORECASE):
         raise ValueError(f"Unsafe DTD/entity declaration in {part_name}")
     parser = etree.XMLParser(
         resolve_entities=False,
@@ -101,7 +101,11 @@ def _load_xml(data: bytes, part_name: str) -> etree._Element:
         recover=False,
         remove_comments=False,
     )
-    return etree.fromstring(data, parser=parser)
+    root = etree.fromstring(data, parser=parser)
+    # Parsed metadata covers UTF-16 and DTD declarations beyond the preamble.
+    if root.getroottree().docinfo.doctype:
+        raise ValueError(f"Unsafe DTD/entity declaration in {part_name}")
+    return root
 
 
 def _sample(text: str, limit: int = 120) -> str:
@@ -385,11 +389,12 @@ def main() -> int:
         report = audit_docx(args.docx, include_samples=args.include_samples, max_samples=args.max_samples)
         rendered = json.dumps(report, ensure_ascii=False, indent=2)
         if args.output:
-            output = args.output.expanduser().resolve()
-            if output == args.docx.expanduser().resolve():
+            output = args.output.expanduser().absolute()
+            if output.resolve() == args.docx.expanduser().resolve():
                 raise ValueError("Report output must not overwrite the source DOCX.")
             output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_text(rendered + "\n", encoding="utf-8")
+            with output.open("x", encoding="utf-8") as handle:
+                handle.write(rendered + "\n")
         else:
             print(rendered)
         return 0

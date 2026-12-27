@@ -1,11 +1,9 @@
-import importlib.util
+import sys
 from pathlib import Path
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "persian_text_normalizer.py"
-SPEC = importlib.util.spec_from_file_location("persian_text_normalizer", SCRIPT)
-NORMALIZER = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(NORMALIZER)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import persian_text_normalizer as NORMALIZER
 
 
 class PersianTextNormalizerTests(unittest.TestCase):

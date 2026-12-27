@@ -43,7 +43,7 @@ Before searching, identify the tools actually available in the current agent env
 
 Use the most direct permitted method. Prefer documented public APIs for repeatable metadata retrieval; use native search/browser tools for web discovery and services without usable public APIs. Do not assume that a website listed in the registry is connected or queryable.
 
-If Python and network access are available, the optional scripts/federated_search.py can query its supported public APIs. Read references/api-integration.md first. The script is an optional adapter, not a requirement for using the skill.
+If Python and network access are available, the optional scripts/federated_search.py can query its supported public APIs. Read references/api-integration.md first. Confirm the query and selected destinations before using the required --allow-network switch. The script is an optional adapter, not a requirement for using the skill.
 
 ### 4. Generate and distribute queries
 

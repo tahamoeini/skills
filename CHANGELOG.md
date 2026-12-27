@@ -2,6 +2,10 @@
 
 ## Unreleased — candidate for v0.5.0 (beta)
 
+- Security hardening: require opt-in for research API egress; restrict HTTPS provider hosts, reject redirects, escape untrusted CSV formula text and refuse report overwrites. Harden DOCX DTD rejection and add offline regressions.
+- Clarify intended local helper scope and human authorization boundaries; retain explicit host-level permission limitations. Replace fixed-path dynamic test loading with standard imports and regenerate package versions and catalog metadata.
+- Add pinned SkillSpector static scanning with independent coverage checks and no scanner suppressions; maintain the raw risk gate. Narrowly document a generated-checksum false positive in Gitleaks; clarify Dependabot workflow eligibility and reject stale candidate revisions.
+
 - Upgraded requirements lifecycle, model benchmark validity, evaluation troubleshooting, multilingual document QA and presentation acceptance guidance.
 - Added 16 focused universal, Persian-language and Iranian regional skills. Consolidated Iranian research discovery and payments into existing packages with opt-in profiles.
 - Added requirement/decision schemas, evidence and skill contracts, artifact acceptance profiles, a synthetic Persian evaluation suite, private-profile schema, Persian normalizer tests and a bidi-control CI check that permits ZWNJ/ZWJ.

@@ -4,7 +4,7 @@ description: "Diagnose an observed software, dependency, configuration or runtim
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -38,7 +38,7 @@ Find the most likely cause of a technical problem through controlled tests while
 - Expected behavior versus actual behavior.
 - Constraints on downtime, data loss, network access, and rollback.
 
-If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Scope and related skills
 

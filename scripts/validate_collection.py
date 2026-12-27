@@ -57,6 +57,9 @@ def inspect(root, dirs):
         for path, content in build_catalog.generated().items():
             if not path.exists() or path.read_text(encoding="utf-8")!=content:
                 errors.append(f"{path}: generated artifact drift; run build_catalog.py")
+                if path == root / "skills/CHECKSUMS.json":
+                    expected = json.loads(content)["packages"]
+                    errors.extend(build_catalog.check_checksum_drift(root, expected))
         checks=[
             (root/"skills/collection.json",root/"schemas/collection.schema.json"),
             (root/"skills/REGISTRY.json",root/"schemas/registry.schema.json"),

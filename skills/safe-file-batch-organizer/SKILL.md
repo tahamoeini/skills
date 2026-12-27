@@ -4,11 +4,15 @@ description: "Plan and validate bulk file renames and moves; optionally execute 
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
 # Safe File Batch Organizer
+
+## Tool scope and host enforcement
+
+Read scoped files and plan metadata; default to plan validation. Move files only after explicit authorization and protected staging/journal checks; no network. These are intended limits, not runtime permissions. Verify the host can enforce the stated scope and prompts; if not, offer a plan or manual instructions instead of executing helpers.
 
 ## Start here
 
@@ -33,7 +37,7 @@ Organize files predictably without losing data, following symlinks unexpectedly,
 - Source and destination roots, naming/organization rules, inclusion/exclusion patterns, and conflict policy.
 - Archive types and any overwrite, symlink, hidden-file, or metadata-preservation requirements.
 
-If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
+If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Workflow
 

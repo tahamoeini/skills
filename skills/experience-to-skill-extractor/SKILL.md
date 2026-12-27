@@ -4,7 +4,7 @@ description: "Extract a portable Agent Skill from a repeatable workflow, executi
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -38,7 +38,7 @@ Help people convert practical experience into a reusable capability without copy
 - Known constraints, edge cases, and quality criteria.
 - Publication target, compatibility needs, attribution, and license preference.
 
-If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Scope and related skills
 
@@ -113,7 +113,7 @@ A deliverable is not complete until the relevant checks below have been addresse
 - Private source artifacts: extract generalized lessons and discard identifying content.
 - Tool-specific process: create a portable core plus optional tool-specific adapter.
 - No objective quality gate: help define measurable acceptance checks before claiming the skill is ready.
-- Unclear license: do not assume permission to redistribute third-party content or grant an open-source license.
+- Unclear license: require documented redistribution rights and licensing authority before including third-party content.
 
 ## Example
 

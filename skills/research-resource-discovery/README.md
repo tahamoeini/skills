@@ -25,13 +25,13 @@ Copy this complete research-resource-discovery directory into the skill director
 The federated search utility uses only Python's standard library and does not require third-party packages.
 
 ~~~bash
-python scripts/federated_search.py --query "organizational learning and artificial intelligence"
+python scripts/federated_search.py --allow-network --query "organizational learning and artificial intelligence"
 ~~~
 
 Select providers and result limits:
 
 ~~~bash
-python scripts/federated_search.py \
+python scripts/federated_search.py --allow-network \
   --query "dynamic capabilities artificial intelligence" \
   --providers openalex,crossref,semantic_scholar,europe_pmc,arxiv,datacite \
   --limit 25 \
@@ -51,16 +51,16 @@ Optional credentials are read only from explicitly named environment variables:
 | NCBI_EMAIL | Optional registered developer contact for NCBI E-utilities |
 | NCBI_TOOL | Registered NCBI tool name; defaults to AtlasResearchDiscovery |
 
-Use --email to provide a contact address where a provider recommends one (for example, Crossref's polite pool). NCBI uses the separate NCBI_EMAIL and NCBI_TOOL environment variables for registered developer/tool identification; do not substitute an end user's email. Do not put keys in command history, source files, exported records, or chat messages. The script does not read .env files.
+Use --email to provide a contact address where a provider recommends one (for example, Crossref's polite pool). NCBI uses the separate NCBI_EMAIL and NCBI_TOOL environment variables for registered developer/tool identification; do not substitute an end user's email. Do not put keys in command history, source files, exported records, or chat messages. Credential discovery in files, including dotenv configuration, is prohibited.
 
 Examples:
 
 ~~~bash
 # Query only Crossref and OpenAlex
-python scripts/federated_search.py --query "fintech platform innovation" --providers openalex,crossref
+python scripts/federated_search.py --allow-network --query "fintech platform innovation" --providers openalex,crossref
 
 # Export JSON, then produce a conservative duplicate report
-python scripts/federated_search.py --query "AI-enabled work" --output results.json
+python scripts/federated_search.py --allow-network --query "AI-enabled work" --output results.json
 python scripts/deduplicate_records.py results.json --output deduplicated.json
 
 # Validate the bundled source registry
@@ -117,3 +117,5 @@ research-resource-discovery/
 
 
 The network helper bounds each response at 16 MiB and makes limited retries for transient errors; retry delays respect numeric or HTTP-date Retry-After within a 60-second cap. Network tests use fixtures, not live API calls. Search queries and provider-required credentials are sent to selected providers (NCBI may use a query parameter for its registered API key); avoid private data in queries. The local source registry is a discovery map, not a current guarantee of provider access.
+
+The CLI requires explicit `--allow-network` after reviewing the query, chosen providers and configured provider identities. Requests are HTTPS-only to the seven implemented provider hosts; redirects fail closed. Use a fresh output path: existing files are never overwritten. Spreadsheet CSV exports escape untrusted formula-like text; JSON preserves the original metadata.

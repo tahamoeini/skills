@@ -4,11 +4,15 @@ description: "Audit supplied datasets for schema, missingness, uniqueness, valid
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
 # Data Quality and Validation Auditor
+
+## Tool scope and host enforcement
+
+Read only user-selected datasets; keep the CSV profiler read-only. Create separate, user-approved reports; no network or source changes. These are intended limits, not runtime permissions. Verify the host can enforce the stated scope and prompts; if not, offer a plan or manual instructions instead of executing helpers.
 
 ## Start here
 
