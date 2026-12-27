@@ -6,16 +6,24 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-  actions: write
+  contents: read
 
 concurrency:
   group: dependabot-artifacts-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
+  eligibility:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record workflow eligibility
+        run: echo "Dependency artifact synchronization applies only to same-repository Dependabot pull requests."
   regenerate:
-    if: github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: eligibility
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-latest
     steps:
       - name: Check out trusted base revision
@@ -37,6 +45,10 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          if ! git -C candidate merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            echo "Refusing a stale or unrelated Dependabot revision; rebase onto current main first."
+            exit 1
+          fi
           changed="$(git -C candidate diff --name-only "$BASE_SHA...$HEAD_SHA")"
           if [ -z "$changed" ] || printf '%s\n' "$changed" | grep -Evq '^(requirements-dev\.txt|skills/[a-z0-9-]+/requirements\.txt)$'; then
             echo "Refusing to automate a Dependabot PR that changes files outside dependency declarations."

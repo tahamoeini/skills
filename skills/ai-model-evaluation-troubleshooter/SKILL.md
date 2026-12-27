@@ -4,7 +4,7 @@ description: "Use to diagnose an observed AI model or pipeline regression with c
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.4"
+  version: "0.2.5"
   maturity: beta
 ---
 
@@ -33,7 +33,7 @@ Separate model capability from workflow and environment failures, then compare s
 - Representative tasks and expected outcomes, candidate models/workflows, environment and constraints.
 - Failure examples, logs with secrets removed, quality/cost/latency limits, and allowed changes.
 
-If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
+If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Workflow
 

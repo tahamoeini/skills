@@ -4,7 +4,7 @@ description: "Synthesize evidence and turn it into a public-facing visual or pub
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -33,7 +33,7 @@ Preserve evidence meaning while converting it into a clear, accessible visual na
 - Verified source set or evidence matrix, audience, intended decision/learning outcome, platform, dimensions, and language.
 - Brand/accessibility requirements and any data restrictions.
 
-If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
+If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Workflow
 

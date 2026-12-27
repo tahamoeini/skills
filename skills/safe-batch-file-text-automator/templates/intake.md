@@ -7,7 +7,7 @@
 ## File types and encodings
 ## Transformation
 - Find:
-- Replace / output rule:
+- Replacement text or transformation specification:
 - Case-sensitive?:
 - Regex?:
 - Expected number of changes:

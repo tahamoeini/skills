@@ -1,4 +1,6 @@
 import sys
+import io
+from unittest.mock import patch
 import tempfile
 import unittest
 import zipfile
@@ -6,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from docx_audit import audit_docx  # noqa: E402
+from docx_audit import audit_docx, main  # noqa: E402
 
 
 DOC_XML = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -26,6 +28,16 @@ class DocxAuditTests(unittest.TestCase):
             archive.writestr("[Content_Types].xml", b'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>')
             archive.writestr("word/document.xml", document_xml)
             archive.writestr("word/styles.xml", b'''<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/></w:style></w:styles>''')
+
+    def test_report_refuses_existing_output(self):
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "sample.docx"
+            self.make_docx(source)
+            output = Path(td) / "report.json"
+            output.write_text("preserve", encoding="utf-8")
+            with patch.object(sys, "argv", ["docx_audit", str(source), "--output", str(output)]), patch("sys.stderr", new=io.StringIO()):
+                self.assertEqual(main(), 2)
+            self.assertEqual(output.read_text(encoding="utf-8"), "preserve")
 
     def test_counts_structures_and_unicode_signals(self):
         with tempfile.TemporaryDirectory() as td:
@@ -66,6 +78,26 @@ class DocxAuditTests(unittest.TestCase):
             with zipfile.ZipFile(path, "w") as archive:
                 archive.writestr("other.xml", b"<root/>")
             with self.assertRaises(ValueError):
+                audit_docx(path)
+
+    def test_rejects_dtd_beyond_four_kib(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "late-doctype.docx"
+            xml = (b'<?xml version="1.0"?>' + b" " * 5000
+                   + b'<!DOCTYPE w:document [<!ENTITY payload "boom">]>'
+                   + b'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body/></w:document>')
+            self.make_docx(path, xml)
+            with self.assertRaisesRegex(ValueError, "Unsafe DTD/entity"):
+                audit_docx(path)
+
+    def test_rejects_utf16_dtd_beyond_four_kib(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "late-utf16-doctype.docx"
+            xml = ('<?xml version="1.0" encoding="UTF-16"?>' + " " * 5000
+                   + '<!DOCTYPE w:document [<!ENTITY payload "boom">]>'
+                   + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body/></w:document>').encode("utf-16")
+            self.make_docx(path, xml)
+            with self.assertRaisesRegex(ValueError, "Unsafe DTD/entity"):
                 audit_docx(path)
 
     def test_rejects_dtd(self):

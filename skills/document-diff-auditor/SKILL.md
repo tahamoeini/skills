@@ -4,11 +4,15 @@ description: "Compare two existing document versions and report textual, structu
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
 # Document Diff Auditor
+
+## Tool scope and host enforcement
+
+Read only the two user-selected files and write a new report when requested; no source edits or network. These are intended limits, not runtime permissions. Verify the host can enforce the stated scope and prompts; if not, offer a plan or manual instructions instead of executing helpers.
 
 ## Start here
 
@@ -39,7 +43,7 @@ Produce a reliable, explainable account of what changed between two versions wit
 - Whether comparison should ignore whitespace, punctuation, numbering, or formatting.
 - Preferred output: summary, detailed ledger, highlighted copy, machine-readable report.
 
-If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Scope and related skills
 

@@ -11,6 +11,7 @@ import csv
 import datetime as dt
 from email.utils import parsedate_to_datetime
 import json
+import math
 import os
 import re
 import sys
@@ -21,9 +22,15 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-VERSION = "0.1.0"
-USER_AGENT = "AtlasResearchDiscovery/0.1.0 (+https://github.com/tahamoeini/skills)"
+VERSION = "0.2.0"
+USER_AGENT = "AtlasResearchDiscovery/0.2.0 (+https://github.com/tahamoeini/skills)"
 TRANSIENT_HTTP = {429, 500, 502, 503, 504}
+# Only the implemented public API endpoints may receive queries or credentials.
+PROVIDER_HOSTS = frozenset({
+    "api.openalex.org", "api.crossref.org", "api.semanticscholar.org",
+    "www.ebi.ac.uk", "eutils.ncbi.nlm.nih.gov", "export.arxiv.org",
+    "api.datacite.org",
+})
 
 
 class ProviderError(Exception):
@@ -134,12 +141,38 @@ def user_agent(email: Optional[str]) -> str:
     return USER_AGENT
 
 
+class RejectRedirects(urllib.request.HTTPRedirectHandler):
+    """Never forward a credential-bearing request to a redirect destination."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ProviderError("Provider redirect refused; verify the documented endpoint")
+
+
+def validate_provider_url(url: str) -> None:
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        valid = (
+            parsed.scheme == "https"
+            and parsed.hostname in PROVIDER_HOSTS
+            and parsed.port in (None, 443)
+            and parsed.username is None
+            and parsed.password is None
+            and not parsed.fragment
+        )
+    except (ValueError, UnicodeError):
+        valid = False
+    if not valid:
+        raise ProviderError("Request destination is not an approved HTTPS provider")
+
+
 def fetch_bytes(
     url: str,
     headers: Optional[Dict[str, str]] = None,
     timeout: int = 25,
     retries: int = 2,
 ) -> bytes:
+    validate_provider_url(url)
+    opener = urllib.request.build_opener(RejectRedirects())
     request_headers = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5",
@@ -149,7 +182,7 @@ def fetch_bytes(
     for attempt in range(retries + 1):
         request = urllib.request.Request(url, headers=request_headers, method="GET")
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with opener.open(request, timeout=timeout) as response:
                 payload = response.read(16 * 1024 * 1024 + 1)
                 if len(payload) > 16 * 1024 * 1024:
                     raise ProviderError("Provider response exceeds 16 MiB limit")
@@ -584,12 +617,20 @@ def csv_text(records: List[Dict[str, Any]]) -> str:
         row = dict(record)
         row["authors"] = "; ".join(record.get("authors") or [])
         row["identifiers"] = json.dumps(record.get("identifiers") or {}, ensure_ascii=False)
+        # Spreadsheet programs can interpret untrusted metadata as formulas.
+        for key, value in row.items():
+            if isinstance(value, str) and (
+                value.lstrip().startswith(("=", "+", "-", "@"))
+                or value.startswith(("\t", "\r", "\n"))
+            ):
+                row[key] = "'" + value
         writer.writerow(row)
     return output.getvalue()
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-network", action="store_true", help="Authorize sending the query and configured provider identity/keys to the selected external APIs.")
     parser.add_argument("--query", required=True, help="Research query. For cross-provider runs, prefer plain text; Boolean syntax is not translated for every API.")
     parser.add_argument("--providers", default=",".join(PROVIDERS), help="Comma-separated providers: " + ",".join(PROVIDERS))
     parser.add_argument("--limit", type=int, default=20, help="Maximum records per provider (1-100).")
@@ -600,11 +641,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--output", default="-", help="Output path, or - for stdout.")
     args = parser.parse_args(argv)
 
+    if not args.allow_network:
+        parser.error("Explicit --allow-network is required for external API requests")
     if not args.query.strip():
         parser.error("--query cannot be empty")
     if args.limit < 1 or args.limit > 100:
         parser.error("--limit must be between 1 and 100")
-    if args.timeout < 1 or args.delay < 0:
+    if args.timeout < 1 or not math.isfinite(args.delay) or args.delay < 0:
         parser.error("timeout must be positive and delay cannot be negative")
 
     selected = [name.strip() for name in args.providers.split(",") if name.strip()]
@@ -613,6 +656,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         parser.error("Unknown provider(s): " + ", ".join(unknown))
     if not selected:
         parser.error("Select at least one provider")
+    if len(set(selected)) != len(selected):
+        parser.error("Select each provider only once")
+    if args.output != "-" and os.path.lexists(args.output):
+        parser.error("Output already exists; choose a new path")
 
     all_records: List[Dict[str, Any]] = []
     provider_status = []
@@ -650,8 +697,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.output == "-":
         sys.stdout.write(output)
     else:
-        with open(args.output, "w", encoding="utf-8", newline="") as handle:
-            handle.write(output)
+        try:
+            with open(args.output, "x", encoding="utf-8", newline="") as handle:
+                handle.write(output)
+        except OSError:
+            print("Unable to create new output file", file=sys.stderr)
+            return 2
 
     succeeded = sum(1 for item in provider_status if item["status"] == "success")
     return 0 if succeeded else 2

@@ -4,7 +4,7 @@ description: "Design agent workflows involving tools, context, memory, planning,
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
@@ -35,7 +35,7 @@ Use [the output template](templates/output.md) for a reusable handoff. See [the 
 
 ## Quality gates
 
-- Do not assume model, memory, browser, connector or execution support without verification.
+- Verify model, memory, browser, connector and execution support before relying on each capability.
 - No hidden persistence or uncontrolled tool execution.
 
 ## Limits and safety

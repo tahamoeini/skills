@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5 — 2026-12-27
+
+- Require explicit external-search opt-in, restrict HTTPS destinations and refuse redirects. Preserve all seven adapters, Persian query text and raw JSON metadata.
+- Refuse overwriting existing outputs and neutralize spreadsheet formula text in CSV. Add offline regression tests.
+
 ## 0.3.3 — 2026-12-18
 
 - Normalized registry categories, verification dates and validation. Bounded responses, handled HTTP-date Retry-After and reduced leakage in network error reporting.

@@ -4,7 +4,7 @@ description: "Edit a long document and formally audit the revised copy against a
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -33,7 +33,7 @@ Manage a controlled revision from source baseline through edited copy and final 
 - Authoritative original, permitted reference copies, target format, audience, style, and preservation constraints.
 - Formatting rules, citation handling, and output/report requirements.
 
-If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Never ask the user to repeat information already supplied.
+If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Workflow
 

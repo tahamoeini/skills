@@ -36,7 +36,7 @@ The adapter reads only these environment variables:
 - NCBI_EMAIL (registered developer contact for NCBI E-utilities; optional)
 - NCBI_TOOL (registered tool name for NCBI E-utilities; defaults to AtlasResearchDiscovery)
 
-A general contact address can be passed explicitly with --email for providers such as Crossref and OpenAlex; it is not used as the NCBI developer email. Do not hardcode secrets, place them in source control, print them, or write them into result provenance. The script does not load .env files or inspect arbitrary files for credentials.
+A general contact address can be passed explicitly with --email for providers such as Crossref and OpenAlex; it is not used as the NCBI developer email. Do not hardcode secrets, place them in source control, print them, or write them into result provenance. The script reads only the named environment variables and never discovers credentials in files, including dotenv configuration.
 
 ## Operational behavior
 
@@ -52,7 +52,7 @@ A general contact address can be passed explicitly with --email for providers su
 ## Example
 
 ~~~bash
-python scripts/federated_search.py \
+python scripts/federated_search.py --allow-network \
   --query '"AI-enabled work" AND organizational learning' \
   --providers openalex,crossref,semantic_scholar,europe_pmc,arxiv,datacite \
   --limit 30 \
@@ -61,3 +61,5 @@ python scripts/federated_search.py \
 ~~~
 
 Use a real monitored contact address if a provider requests one. The example address is a placeholder and must not be used as a credential or contact identity.
+
+The CLI requires explicit `--allow-network` after reviewing the query, chosen providers and configured provider identities. Requests are HTTPS-only to the seven implemented provider hosts; redirects fail closed. Use a fresh output path: existing files are never overwritten. Spreadsheet CSV exports escape untrusted formula-like text; JSON preserves the original metadata.

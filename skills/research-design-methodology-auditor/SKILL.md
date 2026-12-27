@@ -4,7 +4,7 @@ description: "Audit a study, thesis or proposal for alignment of question, theor
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 

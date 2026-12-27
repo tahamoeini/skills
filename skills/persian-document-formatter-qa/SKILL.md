@@ -5,11 +5,15 @@ license: MIT
 compatibility: Microsoft Word desktop for VBA helpers; Python with lxml for the read-only DOCX audit script.
 metadata:
   author: Taha
-  version: "0.1.3"
+  version: "0.1.4"
   maturity: beta
 ---
 
 # Persian Document Formatter & QA
+
+## Tool scope and host enforcement
+
+Read the user-selected DOCX and write only a new report. Word VBA is optional and requires explicit authorization on a working copy; no network. These are intended limits, not runtime permissions. Verify the host can enforce the stated scope and prompts; if not, offer a plan or manual instructions instead of executing helpers.
 
 ## Start here
 
@@ -46,7 +50,7 @@ If a choice is not specified, preserve the existing formatting and report the de
 ## Workflow
 
 1. **Protect the source.** Keep the original unchanged. Create a working copy, record its filename and SHA-256 when possible, and never overwrite the source. Check whether the file contains tracked changes, comments, content controls, signatures, or protection before editing.
-2. **Inventory before repair.** Run `python scripts/docx_audit.py input.docx --output audit.json` when Python and the declared dependency are available. The script is read-only. Samples are excluded by default; use `--include-samples` only when excerpts are necessary and safe to disclose.
+2. **Inventory before repair.** Run `python scripts/docx_audit.py input.docx --output audit.json` when Python and the declared dependency are available. The script is read-only and refuses existing report destinations. Samples are excluded by default; use `--include-samples` only when excerpts are necessary and safe to disclose.
 3. **Define the text policy.** Separate Persian prose, Arabic quotations, Latin text, identifiers, numbers, and mixed runs. Use `references/persian-unicode-policy.md`. Preserve ZWNJ (U+200C) unless a specific defect is demonstrated. Do not globally replace Arabic yeh/kaf, whitespace, diacritics, tatweel, or numerals.
 4. **Choose the correct editing layer.** Use Word Find & Replace for bounded text/format matches, Word VBA for Word-specific properties, and format-aware OOXML processing for repeatable package-level work. Read `references/word-rtl-ooxml.md` before changing direction or fonts. Do not treat a paragraph's alignment, reading order, run direction, table direction, and section direction as interchangeable.
 5. **Normalize only approved text.** Apply Unicode normalization or character mappings only under an explicit policy. Distinguish Arabic yeh U+064A from Persian yeh U+06CC, and Arabic kaf U+0643 from Persian kaf U+06A9. Preserve quoted Arabic and bibliographic source text unless the user authorizes a specific transformation.
@@ -107,4 +111,4 @@ Use the multilingual document QA skill for general script/locale direction and o
 - [Read-only DOCX audit script](scripts/docx_audit.py)
 - [Evaluation cases](evals/test-cases.md)
 
-Read only the supporting file needed for the current task. The audit script requires `lxml`; install the pinned-compatible dependency from `requirements.txt`.
+Read only the supporting file needed for the current task. The audit script requires `lxml`; install the pinned dependency from `requirements.txt`.

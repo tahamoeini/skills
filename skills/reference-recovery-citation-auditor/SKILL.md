@@ -4,7 +4,7 @@ description: "Use for joint bibliographic identity repair and manuscript citatio
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.3"
+  version: "0.2.4"
   maturity: beta
 ---
 
@@ -37,7 +37,7 @@ Make bibliographies more accurate and auditable by verifying metadata against au
 - Source-verification access (web, DOI registry, library catalog, publisher pages) if available.
 - Rules for handling non-English names, transliteration, institutional authors, and missing dates.
 
-If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Do not ask the user to repeat information already present in the supplied materials.
+If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Scope and related skills
 
