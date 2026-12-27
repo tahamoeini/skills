@@ -1,6 +1,6 @@
 # Skills
 
-This repository contains **54 independently installable beta skills**. Generated from metadata and [collection.json](collection.json).
+This repository contains **55 independently installable beta skills**. Generated from metadata and [collection.json](collection.json).
 
 Use the [discovery tool](../scripts/find_skills.py) to shortlist candidates. Check full skill instructions and negative cases before selection. See [installation](../docs/INSTALL.md), [compatibility](../docs/COMPATIBILITY.md), and [routing relationships](../docs/SKILL_RELATIONSHIPS.md).
 
@@ -18,6 +18,7 @@ Use the [discovery tool](../scripts/find_skills.py) to shortlist candidates. Che
 | [experience-to-skill-extractor](experience-to-skill-extractor/SKILL.md) | Extract a portable Agent Skill from a repeatable workflow, execution trace or documented process, including decision rules, reusable resources and evaluation cases. Not for installing existing skills. | workflow extraction, process codification, skill authoring, استخراج مهارت, تبدیل تجربه به مهارت | 0.2.4 |
 | [persian-speech-processing](persian-speech-processing/SKILL.md) | Evaluate Persian text-to-speech and speech-to-text workflows for intelligibility, naturalness, pronunciation, mixed-language handling, privacy, latency and reproducibility. | Persian ASR, Persian TTS, Persian speech evaluation, گفتار فارسی, ارزیابی تبدیل گفتار | 0.1.0 |
 | [project-skill-orchestrator](project-skill-orchestrator/SKILL.md) | Map a project use case to the smallest suitable Agent Skills, then discover, fetch, install and apply them. Use for skill-library routing or multi-skill work; recommendation-only requests never install packages. | skill discovery, skill installation, skill orchestration, use-case routing, workflow routing, پیدا کردن مهارت, نصب مهارت, هماهنگی مهارت‌ها | 0.1.6 |
+| [skill-security-auditor](skill-security-auditor/SKILL.md) | Audit AI agent skill packages and repositories using NVIDIA SkillSpector static security scanning, evidence-based findings triage and remediation verification. Use before installing, updating or releasing agent skills. | skill security, agent skill audit, prompt injection, supply chain, امنیت اسکیل, ممیزی امنیتی | 0.1.0 |
 | [verified-artifact-acquisition](verified-artifact-acquisition/SKILL.md) | Plan and verify secure acquisition of models, packages, datasets and digital assets with provenance, integrity, licensing and runtime checks. Use when downloading or preparing artifacts. | artifact acquisition, model download, integrity verification, دریافت امن مدل, تأیید یکپارچگی | 0.1.0 |
 | [workflow-failure-analysis](workflow-failure-analysis/SKILL.md) | Reconstruct an observed incident across process steps, systems, teams, queues, or providers; evaluate impact, containment, recovery and prevention. Not for diagram-only requests. | workflow failure, incident analysis, corrective action, تحلیل شکست فرایند, تحلیل ریشه ای | 0.2.3 |
 
