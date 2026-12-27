@@ -90,8 +90,8 @@ def _visible_run_text(run: etree._Element) -> str:
 
 
 def _load_xml(data: bytes, part_name: str) -> etree._Element:
-    upper = data[:4096].upper()
-    if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:
+    # Inspect the entire bounded XML part; declarations can occur beyond 4 KiB.
+    if re.search(rb"<!DOCTYPE|<!ENTITY", data, flags=re.IGNORECASE):
         raise ValueError(f"Unsafe DTD/entity declaration in {part_name}")
     parser = etree.XMLParser(
         resolve_entities=False,
