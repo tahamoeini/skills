@@ -305,6 +305,18 @@
       "required": false,
       "to": "iranian-business-correspondence",
       "type": "optional"
+    },
+    {
+      "from": "ai-workflow-security-privacy-reviewer",
+      "required": false,
+      "to": "skill-security-auditor",
+      "type": "specialize"
+    },
+    {
+      "from": "verified-artifact-acquisition",
+      "required": false,
+      "to": "skill-security-auditor",
+      "type": "handoff"
     }
   ],
   "schema_version": 2,
@@ -514,7 +526,8 @@
         "STRIDE"
       ],
       "related_skills": [
-        "ai-agent-workflow-architect"
+        "ai-agent-workflow-architect",
+        "skill-security-auditor"
       ],
       "required_tools": [],
       "skill_id": "ai-workflow-security-privacy-reviewer",
@@ -2543,6 +2556,52 @@
     },
     {
       "aliases": [],
+      "category": "AI and workflows",
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Audit AI agent skill packages and repositories using NVIDIA SkillSpector static security scanning, evidence-based findings triage and remediation verification. Use before installing, updating or releasing agent skills.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "skill-security-auditor/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Write a generic payment product requirements document with acceptance criteria, without any agent skill or security assessment."
+      ],
+      "network_access": "optional",
+      "optional_tools": [
+        "NVIDIA SkillSpector CLI (optional)",
+        "JSON and SARIF reports"
+      ],
+      "related_skills": [
+        "ai-workflow-security-privacy-reviewer",
+        "verified-artifact-acquisition"
+      ],
+      "required_tools": [],
+      "skill_id": "skill-security-auditor",
+      "synonyms": [
+        "NVIDIA SkillSpector",
+        "skillspector scan",
+        "agent skill security scanner",
+        "اسکن امنیتی مهارت"
+      ],
+      "tags": [
+        "skill security",
+        "agent skill audit",
+        "prompt injection",
+        "supply chain",
+        "امنیت اسکیل",
+        "ممیزی امنیتی"
+      ],
+      "tool_terms": [
+        "NVIDIA SkillSpector CLI (optional)",
+        "JSON and SARIF reports"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
       "category": "Product and engineering",
       "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
       "description": "Translate defined business or product requirements into engineering-ready system behavior, constraints, data and interfaces, acceptance and operational criteria. Do not invent implementation contracts.",
@@ -2655,7 +2714,8 @@
       ],
       "related_skills": [
         "ai-model-evaluation-troubleshooter",
-        "ai-model-workflow-benchmark-selector"
+        "ai-model-workflow-benchmark-selector",
+        "skill-security-auditor"
       ],
       "required_tools": [],
       "skill_id": "verified-artifact-acquisition",

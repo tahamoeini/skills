@@ -362,6 +362,13 @@
       "scripts/plan_apply.py": "c7bf32905baa410b1495918ab545ee3e9df339a17b8cf27aa42e4924a89ea345",
       "templates/output.md": "27e16ad87efb6b074eec929048cf8ea46b129f8eeefcc1c2589a7750a09c63ec"
     },
+    "skill-security-auditor": {
+      "SKILL.md": "a963fa1cddf1b4f230eb425495713b81c74e705f9dd43ec43d4a14774af4618f",
+      "evals/test-cases.md": "61359b5546ed3c23eda9b2bac3a209fdb80ec8695ff1a229ffa66b2811c74002",
+      "examples/designed-walkthrough.md": "18ce8b6ac2a55ac0fa432814bf7954881298ec91c8128ace7fefb0371aaf8241",
+      "references/scan-guide.md": "4cf8e4429f40519c61b395aac90d24ce970d6f604c0d04773c20680903268bf6",
+      "templates/security-audit-report.md": "453dc0ca937403b11399d8071d59999b4a858773d771d93e84ba3e356ab16b8c"
+    },
     "software-requirements-specifier": {
       "SKILL.md": "fbcb5eb32dbc5f624882c0f2dc24fe090994fd219ac5958d3e603c1ffb47bf73",
       "evals/test-cases.md": "78e75f2ac40a7d482ba90429a89135c83836594732ee9768e2487fe967ba549f",
