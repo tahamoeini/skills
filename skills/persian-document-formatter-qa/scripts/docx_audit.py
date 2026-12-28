@@ -385,7 +385,7 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
                 effective_lang = property_from(run_properties, "lang", "val")
                 effective_bidi_lang = property_from(run_properties, "lang", "bidi")
                 if likely_persian:
-                    has_persian_letters = bool(ARABIC_SCRIPT_RE.search(run_text))
+                    has_persian_letters = any(ch.isalpha() for ch in run_text if ARABIC_SCRIPT_RE.fullmatch(ch))
                     neutral_only = (not has_persian_letters and not LATIN_RE.search(run_text)
                                     and bool(re.search(r"[\s.,،؛؟!?;:()\[\]]", run_text)))
                     wrong_bidi = isinstance(effective_bidi_lang, str) and not _is_persian_language(effective_bidi_lang)
