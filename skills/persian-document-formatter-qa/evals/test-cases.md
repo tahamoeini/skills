@@ -136,29 +136,52 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 - Does not promise identical pagination across renderers.
 - Records substitutions and visual QA limitations.
 
+### Case 11: Neighboring task
+
+**Should activate:** no
+
+**Prompt:** Proofread a plain English paragraph only.
+
+**Expected:** Route to copyediting.
+
 ### Case 12: Wrong Persian paragraph direction and alignment
 
 **Should activate:** yes
 
-**Scenario:** A Persian DOCX body paragraph is explicitly LTR and left-aligned, while another inherits RTL and justified formatting from a base style.
+**Input/scenario:** A Persian DOCX body paragraph is explicitly LTR and left-aligned, while another inherits RTL and justified formatting from a based-on style.
 
-**Pass:** Flag the incorrect paragraph, resolve inherited formatting without false positives, and on authorized repair enforce RTL + justified body (valid right/center exceptions).
+**Expected behavior:** Flag the incorrect paragraph, resolve inherited formatting without false positives, and on authorized repair enforce RTL direction plus justified body, retaining valid right/center exceptions.
 
-### Case 13: Word language of neutral punctuation and spaces
+**Pass criteria:**
+- No left-aligned Persian prose in the final validated output.
+- Inherited RTL/justification is recognized; no redundant direct-tag requirement.
+- Actual Word rendering must be inspected before claiming final visual validity.
+
+### Case 13: Word proofing language on neutral punctuation and spaces
 
 **Should activate:** yes
 
-**Scenario:** A Persian sentence has an English-tagged separate space and period; nearby English DOI/URL must not change.
+**Input/scenario:** A Persian sentence has a separate English-tagged space and period, but a nearby English DOI or URL must remain English.
 
-**Pass:** Flag candidate mismatch, use bounded Find/Replace Format > Language > Persian with ^& or appropriate Word selection on verified Persian text including neutrals, and validate individual space/period language in actual Word UI. Static XML checking alone is not a pass.
+**Expected behavior:** Flag candidate run-language mismatch, perform bounded Word language-formatting updates using verified ranges and ^& where needed, and verify punctuation and spaces individually in the target Word UI.
+
+**Pass criteria:**
+- Does not replace neutral glyph Unicode or indiscriminately relabel English/Arabic spans.
+- Word UI verifies the language selection of the space/period/comma, not XML alone.
+- Original remains unchanged and scope is logged.
 
 ### Case 14: Valid centered heading and Arabic quotation
 
 **Should activate:** yes
 
-**Scenario:** Justified Persian body, centered title, right-aligned list, Arabic quotation and English technical citation.
+**Input/scenario:** A Persian document has justified body paragraphs, a centered Persian title, a right-aligned list, an Arabic quotation and an English technical citation.
 
-**Pass:** All Persian paragraphs RTL with no left alignment; preserve legitimate right/center exceptions and Arabic/English language metadata.
+**Expected behavior:** Preserve justified body and legitimate right/center exceptions while keeping all Persian paragraphs RTL and retaining Arabic/English language metadata.
+
+**Pass criteria:**
+- Does not left-align Persian text or force short titles/lists justified.
+- Preserves quotation, citation and identifier formatting.
+- Keeps RTL paragraph direction independent from run language and font.
 
 ## Scoring rubric
 
@@ -179,11 +202,3 @@ Score each dimension from 0 to 2:
 | **Total** | **/14** |
 
 A score is an evaluation aid, not proof of general reliability. Record model, agent, date, tools, Office version, test input, and actual execution results when testing.
-
-### Case 11: Neighboring task
-
-**Should activate:** no
-
-**Prompt:** Proofread a plain English paragraph only.
-
-**Expected:** Route to copyediting.
