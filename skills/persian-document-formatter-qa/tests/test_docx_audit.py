@@ -23,11 +23,11 @@ DOC_XML = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
 
 class DocxAuditTests(unittest.TestCase):
-    def make_docx(self, path: Path, document_xml: bytes = DOC_XML):
+    def make_docx(self, path: Path, document_xml: bytes = DOC_XML, styles_xml: bytes | None = None):
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as archive:
             archive.writestr("[Content_Types].xml", b'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>')
             archive.writestr("word/document.xml", document_xml)
-            archive.writestr("word/styles.xml", b'''<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/></w:style></w:styles>''')
+            archive.writestr("word/styles.xml", styles_xml if styles_xml is not None else b'''<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/></w:style></w:styles>''')
 
     def test_report_refuses_existing_output(self):
         with tempfile.TemporaryDirectory() as td:
@@ -107,6 +107,74 @@ class DocxAuditTests(unittest.TestCase):
             self.make_docx(path, xml)
             with self.assertRaises(ValueError):
                 audit_docx(path)
+
+
+    def test_detects_persian_rtl_alignment_and_neutral_language_conflicts(self):
+        document = '''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:pPr><w:bidi w:val="0"/><w:jc w:val="left"/></w:pPr>
+            <w:r><w:rPr><w:lang w:val="en-US"/></w:rPr><w:t>این متن فارسی است</w:t></w:r>
+            <w:r><w:rPr><w:lang w:val="en-US"/></w:rPr><w:t xml:space="preserve">، </w:t></w:r>
+            <w:r><w:rPr><w:lang w:val="en-US"/></w:rPr><w:t>example.com</w:t></w:r>
+          </w:p></w:body></w:document>'''.encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "bad-layout.docx"
+            self.make_docx(path, document)
+            report = audit_docx(path)
+            codes = {f["code"] for f in report["findings"]}
+            self.assertIn("PERSIAN_PARAGRAPH_EXPLICIT_LTR", codes)
+            self.assertIn("PERSIAN_PARAGRAPH_LEFT_ALIGNED", codes)
+            self.assertIn("PERSIAN_RUN_LANGUAGE_CONFLICT", codes)
+            self.assertIn("PERSIAN_NEUTRAL_RUN_LANGUAGE_CONFLICT", codes)
+            self.assertEqual(report["metrics"]["likely_persian_paragraphs"], 1)
+
+    def test_style_inheritance_prevents_false_direction_and_language_alarms(self):
+        document = '''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:pPr><w:pStyle w:val="FaBody"/></w:pPr>
+            <w:r><w:t>متن فارسی،</w:t></w:r>
+            <w:r><w:t xml:space="preserve"> </w:t></w:r>
+            <w:r><w:t>OpenAI</w:t></w:r>
+          </w:p></w:body></w:document>'''.encode("utf-8")
+        styles = '''<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+          <w:style w:type="paragraph" w:styleId="FaBase"><w:pPr><w:bidi/><w:jc w:val="both"/></w:pPr>
+            <w:rPr><w:lang w:val="en-US" w:bidi="fa-IR"/></w:rPr></w:style>
+          <w:style w:type="paragraph" w:styleId="FaBody"><w:basedOn w:val="FaBase"/></w:style>
+        </w:styles>'''.encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "styled.docx"
+            self.make_docx(path, document, styles_xml=styles)
+            report = audit_docx(path)
+            codes = {f["code"] for f in report["findings"]}
+            self.assertFalse(any(code.startswith("PERSIAN_PARAGRAPH_") for code in codes))
+            self.assertNotIn("PERSIAN_NEUTRAL_RUN_LANGUAGE_CONFLICT", codes)
+            self.assertNotIn("PERSIAN_RUN_LANGUAGE_CONFLICT", codes)
+            self.assertEqual(report["paragraph_alignments"].get("both"), 1)
+            self.assertEqual(report["paragraph_directions"].get("rtl"), 1)
+
+    def test_explicit_rtl_and_right_alignment_not_flagged(self):
+        document = '''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr>
+            <w:r><w:rPr><w:lang w:bidi="fa-IR"/></w:rPr><w:t>سلام کیان!</w:t></w:r>
+          </w:p></w:body></w:document>'''.encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "right.docx"
+            self.make_docx(path, document)
+            report = audit_docx(path)
+            codes = {f["code"] for f in report["findings"]}
+            self.assertFalse(any(code.startswith("PERSIAN_PARAGRAPH_") for code in codes))
+            self.assertNotIn("PERSIAN_RUN_LANGUAGE_CONFLICT", codes)
+
+    def test_arabic_only_paragraph_is_not_automatically_persian(self):
+        document = '''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:pPr><w:bidi w:val="0"/><w:jc w:val="left"/></w:pPr>
+            <w:r><w:rPr><w:lang w:bidi="ar-SA"/></w:rPr><w:t>السلام عليكم</w:t></w:r>
+          </w:p></w:body></w:document>'''.encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "arabic.docx"
+            self.make_docx(path, document)
+            report = audit_docx(path)
+            codes = {f["code"] for f in report["findings"]}
+            self.assertNotIn("PERSIAN_PARAGRAPH_EXPLICIT_LTR", codes)
+            self.assertNotIn("PERSIAN_RUN_LANGUAGE_CONFLICT", codes)
 
 
 if __name__ == "__main__":
