@@ -71,7 +71,7 @@ Prioritize structural defects, argument gaps, repetition, unclear passages, fact
 Use separate passes for structure, argument and clarity, sentence-level editing, terminology, citations, and formatting. Avoid mixing extensive content rewriting with layout changes in one opaque operation.
 
 ### 7. Preserve multilingual and technical content
-Respect language-specific punctuation, directionality, Unicode, numerals, code, formulas, tables, names, and technical terminology. Do not normalize characters blindly.
+Respect language-specific punctuation, directionality, Unicode, numerals, code, formulas, tables, names, and technical terminology. Do not normalize characters blindly. For a Persian DOCX, require the [shared Persian document acceptance contract](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md): actual RTL direction, justified Persian body (right/center exceptions), no left-aligned Persian text, and Word proofing-language review for spaces/punctuation. Keep source fidelity, style inheritance and Word validation distinct from copyediting.
 
 ### 8. Apply consistent styles
 Use semantic heading styles rather than visual formatting alone. Maintain heading levels, numbering, captions, cross-references, table widths, headers, footers, and page layout according to the supplied specification.
