@@ -14,6 +14,10 @@ metadata:
 
 Link each change to its source and locator in a claim ledger. Use the original document as a baseline for review. Choose the narrower document enricher for targeted evidence gaps when the full lifecycle is out of scope.
 
+## Persian-first editable output
+
+When delivering an edited Persian Word or Google Docs artifact, enforce [Persian document acceptance](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md) in addition to citation fidelity. Use RTL direction and justified Persian body (right/center exceptions, never left). Verify Word language for punctuation and spaces and preserve English/Arabic references. Plain-text insertion drafts do not imply document-file QA.
+
 ## Mission
 
 Connect discovery to defensible document changes while keeping evidence, interpretation, and authorial edits traceable.
