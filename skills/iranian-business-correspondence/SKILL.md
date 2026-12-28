@@ -25,5 +25,9 @@ Sender and recipient roles, relationship, purpose, desired action, factual recor
 6. Review tone for respectful disagreement, escalation level and unintended commitment. Preserve the user's actual stance.
 7. Return the draft and list any facts or authority that require confirmation.
 
+## Editable Persian letters
+
+When delivering a Word or Google Docs letter (not just a plain-text draft), apply [the Persian document contract](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md): RTL Persian body; justified prose by default with right/center address, date, signature or heading as appropriate; never left-aligned Persian text. For Word, assign Persian language to spaces and punctuation adjoining Persian text while preserving English names/identifiers, then verify saved styling and rendered output.
+
 ## Limits
 Never invent institutional position, approval, delegated authority, document number, legal obligation or past communication. Do not add threats or commitments the user did not provide.
