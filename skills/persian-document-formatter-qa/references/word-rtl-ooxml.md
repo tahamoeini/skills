@@ -14,6 +14,16 @@
 | RTL font slot | `Font.NameBi` / OOXML `w:rFonts/@w:cs` | Font for right-to-left text | Do not assume the generic Font.Name property fully sets every script slot. |
 | Proofing language | `Range.LanguageID`; OOXML `w:lang` | Spelling/grammar language metadata | Language does not set reading order or font. |
 
+## Persian-first defaults and language validation
+
+Follow the shared contract: ../../../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md (resolve path relative to repository root). Persian body requires true RTL paragraph direction and justified alignment (w:jc val=both); appropriate right/center exceptions are allowed, but left-aligned Persian prose is not.
+
+Language is separate from script, direction and font. Persian prose and its **neutral punctuation/spaces** require Persian proofing language in Microsoft Word. The regular space U+0020 and period U+002E have no inherently Persian Unicode variant. Check the effective language inherited from document defaults, based-on paragraph styles, character styles and run overrides: w:lang bidi=fa-IR applies to complex-script text, while w:lang val may affect Latin/neutral runs. A neutral-only run tagged en-US near Persian is a review candidate, not proof until context is checked.
+
+Use the Word UI to select a representative space, period and comma in a known Persian sentence and inspect their actual Language, then repeat after reopening the saved file. For bounded Find/Replace use replacement formatting Format > Language > Persian with ^& to preserve matched characters; matching a Persian word alone does not select adjacent punctuation/space runs. Preserve English references, identifiers, URLs, DOI, formulas and Arabic quotations.
+
+Inspect the complex-script font slot (w:rFonts cs), font size (w:szCs), and RTL bold/italic (w:bCs / w:iCs); generic Latin slots may not apply. Styles and defaults can provide valid effective formatting without direct tags.
+
 ## Recommended editing hierarchy
 
 1. Prefer Word's object model for Word-specific formatting and final rendering.
