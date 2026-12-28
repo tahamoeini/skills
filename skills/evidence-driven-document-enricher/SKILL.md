@@ -39,6 +39,10 @@ Improve an existing document by adding relevant, verifiable evidence exactly whe
 
 If an essential input is missing and it materially changes the result, ask one focused question. Otherwise proceed with a clearly stated assumption. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
+## Persian-first editable output
+
+If the deliverable is an editable Persian DOCX/Google Docs, follow [the Persian document acceptance contract](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md). Persian paragraphs must be RTL; body justified by default (right/center for suitable short text), never left-aligned. Inspect Word punctuation/space proofing language separately from visual direction, without corrupting citations or Arabic quotes. Do not claim document QA for plain-text inserts.
+
 ## Scope and related skills
 
 For a full discovery-to-revision lifecycle, route to `research-to-document-enricher`. For source discovery or appraisal as a distinct task, route to `research-resource-discovery` or `evidence-synthesis-and-appraisal` when those packages are available.
