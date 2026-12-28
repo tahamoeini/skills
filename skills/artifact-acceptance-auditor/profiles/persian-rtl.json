@@ -2,9 +2,35 @@
   "schema_version": 1,
   "profile_id": "persian-rtl",
   "artifact_type": "Persian or bilingual RTL artifact",
-  "mandatory_checks": ["Check direction separately from alignment.", "Preserve ZWNJ and test Persian/Arabic character policy.", "Inspect mixed Persian/Latin numbers, URLs, identifiers and punctuation.", "Render in the target application and inspect tables, lists and page breaks."],
-  "optional_checks": ["Persian/Latin font fallback, screen-reader output, calendar and search behavior."],
-  "required_evidence": ["Language/region policy.", "Unicode and structure findings.", "Renderer/version or explicit unverified status.", "Synthetic fixture results."],
-  "limitations": ["Text extraction order can differ from visual order.", "One font/rendering environment does not establish cross-platform behavior."],
-  "fail_conditions": ["Identifier, URL or value order is corrupted.", "Required ZWNJ is stripped.", "Mandatory visual acceptance is unverified."]
+  "mandatory_checks": [
+    "Check direction separately from alignment.",
+    "Preserve ZWNJ and test Persian/Arabic character policy.",
+    "Inspect mixed Persian/Latin numbers, URLs, identifiers and punctuation.",
+    "Render in the target application and inspect tables, lists and page breaks.",
+    "Every confirmed Persian paragraph is RTL and Persian body prose is justified by default; suitable headings/lists/cells may be right/center, never left.",
+    "For DOCX, separately inspect Word proofing language of Persian punctuation/space runs; protect true Arabic/English spans.",
+    "Verify effective formatting across styles/defaults and direct properties; flag unresolved metadata instead of falsely passing."
+  ],
+  "optional_checks": [
+    "Persian/Latin font fallback, screen-reader output, calendar and search behavior."
+  ],
+  "required_evidence": [
+    "Language/region policy.",
+    "Unicode and structure findings.",
+    "Renderer/version or explicit unverified status.",
+    "Synthetic fixture results.",
+    "Target Word UI language sample for a space, comma and period if DOCX; otherwise explicit unavailable/unverified status.",
+    "Documented justified/right/center exceptions and inspected RTL story coverage."
+  ],
+  "limitations": [
+    "Text extraction order can differ from visual order.",
+    "One font/rendering environment does not establish cross-platform behavior."
+  ],
+  "fail_conditions": [
+    "Identifier, URL or value order is corrupted.",
+    "Required ZWNJ is stripped.",
+    "Mandatory visual acceptance is unverified.",
+    "Confirmed Persian prose is LTR or left-aligned.",
+    "Required Word punctuation/space language remains unverified when it is part of the acceptance scope."
+  ]
 }
