@@ -198,6 +198,11 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
             for el in styles_root.xpath(".//w:style", namespaces=NS)
             if el.get(W + "styleId")
         }
+    default_paragraph_style_id = next((
+        sid for sid, style in styles_by_id.items()
+        if style.get(W + "type") == "paragraph" and
+        style.get(W + "default", "").lower() in {"1", "true", "on"}
+    ), None)
     default_ppr = styles_root.find("w:docDefaults/w:pPrDefault/w:pPr", NS) if styles_root is not None else None
     default_rpr = styles_root.find("w:docDefaults/w:rPrDefault/w:rPr", NS) if styles_root is not None else None
 
@@ -309,7 +314,7 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
 
             ppr = paragraph.find("w:pPr", NS)
             style_el = ppr.find("w:pStyle", NS) if ppr is not None else None
-            style_id = style_el.get(W + "val") if style_el is not None else "(direct/default)"
+            style_id = style_el.get(W + "val") if style_el is not None else (default_paragraph_style_id or "(direct/default)")
             style_ppr = [sty.find("w:pPr", NS) for sty in style_chain(style_id)]
             style_rpr = [sty.find("w:rPr", NS) for sty in style_chain(style_id)]
             paragraph_properties = [ppr, *style_ppr, default_ppr]
@@ -382,7 +387,7 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
                 if likely_persian:
                     has_persian_letters = bool(ARABIC_SCRIPT_RE.search(run_text))
                     neutral_only = (not has_persian_letters and not LATIN_RE.search(run_text)
-                                    and bool(re.search(r"[\\s.,،؛؟!?;:()\\[\\]]", run_text)))
+                                    and bool(re.search(r"[\s.,،؛؟!?;:()\[\]]", run_text)))
                     wrong_bidi = isinstance(effective_bidi_lang, str) and not _is_persian_language(effective_bidi_lang)
                     english_only = (isinstance(effective_lang, str)
                                     and not _is_persian_language(effective_lang)
@@ -391,14 +396,24 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
                         flag("PERSIAN_RUN_LANGUAGE_CONFLICT", 1, "warning",
                              "Persian-script run resolves to a non-Persian proofing language; inspect inherited w:lang and Arabic quotation exceptions.",
                              part_name, run_text)
-                    elif neutral_only and (wrong_bidi or english_only):
+                    elif neutral_only and (wrong_bidi or
+                                           (isinstance(effective_lang, str) and
+                                            not _is_persian_language(effective_lang))):
                         flag("PERSIAN_NEUTRAL_RUN_LANGUAGE_CONFLICT", 1, "review",
-                             "Punctuation/space-only run in likely Persian paragraph resolves to non-Persian language. Review neighbors; preserve English identifiers and citations.",
+                             "Punctuation/space-only run has non-Persian Latin/default or bidi language. Word may classify neutral characters differently; inspect selected characters and surrounding English/Arabic content.",
                              part_name, run_text)
                     elif (has_persian_letters or neutral_only) and effective_bidi_lang is None and effective_lang is None:
                         flag("PERSIAN_RUN_LANGUAGE_UNRESOLVED", 1, "review",
                              "No proofing language resolved for Persian/neutral run. Verify Word language selection, including spaces and punctuation.",
                              part_name, run_text)
+                    if has_persian_letters:
+                        cs_font = property_from(run_properties, "rFonts", "cs")
+                        cs_theme = property_from(run_properties, "rFonts", "cstheme")
+                        latin_font = property_from(run_properties, "rFonts", "ascii")
+                        if latin_font and not cs_font and not cs_theme:
+                            flag("PERSIAN_COMPLEX_SCRIPT_FONT_UNRESOLVED", 1, "review",
+                                 "Latin font is set but no complex-script font slot was resolved. Word may fall back to another font; verify intended font in Word.",
+                                 part_name, run_text)
                 if lang_el is not None:
                     for attr in ("val", "bidi", "eastAsia"):
                         value = lang_el.get(W + attr)
@@ -472,7 +487,7 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
             "Read-only structural audit; it does not edit the document.",
             "Counts are based on WordprocessingML story parts found in the package; embedded OLE objects and some drawing text may require separate extraction.",
             "Direction, language, punctuation, and numeral findings are diagnostic signals, not proof of an error.",
-            "Effective properties are resolved from direct formatting, linked style chains and document defaults where available; numbering, theme behavior and target Word rendering may differ.",
+            "Effective properties are resolved from direct formatting, explicit/default paragraph styles, linked style chains and document defaults where available; table/numbering styles, themes and target Word rendering may differ.",
             "Likely Persian classification is conservative and may miss short Persian text; Arabic quotations are not automatically classified as Persian.",
             "Pagination, font substitution, visual punctuation order, and rendered layout require opening or rendering the file in the target word processor.",
             "The script does not validate factual claims, source metadata, APA compliance, or citation truth.",
