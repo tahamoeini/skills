@@ -51,6 +51,10 @@ Do not invent data, interfaces, tool support, external rules, or results. Treat 
 
 [Designed evaluation prompts](evals/test-cases.md) are not measured results.
 
+## Persian slide direction and alignment
+
+When producing/reviewing Persian PPTX, apply the platform-specific clauses in [the Persian document acceptance contract](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md): true RTL text direction, right/center alignment for slide text (body prose can be justified when appropriate), no left-aligned Persian content; preserve LTR English labels, URLs and numbers. Word-only proofing-language checks are not equivalent to PowerPoint verification. Render slides when available.
+
 ## Final PPTX audit
 
 When the user supplies a deck or requests final-artifact QA, inspect actual slide count/order, hidden slides, substantive speaker notes, sources, numerical consistency, duplicates, overflow, fonts and rendering. A notes container with empty content does not satisfy a notes requirement. Compare against the prior accepted deck when an approved baseline exists.
