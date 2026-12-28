@@ -5,7 +5,7 @@ license: MIT
 compatibility: Microsoft Word desktop for VBA helpers; Python with lxml for the read-only DOCX audit script.
 metadata:
   author: Taha
-  version: "0.1.4"
+  version: "0.1.5"
   maturity: beta
 ---
 
@@ -18,6 +18,10 @@ Read the user-selected DOCX and write only a new report. Word VBA is optional an
 ## Start here
 
 Start with the read-only audit on a copy or original input. Use Word VBA only on a working copy when desktop Word is available. Record visual QA separately from XML findings.
+
+## Persian-first document acceptance
+
+For all newly created Persian DOCX output and all authorized Persian formatting repairs, apply the shared [Persian document acceptance contract](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md). Persian paragraphs require actual RTL reading order; body prose is justified by default, with right or center alignment for valid structural exceptions, never left. Explicitly inspect Word proofing language on spaces, commas, periods and other neutral characters adjacent to Persian text; their Unicode glyphs are not language-specific. Separate language from direction, font and alignment. The script now reports style-aware likely conflicts; review/Word UI verification remains necessary.
 
 ## Mission
 
@@ -45,7 +49,7 @@ Audit, repair, and validate Persian-first and other right-to-left Word documents
 - Numeral policy by context: Persian prose, English references, dates, identifiers, formulas, and URLs.
 - Table, heading, reference, page-size, margin, header/footer, and pagination requirements when they are to change.
 
-If a choice is not specified, preserve the existing formatting and report the decision point. Do not invent a font, page size, numeral policy, or style guide. Ask one focused question only when the missing choice blocks safe work.
+If authoring a new Persian document and no formatting rule is given, default to RTL paragraphs and justified Persian body prose (right/center for appropriate short content); assign Persian proofing language to Persian ranges including their punctuation and spaces. For edits, preserve intentional right/center/Arabic/LTR exceptions, audit existing defects, and apply only authorized corrections. Do not invent a font, page size, numeral policy, or style guide. Ask one focused question only when the missing choice blocks safe work.
 
 ## Workflow
 
@@ -54,7 +58,7 @@ If a choice is not specified, preserve the existing formatting and report the de
 3. **Define the text policy.** Separate Persian prose, Arabic quotations, Latin text, identifiers, numbers, and mixed runs. Use `references/persian-unicode-policy.md`. Preserve ZWNJ (U+200C) unless a specific defect is demonstrated. Do not globally replace Arabic yeh/kaf, whitespace, diacritics, tatweel, or numerals.
 4. **Choose the correct editing layer.** Use Word Find & Replace for bounded text/format matches, Word VBA for Word-specific properties, and format-aware OOXML processing for repeatable package-level work. Read `references/word-rtl-ooxml.md` before changing direction or fonts. Do not treat a paragraph's alignment, reading order, run direction, table direction, and section direction as interchangeable.
 5. **Normalize only approved text.** Apply Unicode normalization or character mappings only under an explicit policy. Distinguish Arabic yeh U+064A from Persian yeh U+06CC, and Arabic kaf U+0643 from Persian kaf U+06A9. Preserve quoted Arabic and bibliographic source text unless the user authorizes a specific transformation.
-6. **Repair language, fonts, and direction separately.** Assign proofing language to the correct text ranges; use RTL/Latin font slots appropriate to Word; set paragraph reading order separately from alignment; apply run-level direction only where justified by the text and rendering. Mixed-script paragraphs require contextual review.
+6. **Repair language, fonts, direction and alignment separately.** Ensure every confirmed Persian paragraph resolves to RTL; justify Persian body paragraphs by default, right/center for suitable headings, lists and short cells, never left. Assign fa-IR to Persian text and its surrounding neutral spaces/periods/commas using verified range boundaries; protect embedded Arabic quotations and English code, URLs, identifiers or citations. Resolve style inheritance and Word language selection, including neutral-only runs. Set independent RTL/Latin font slots and complex-script size/emphasis; inspect mixed runs in Word.
 7. **Repair document structure.** Use semantic heading styles and real multilevel numbering. Do not infer heading levels from bold or font size alone. Update the table of contents only after heading styles are correct.
 8. **Repair tables and references contextually.** Distinguish table column direction from cell paragraph direction and vertical alignment. Preserve merged/nested cells, widths, headers, captions, footnotes, citation punctuation, DOI, and URLs. Do not claim APA compliance or reference validity from visual formatting alone.
 9. **Apply page layout last.** Change paper size, margins, headers/footers, section breaks, page numbering, and keep/widow/orphan settings only against an explicit profile. Recheck pagination after font or spacing changes.
@@ -66,12 +70,13 @@ Use the multilingual document QA skill for general script/locale direction and o
 
 ## Rules
 
-- Default to audit-only. Make changes only when requested; preview the planned scope before bulk edits.
+- Default to audit-only unless the user requests generation/repair. Make changes only when requested; preview the planned scope before bulk edits.
+- Do not declare a Persian DOCX complete if Persian prose resolves to left alignment or LTR, or if Word language metadata for punctuation and spaces is unverified when the target is Microsoft Word. Report missing Word UI validation explicitly.
 - Preserve the original file and maintain a recoverable working copy.
 - Use Word Wildcards only in Word's wildcard engine and regular expressions only in the named regex engine. Read `references/word-wildcards-regex.md` before supplying patterns.
 - `^&` preserves the matched text in Word Replace; it does not itself fix direction, language, or font.
 - Word's `LanguageID`, `Font.NameBi`, `Font.NameAscii`, paragraph `ReadingOrder`, `Selection.RtlPara/LtrPara`, `Table.TableDirection`, and cell `VerticalAlignment` control different properties. Select the property that corresponds to the defect.
-- Do not set every paragraph RTL or every run LTR just because a document is Persian-first. Classify content and preserve ambiguous/mixed passages for review.
+- Do not set English-only/Arabic/identifier paragraphs RTL merely because a document is Persian-first. All confirmed Persian paragraph content must be RTL. Classify mixed passages and preserve intentional LTR runs for review.
 - Do not convert every number to Persian or Latin digits. Preserve DOI, URLs, identifiers, formulas, source titles, and reference conventions unless a context-specific rule says otherwise.
 - Never replace all ZWNJ characters with spaces, remove all diacritics, or strip all bidirectional controls without inspection.
 - Do not silently accept/reject tracked changes, remove comments, flatten fields, unlink citations, or change macro/security settings.
