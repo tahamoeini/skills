@@ -229,7 +229,7 @@
       "references/word-rtl-ooxml.md": "fccbd312c5df17700d52c0627d971d75aafbe5c6817808cf657b3200022fe2eb",
       "references/word-wildcards-regex.md": "5f83c4096981585df1ea2b51aa55e875baad44e58156376dda4722c914cb2a65",
       "requirements.txt": "4724f58145fc5680dd02f2828bb1a3734ad5f87b3eec20ed6e2fd9034ad81523",
-      "scripts/docx_audit.py": "956b63c00c42eef4c3ca8e539e1b8e63f839d3ef121c89719c3b9862b7ba06a3",
+      "scripts/docx_audit.py": "339bc2059a7daf0043185314d6b5f47575b4a58b60d116c03c28c9669541350f",
       "scripts/word_formatters.bas": "0093d4f5d9986159503e366fa1d05731d002a7d28b439fbe6c305eae1e01ac5b",
       "templates/audit-report.md": "b800a8280083515d322fcf716e61341add91e00464641671314e4e0029a771d5",
       "templates/formatting-profile.example.json": "df3deb508656acfb0045394b199188c1ffb3d4d82538ea39991410707ecafc72",
