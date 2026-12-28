@@ -1,14 +1,18 @@
 ---
 name: multilingual-document-formatter-qa
-description: "Audit and format multilingual documents for script direction, fonts, language, Unicode, structure and rendering. Use the Persian DOCX specialist for Persian-specific Word repairs."
+description: "Create, audit and format Persian or multilingual Word, PowerPoint, spreadsheet, PDF, web and other documents: RTL, alignment, proofing language, punctuation, fonts and rendering. اصلاح جهت و زبان متن فارسی."
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 
 # Multilingual Document Formatter and QA
+
+## Tool scope and host enforcement
+
+The optional audit helper reads only the user-selected source and writes to stdout or a new, explicitly selected report path. Local Python 3.11+ only; no network or native Office execution. The optional VBA example is selected-text only, requires desktop PowerPoint and explicit authorization on a working copy, and has not been tested in a native Office runtime. Verify host permissions and inspect helper code before execution; use manual guidance if the scope cannot be enforced.
 
 ## Start here
 
@@ -59,3 +63,7 @@ Do not invent data, interfaces, tool support, external rules, or results. Treat 
 For DOCX, PDF, PPTX, HTML, Markdown or ODT, identify which operations the available tool actually supports. Inspect semantic structure and preserved content, then render through the target application when possible. Keep structural findings and visual findings in separate evidence columns.
 
 For Google Docs, verify current official API and connector capabilities before editing. Record document ID/revision, request scope, fields changed, and a saved-document readback. Check direction, alignment, named styles, page breaks, headings, tables, text runs and hyperlinks. Do not infer support from an API field name or a successful write call. If readback or rendering is unavailable, mark that criterion unverified. Use references/google-docs-profile.md.
+
+## Persian artifacts: mandatory task profile
+
+For creating, formatting or auditing any Persian or bilingual deliverable, read [Persian typography and proofing acceptance](references/persian-typography.md) and the relevant [format profile](references/format-profiles.md) before editing. Apply the profile from creation, not only after export. Ordinary spaces and periods may need Persian *language metadata* rather than character substitution; direction, alignment, font and text language are separate. Review every applicable content surface, including notes and tables. Use the read-only audit for supported input formats and the selected-text PowerPoint helper only on an authorized working copy. Do not claim complete repair from these limited helpers.

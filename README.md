@@ -2,9 +2,9 @@
 
 **A public collection of practical, portable AI skills.**
 
-**Published baseline:** v0.4.0 (beta), with 38 packages. This checkout prepares an unreleased 54-package candidate proposed as v0.5.0; all packages remain beta because model activation and output quality have not been empirically measured across hosts.
+**Collection version:** 0.6.0 (beta). See [published releases](https://github.com/tahamoeini/skills/releases) for distribution status. Model activation and output quality have not been empirically measured across hosts.
 
-The unreleased candidate contains **54 independently installable beta skills** for research, evidence appraisal, writing, documents, Persian and RTL support, Iranian regional workflows, AI evaluation and acquisition, visual communication, safe file operations, product specification, software requirements, API integration, analytics, data quality, agent workflow architecture, AI security and privacy, research design review, book development, and thesis-defense planning.
+The collection contains **55 independently installable beta skills** for research, evidence appraisal, writing, documents, Persian and RTL support, Iranian regional workflows, AI evaluation and acquisition, visual communication, safe file operations, product specification, software requirements, API integration, analytics, data quality, agent workflow architecture, AI security and privacy, research design review, book development, and thesis-defense planning.
 
 > **TAHA GENERATED** — authored and maintained by Taha. AI assistance may be used; each package's status and evaluation limits are documented.
 
@@ -13,6 +13,10 @@ The unreleased candidate contains **54 independently installable beta skills** f
 Browse the [skill catalog](skills/README.md). Each package lives under `skills/<skill-id>/` and contains a `SKILL.md` plus only the references, templates, scripts, assets, and designed evaluation cases it needs. Persian-language documentation is available in [README.fa.md](README.fa.md) and [docs/FA_GUIDE.md](docs/FA_GUIDE.md).
 
 The [routing guide](docs/SKILL_RELATIONSHIPS.md) and [capability matrix](docs/CAPABILITY-ROUTING.md) help you choose focused, integrated, generic, and specialist workflows. Start with one skill that covers the main deliverable. See the [architecture guide](docs/ARCHITECTURE.md).
+
+## Give this repository to an AI agent
+
+Ask the agent to read [AGENTS.md](AGENTS.md) and the [agent quickstart](docs/AGENT-QUICKSTART.md), pin a revision, shortlist relevant skills, fetch their actual SKILL.md and supporting resources, and apply the minimum sufficient set. Installation is optional and host-dependent. For Persian artifact creation or repair, start with multilingual-document-formatter-qa; Word has a dedicated specialist. Agents with only GitHub access can follow the registry without shell.
 
 ## Use a skill
 

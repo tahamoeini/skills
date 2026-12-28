@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased — candidate for v0.5.0 (beta)
+## 0.6.0 — 2026-12-28 (beta)
+
+- Add a cross-format Persian typography and proofing-language profile, per-format limitations, a bounded read-only OOXML/ODF/text audit, and an optional selected-text PowerPoint helper (native Office execution unverified).
+- Route Persian document-producing and auditing skills to the common profile, clarify neutral punctuation and proofing metadata in Word, and strengthen Persian artifact acceptance checks.
+- Add an explicit agent bootstrap, connector-only discovery workflow, actionable discovery paths and Persian query normalization. Continue to distinguish lexical routing tests and designed evaluations from measured host behavior.
+- Refresh collection metadata and audit evidence for all 55 packages.
+
+## 0.5.0 — 2026-12-28 (beta)
 
 - Security hardening: require opt-in for research API egress; restrict HTTPS provider hosts, reject redirects, escape untrusted CSV formula text and refuse report overwrites. Harden DOCX DTD rejection and add offline regressions.
 - Clarify intended local helper scope and human authorization boundaries; retain explicit host-level permission limitations. Replace fixed-path dynamic test loading with standard imports and regenerate package versions and catalog metadata.
