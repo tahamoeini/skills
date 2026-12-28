@@ -30,6 +30,9 @@ STORY_RE = re.compile(
 )
 
 PERSIAN_SPECIFIC = set("پچژگکی")
+PERSIAN_LANGUAGES = {"fa", "fa-ir"}
+# Conservative signal only: Arabic quotations and mixed data are not automatically Persian.
+
 ARABIC_SCRIPT_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]")
 LATIN_RE = re.compile(r"[A-Za-z]")
 DOUBLE_SPACE_RE = re.compile(r" {2,}")
@@ -46,6 +49,24 @@ BIDI_CONTROLS = {
     0x2066, 0x2067, 0x2068, 0x2069,
 }
 DIACRITIC_RANGES = ((0x064B, 0x065F), (0x0670, 0x0670))
+
+
+def _is_persian_language(value: str | None) -> bool:
+    return bool(value and value.lower().replace("_", "-") in PERSIAN_LANGUAGES)
+
+
+def _arabic_script_letters(text: str) -> int:
+    return sum(ch.isalpha() and bool(ARABIC_SCRIPT_RE.fullmatch(ch)) for ch in text)
+
+
+def _likely_persian(text: str) -> bool:
+    return (_arabic_script_letters(text) > len(LATIN_RE.findall(text))
+            and any(ch in PERSIAN_SPECIFIC for ch in text))
+
+
+def _is_neutral_text(text: str) -> bool:
+    # Digits, codes, formula symbols and other text are not punctuation-only.
+    return bool(text) and all(ch.isspace() or ch in ".,،؛؟!?;:()[]{}«»" for ch in text)
 
 
 def _sha256(path: Path) -> str:
@@ -173,6 +194,51 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
             if style_id:
                 style_names[style_id] = display_name or style_id
 
+    # Resolve supported direct, paragraph/character style and document-default
+    # formatting before calling a property absent. Word may also use numbering
+    # or theme-driven behavior; unresolved values remain explicitly unknown.
+    styles_by_id: dict[str, etree._Element] = {}
+    if styles_root is not None:
+        styles_by_id = {
+            el.get(W + "styleId"): el
+            for el in styles_root.xpath(".//w:style", namespaces=NS)
+            if el.get(W + "styleId")
+        }
+    default_paragraph_style_id = next((
+        sid for sid, style in styles_by_id.items()
+        if style.get(W + "type") == "paragraph" and
+        style.get(W + "default", "").lower() in {"1", "true", "on"}
+    ), None)
+    default_ppr = styles_root.find("w:docDefaults/w:pPrDefault/w:pPr", NS) if styles_root is not None else None
+    default_rpr = styles_root.find("w:docDefaults/w:rPrDefault/w:rPr", NS) if styles_root is not None else None
+
+    def style_chain(style_id: str | None):
+        seen: set[str] = set()
+        while style_id and style_id not in seen:
+            seen.add(style_id)
+            style = styles_by_id.get(style_id)
+            if style is None:
+                return
+            yield style
+            parent = style.find("w:basedOn", NS)
+            style_id = parent.get(W + "val") if parent is not None else None
+
+    def property_from(candidates: list[etree._Element | None],
+                      tag: str, attribute: str | None = None) -> str | bool | None:
+        for parent in candidates:
+            if parent is None:
+                continue
+            child = parent.find("w:" + tag, NS)
+            if child is None:
+                continue
+            if attribute is not None:
+                value = child.get(W + attribute)
+                if value is not None:
+                    return value
+            else:
+                return _is_on(child)
+        return None
+
     metrics: Counter[str] = Counter()
     paragraph_styles: Counter[str] = Counter()
     paragraph_alignments: Counter[str] = Counter()
@@ -253,13 +319,35 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
                 metrics["arabic_dominant_paragraphs"] += 1
 
             ppr = paragraph.find("w:pPr", NS)
-            bidi = ppr.find("w:bidi", NS) if ppr is not None else None
-            bidi_value = _is_on(bidi)
-            paragraph_directions["rtl" if bidi_value is True else "ltr_explicit" if bidi_value is False else "unspecified"] += 1
-            jc = ppr.find("w:jc", NS) if ppr is not None else None
-            paragraph_alignments[jc.get(W + "val", "unspecified") if jc is not None else "unspecified"] += 1
             style_el = ppr.find("w:pStyle", NS) if ppr is not None else None
-            style_id = style_el.get(W + "val") if style_el is not None else "(direct/default)"
+            style_id = ((style_el.get(W + "val") if style_el is not None else None)
+                        or default_paragraph_style_id or "(direct/default)")
+            style_ppr = [sty.find("w:pPr", NS) for sty in style_chain(style_id)]
+            style_rpr = [sty.find("w:rPr", NS) for sty in style_chain(style_id)]
+            paragraph_properties = [ppr, *style_ppr, default_ppr]
+            bidi_value = property_from(paragraph_properties, "bidi")
+            jc_value = property_from(paragraph_properties, "jc", "val")
+            paragraph_directions["rtl" if bidi_value is True else "ltr_explicit" if bidi_value is False else "unspecified"] += 1
+            paragraph_alignments[jc_value if isinstance(jc_value, str) else "unspecified"] += 1
+            likely_persian = _likely_persian(text)
+            if likely_persian:
+                metrics["likely_persian_paragraphs"] += 1
+                if bidi_value is False:
+                    flag("PERSIAN_PARAGRAPH_EXPLICIT_LTR", 1, "warning",
+                         "Likely Persian paragraph has effective LTR direction (direct/style/default).",
+                         part_name, text)
+                elif bidi_value is None:
+                    flag("PERSIAN_PARAGRAPH_DIRECTION_UNRESOLVED", 1, "review",
+                         "No RTL property resolved from direct formatting, style chain or document defaults; inspect Word.",
+                         part_name, text)
+                if jc_value == "left":
+                    flag("PERSIAN_PARAGRAPH_LEFT_ALIGNED", 1, "warning",
+                         "Likely Persian paragraph resolves to left alignment; use justified by default or right/center when appropriate.",
+                         part_name, text)
+                elif jc_value is None:
+                    flag("PERSIAN_PARAGRAPH_ALIGNMENT_UNRESOLVED", 1, "review",
+                         "Paragraph alignment is unresolved; confirm RTL-appropriate alignment in Word.",
+                         part_name, text)
             paragraph_styles[style_names.get(style_id, style_id)] += 1
             if style_id and (style_id.lower().startswith("heading") or "title" in style_id.lower()):
                 metrics["styled_heading_paragraphs"] += 1
@@ -288,15 +376,62 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
             flag("AI_PLACEHOLDER_ARTIFACTS", len(PLACEHOLDER_RE.findall(text)), "warning",
                  "A common search/AI placeholder appears in the document; verify and remove only if it is not intended content.", part_name, text)
 
+            visible_runs = []
             for run in paragraph.xpath(".//w:r", namespaces=NS):
                 nearest = run.xpath("ancestor::w:p[1]", namespaces=NS)
-                if not nearest or nearest[0] is not paragraph:
-                    continue
-                run_text = _visible_run_text(run)
-                if not run_text:
-                    continue
+                if nearest and nearest[0] is paragraph:
+                    run_text = _visible_run_text(run)
+                    if run_text:
+                        visible_runs.append((run, run_text))
+            for index, (run, run_text) in enumerate(visible_runs):
                 rpr = run.find("w:rPr", NS)
                 lang_el = rpr.find("w:lang", NS) if rpr is not None else None
+                run_style_el = rpr.find("w:rStyle", NS) if rpr is not None else None
+                run_style_id = run_style_el.get(W + "val") if run_style_el is not None else None
+                run_properties = [rpr, *[sty.find("w:rPr", NS) for sty in style_chain(run_style_id)],
+                                  *style_rpr, default_rpr]
+                effective_lang = property_from(run_properties, "lang", "val")
+                effective_bidi_lang = property_from(run_properties, "lang", "bidi")
+                if likely_persian:
+                    has_arabic_script = bool(_arabic_script_letters(run_text))
+                    # Explicit Arabic language on a run with no Persian-specific letters is
+                    # a plausible quotation; do not diagnose its language as wrong.
+                    explicit_arabic = any(isinstance(value, str) and
+                                          value.lower().replace("_", "-").split("-")[0] == "ar"
+                                          for value in (effective_bidi_lang, effective_lang))
+                    candidate_letters = has_arabic_script and not (
+                        explicit_arabic and not any(ch in PERSIAN_SPECIFIC for ch in run_text))
+                    neighbors = (visible_runs[j][1] for j in (index - 1, index + 1)
+                                 if 0 <= j < len(visible_runs))
+                    neutral_only = _is_neutral_text(run_text) and any(
+                        _arabic_script_letters(t) and not LATIN_RE.search(t) for t in neighbors)
+                    wrong_bidi = isinstance(effective_bidi_lang, str) and not _is_persian_language(effective_bidi_lang)
+                    english_only = (isinstance(effective_lang, str)
+                                    and not _is_persian_language(effective_lang)
+                                    and not _is_persian_language(effective_bidi_lang))
+                    if candidate_letters and (wrong_bidi or english_only):
+                        flag("PERSIAN_RUN_LANGUAGE_CONFLICT", 1,
+                             "warning" if _likely_persian(run_text) else "review",
+                             "Arabic-script run in likely Persian context resolves to a non-Persian proofing language; inspect inherited w:lang and Arabic quotation exceptions.",
+                             part_name, run_text)
+                    elif neutral_only and (wrong_bidi or
+                                           (isinstance(effective_lang, str) and
+                                            not _is_persian_language(effective_lang))):
+                        flag("PERSIAN_NEUTRAL_RUN_LANGUAGE_CONFLICT", 1, "review",
+                             "Punctuation/space-only run has non-Persian Latin/default or bidi language. Word may classify neutral characters differently; inspect selected characters and surrounding English/Arabic content.",
+                             part_name, run_text)
+                    elif (candidate_letters or neutral_only) and effective_bidi_lang is None and effective_lang is None:
+                        flag("PERSIAN_RUN_LANGUAGE_UNRESOLVED", 1, "review",
+                             "No proofing language resolved for Persian/neutral run. Verify Word language selection, including spaces and punctuation.",
+                             part_name, run_text)
+                    if candidate_letters:
+                        cs_font = property_from(run_properties, "rFonts", "cs")
+                        cs_theme = property_from(run_properties, "rFonts", "cstheme")
+                        latin_font = property_from(run_properties, "rFonts", "ascii")
+                        if latin_font and not cs_font and not cs_theme:
+                            flag("PERSIAN_COMPLEX_SCRIPT_FONT_UNRESOLVED", 1, "review",
+                                 "Latin font is set but no complex-script font slot was resolved. Word may fall back to another font; verify intended font in Word.",
+                                 part_name, run_text)
                 if lang_el is not None:
                     for attr in ("val", "bidi", "eastAsia"):
                         value = lang_el.get(W + attr)
@@ -346,7 +481,7 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
 
     return {
         "tool": "persian-document-formatter-qa/docx_audit.py",
-        "tool_version": "0.1.0",
+        "tool_version": "0.2.0",
         "file": path.name,
         "file_size_bytes": size,
         "sha256": _sha256(path),
@@ -370,6 +505,8 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
             "Read-only structural audit; it does not edit the document.",
             "Counts are based on WordprocessingML story parts found in the package; embedded OLE objects and some drawing text may require separate extraction.",
             "Direction, language, punctuation, and numeral findings are diagnostic signals, not proof of an error.",
+            "Effective properties are resolved from direct formatting, explicit/default paragraph styles, linked style chains and document defaults where available; table/numbering styles, themes and target Word rendering may differ.",
+            "Likely Persian classification is conservative and may miss short Persian text; Arabic quotations are not automatically classified as Persian; other Arabic-script languages can appear similar. Neutral candidates require adjacent Arabic-script text; numeric-only tokens are excluded.",
             "Pagination, font substitution, visual punctuation order, and rendered layout require opening or rendering the file in the target word processor.",
             "The script does not validate factual claims, source metadata, APA compliance, or citation truth.",
         ],

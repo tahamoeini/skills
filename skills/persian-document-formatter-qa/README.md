@@ -14,6 +14,12 @@ A portable Agent Skill for auditing and safely formatting Persian-first, Arabic,
 - References, footnotes, headers/footers, page layout, and final visual QA
 - Word Wildcards, VBA helpers, and a read-only DOCX audit report
 
+## Persian-first authoring and acceptance
+
+For new Persian DOCX output use RTL paragraph direction and justified body paragraphs by default (right/center for appropriate short content, never left-aligned Persian prose). For edits, keep valid exceptions and repair only authorized defects. Inspect **Word proofing-language formatting on spaces, commas and periods**, including separately formatted neutral runs; Unicode glyphs and RTL visual appearance do not establish language selection. The read-only audit detects candidate style-aware direction/alignment/language issues but does not edit files or prove Word UI behavior.
+
+See the bundled [Word formatting guidance](references/word-rtl-ooxml.md) and [Unicode policy](references/persian-unicode-policy.md) for acceptance checks.
+
 ## Quick start
 
 1. Copy this complete skill folder into a directory supported by your agent.
@@ -60,6 +66,6 @@ The macros do not disable Track Changes, remove protection, or alter macro secur
 
 ## Package status
 
-Version `0.1.2`, beta. The included audit script has unit tests. VBA helpers are supplied as editable source and should be tested in a disposable copy with the target Word version before operational use.
+Version `0.1.5`, beta. The included audit script has unit tests. VBA helpers are supplied as editable source and should be tested in a disposable copy with the target Word version before operational use.
 
 **TAHA GENERATED** — authored and maintained by Taha. Licensed under MIT; see the repository license.

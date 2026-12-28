@@ -2,9 +2,32 @@
   "schema_version": 1,
   "profile_id": "docx",
   "artifact_type": "DOCX document",
-  "mandatory_checks": ["Inspect document structure and required sections.", "Compare text, links, citations, tables and fields before and after changes.", "Render with the target office application when visual acceptance is required.", "Inspect page numbering, breaks, tables, headers and footers."],
-  "optional_checks": ["Accessibility tags, comments, tracked changes, document properties and embedded objects."],
-  "required_evidence": ["File revision/hash.", "Structural check result.", "Renderer and version or explicit unavailable status.", "Page-level findings and content preservation result."],
-  "limitations": ["OOXML inspection alone cannot establish visual quality.", "Rendering can vary by office version, fonts and platform."],
-  "fail_conditions": ["Required content or links were lost.", "Mandatory visual criteria are unverified.", "Material layout defects remain."]
+  "mandatory_checks": [
+    "Inspect document structure and required sections.",
+    "Compare text, links, citations, tables and fields before and after changes.",
+    "Render with the target office application when visual acceptance is required.",
+    "Inspect page numbering, breaks, tables, headers and footers.",
+    "If Persian-first: inspect RTL paragraph direction and justified body/right-center exceptions; no left-aligned Persian prose.",
+    "If Persian-first: verify neutral punctuation and spaces for Persian proofing language in target Word UI; style inheritance does not substitute for UI validation."
+  ],
+  "optional_checks": [
+    "Accessibility tags, comments, tracked changes, document properties and embedded objects."
+  ],
+  "required_evidence": [
+    "File revision/hash.",
+    "Structural check result.",
+    "Renderer and version or explicit unavailable status.",
+    "Page-level findings and content preservation result.",
+    "For Persian DOCX, language-formatting samples including individual space/period/comma and mixed-script exclusions, or explicit unverified status."
+  ],
+  "limitations": [
+    "OOXML inspection alone cannot establish visual quality.",
+    "Rendering can vary by office version, fonts and platform."
+  ],
+  "fail_conditions": [
+    "Required content or links were lost.",
+    "Mandatory visual criteria are unverified.",
+    "Material layout defects remain.",
+    "Persian-first document has confirmed LTR or left-aligned Persian prose."
+  ]
 }

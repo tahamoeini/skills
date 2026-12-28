@@ -55,6 +55,12 @@ Do not include full sensitive text in this report unless necessary and authorize
 - Post-repair audit completed:
 - Text/content diff reviewed:
 - Tracked changes/comments preserved or disposition recorded:
+- Persian paragraph RTL direction verified (body, headings, lists, captions, notes, cells):
+- Persian body justification verified; right/center exceptions recorded; left-aligned Persian prose excluded:
+- Word proofing Language inspected on a Persian word, space, comma and period:
+- Mixed English/Arabic quotations and DOI/URL language preserved:
+- Complex-script font/size/emphasis checked independently from Latin:
+- Effective inherited styles/document defaults reviewed:
 - Word rendering inspected:
 - Tables and references spot-checked:
 - Pagination and headers/footers checked:
