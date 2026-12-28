@@ -207,7 +207,7 @@
       "templates/output.md": "bd35e8e5f261df836674682faae8ce6c0df626b7aa538fff27e69d70938d504c"
     },
     "multilingual-document-formatter-qa": {
-      "SKILL.md": "1fb2c4f7f4ed7e9bc5dc8af794a2cfbc0cb63de929ea4d0b35a523397a56f79f",
+      "SKILL.md": "5295c154aad1286aed3968d9373c7d2299e3f6a1c91c600914e188c998e2c1e4",
       "evals/test-cases.md": "ee2e0698f0bc4ae1698a97de929d4cf6e96d713fa2047460b58946856974d49d",
       "examples/worked-example.md": "71cfdc9b94d07f2d171c4e658c40bc21831cb3a89c2abaaaee191be1f86ce995",
       "references/domain-profiles.md": "87db5f323b23d99a9682460105b3ca476461eb5f49bda7b1c7aa31bcf1197367",
@@ -218,7 +218,7 @@
       "scripts/powerpoint_typography.bas": "a6d88ecba79a148acdd206c1a798e78c14aa60a1a4602557e9ece21238795a01",
       "scripts/typography_audit.py": "c8191308b79372971f178e43d0e40124a5a669b637f70d9b0ccd3a3a2ab9e661",
       "templates/output.md": "4d9635e9663c3418510f3b5c0fa4194311755a955e32e00cc30662728d985a9f",
-      "tests/test_typography_audit.py": "9e358cd582e22b3749c26f689f3f6c0f841bb421026fcefeb64618d6bfbb3748"
+      "tests/test_typography_audit.py": "a1a4f7b62ea09561f8a9232458614b15a1c02718c177b4c96f77b322d8f4eb91"
     },
     "persian-academic-writing": {
       "SKILL.md": "1b5f94d1af571a7f9396b441cbb95ded0d0a0933eb9d90b26a42021d53b8bf74",

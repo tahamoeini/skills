@@ -1,6 +1,6 @@
 ---
 name: multilingual-document-formatter-qa
-description: "Create, audit and format Persian or multilingual Word, PowerPoint, spreadsheet, PDF, web and other documents: RTL, alignment, proofing language, punctuation, fonts and rendering. اصلاح راست‌چین و زبان متن فارسی."
+description: "Create, audit and format Persian or multilingual Word, PowerPoint, spreadsheet, PDF, web and other documents: RTL, alignment, proofing language, punctuation, fonts and rendering. اصلاح جهت و زبان متن فارسی."
 license: MIT
 metadata:
   author: Taha

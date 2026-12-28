@@ -1,12 +1,14 @@
 from pathlib import Path
-import subprocess
+from contextlib import redirect_stderr
+import io
+from unittest.mock import patch
 import sys
 import tempfile
 import unittest
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from typography_audit import audit, A, W, S, T, MAX_PART
+from typography_audit import audit, main, A, W, S, T
 
 
 class TypographyAuditTests(unittest.TestCase):
@@ -71,6 +73,6 @@ class TypographyAuditTests(unittest.TestCase):
         p.write_text("hello", encoding="utf-8")
         report = self.root / "report.json"
         report.write_text("old", encoding="utf-8")
-        result = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "scripts/typography_audit.py"), str(p), "--output", str(report)], capture_output=True)
-        self.assertNotEqual(result.returncode, 0)
+        with patch.object(sys, "argv", ["typography_audit.py", str(p), "--output", str(report)]), redirect_stderr(io.StringIO()):
+            self.assertNotEqual(main(), 0)
         self.assertEqual(report.read_text(), "old")

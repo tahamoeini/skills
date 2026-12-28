@@ -1631,7 +1631,7 @@
       "aliases": [],
       "category": "Writing and documents",
       "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "description": "Create, audit and format Persian or multilingual Word, PowerPoint, spreadsheet, PDF, web and other documents: RTL, alignment, proofing language, punctuation, fonts and rendering. اصلاح راست‌چین و زبان متن فارسی.",
+      "description": "Create, audit and format Persian or multilingual Word, PowerPoint, spreadsheet, PDF, web and other documents: RTL, alignment, proofing language, punctuation, fonts and rendering. اصلاح جهت و زبان متن فارسی.",
       "eval_score": null,
       "host_requirements": [
         "Agent Skills-compatible host or manual use"
