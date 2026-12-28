@@ -5,7 +5,8 @@
     "persian": "fa-IR",
     "english": "en-US",
     "arabic_quoted_text": "preserve-existing",
-    "unknown": "preserve-existing"
+    "unknown": "preserve-existing",
+    "persian_neutral_punctuation_and_spaces": "fa-IR-on-verified-persian-ranges"
   },
   "unicode": {
     "normalization": "NFC-only-if-requested",
@@ -24,7 +25,7 @@
     "doi_urls_identifiers_formulas": "preserve-exactly"
   },
   "direction": {
-    "persian_paragraphs": "rtl-when-confirmed",
+    "persian_paragraphs": "rtl-required-for-confirmed-persian",
     "english_paragraphs": "ltr-when-confirmed",
     "mixed_paragraphs": "preserve-and-review",
     "run_direction": "set-only-when-required-and-verified",
@@ -34,13 +35,17 @@
     "rtl_font": null,
     "latin_font": null,
     "body_size_pt": null,
-    "policy": "preserve-existing-unless-explicitly-specified"
+    "policy": "preserve-existing-unless-explicitly-specified",
+    "complex_script_slots": "audit-cs-font-size-bold-italic"
   },
   "paragraphs": {
     "alignment": "preserve-existing-unless-specified",
     "line_spacing": "preserve-existing-unless-specified",
     "before_after_spacing": "preserve-existing-unless-specified",
-    "indentation": "preserve-existing-unless-specified"
+    "indentation": "preserve-existing-unless-specified",
+    "persian_body_alignment": "justified-default",
+    "persian_short_text_alignment": "right-or-center-as-appropriate",
+    "persian_left_alignment": "prohibited"
   },
   "tables": {
     "text_alignment": "preserve-existing-unless-specified",
@@ -59,5 +64,10 @@
     "margins": "preserve-existing",
     "headers_footers": "preserve-existing",
     "page_numbering": "preserve-existing"
+  },
+  "validation": {
+    "word_ui_punctuation_language": "required-to-claim-verified",
+    "style_inheritance": "resolve-where-available",
+    "rendered_persian_layout": "required-to-claim-verified"
   }
 }

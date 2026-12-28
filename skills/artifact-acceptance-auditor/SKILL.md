@@ -4,7 +4,7 @@ description: Independently audit software, documents, presentations, data, resea
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 

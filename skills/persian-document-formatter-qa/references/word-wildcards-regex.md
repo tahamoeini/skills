@@ -30,6 +30,17 @@ These are candidate patterns, not language classifiers. `[ء-ی]@` includes Arab
 
 To change proofing language without changing matched text, use `^&` in Replace with, then set **Format > Language** on the replacement formatting. Verify the matched scope first. This operation does not set RTL/LTR direction or fonts.
 
+## Word language formatting of punctuation and spaces
+
+Spaces (U+0020), full stops (U+002E) and many neutral punctuation marks **do not have a Persian Unicode variant**. Correct Word proofing-language metadata, not glyphs. Use a working copy.
+
+1. Clear stale Find and Replace formatting and check whether Use wildcards is enabled.
+2. Preview a bounded, **verified Persian range**. Broad Arabic-script wildcard patterns match only their character class: they do not reliably include spaces, punctuation, all Persian letters or exclude Arabic quotations.
+3. In Replace with, ^& preserves the matched text. Apply **Format > Language > Persian** to the replacement; a Persian-word-only Find cannot repair separately stored punctuation-only or space-only runs.
+4. Where appropriate select the full known Persian sentence (including spaces and punctuation) and set its Word language, then explicitly restore/retain embedded English references and Arabic quotations.
+5. Inspect one space, comma and period individually in Word after saving and reopening. Word UI language verification cannot be inferred from a syntactically valid wildcard or an XML tag alone.
+6. Never apply Replace All across URLs, DOI, code, dates or citations without inspecting representative matches and language attributes.
+
 ## VS Code regex examples
 
 Enable the `.*` regular-expression toggle in VS Code.

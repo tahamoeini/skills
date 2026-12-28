@@ -12,6 +12,8 @@ Public Sub PFDQ_SetSelectedTextLanguagePersian()
         Exit Sub
     End If
 
+    If MsgBox("Assign Persian proofing language to the ENTIRE selected range, including spaces, periods and punctuation? English identifiers and Arabic quotations inside the selection will also be affected. Confirm that the selection is Persian-only.", vbYesNo + vbQuestion, "Confirm language scope") <> vbYes Then Exit Sub
+
     Selection.Range.LanguageID = wdPersian
     MsgBox "Proofing language set to Persian for the selected range.", vbInformation, "Persian Document Formatter"
 End Sub
@@ -30,6 +32,28 @@ Public Sub PFDQ_SetSelectedParagraphReadingOrderRTL()
     ' Works with the insertion point or a selection; does not explicitly set alignment.
     Selection.Range.ParagraphFormat.ReadingOrder = wdReadingOrderRtl
     MsgBox "Selected paragraph reading order set to right-to-left. Alignment was not explicitly changed.", vbInformation, "Persian Document Formatter"
+End Sub
+
+' Applies the Persian-first body layout to a verified selection only.
+' Does not change text, language or font. Use an existing working copy.
+Public Sub PFDQ_JustifySelectedPersianParagraphsRTL()
+    If ActiveDocument.ProtectionType <> wdNoProtection Then
+        MsgBox "Document is protected; no changes made.", vbExclamation, "Persian Document Formatter"
+        Exit Sub
+    End If
+
+    If MsgBox("Set RTL reading order AND justified alignment for all paragraphs touched by the current selection? Only use for Persian BODY paragraphs. Centered headings, lists, short table cells and English-only paragraphs should be excluded.", vbYesNo + vbQuestion, "Confirm Persian body selection") <> vbYes Then Exit Sub
+
+    On Error GoTo FormatFailed
+    With Selection.Range.ParagraphFormat
+        .ReadingOrder = wdReadingOrderRtl
+        .Alignment = wdAlignParagraphJustify
+    End With
+    MsgBox "Selected body paragraphs now RTL and justified. Language and fonts are unchanged; inspect punctuation/space language separately.", vbInformation, "Persian Document Formatter"
+    Exit Sub
+
+FormatFailed:
+    MsgBox "Formatting error: " & Err.Description & ". Inspect the working copy; some paragraphs may have changed.", vbExclamation, "Persian Document Formatter"
 End Sub
 
 Public Sub PFDQ_SetSelectedParagraphReadingOrderLTR()
