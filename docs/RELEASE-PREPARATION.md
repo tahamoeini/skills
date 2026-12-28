@@ -1,4 +1,6 @@
-# Release preparation
+# Historical v0.5.0 release preparation
+
+This is the pre-release snapshot for v0.5.0, not the current collection version or readiness checklist. See [published releases](https://github.com/tahamoeini/skills/releases) and [release process](RELEASES.md).
 
 ## Proposed collection version
 **Candidate:** v0.5.0 (beta), pending maintainer review. The current tagged baseline is v0.4.0. This candidate adds 16 packages, consolidates two Iranian capabilities into existing packages, and adds shared evaluation, localization and acceptance infrastructure. Existing IDs and installation format remain stable.

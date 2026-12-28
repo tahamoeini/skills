@@ -4,7 +4,7 @@ description: "Plan thesis or dissertation defense slides from the thesis, instit
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 
@@ -96,3 +96,7 @@ If the thesis or rubric is unavailable, create a clearly provisional plan from s
 - [Designed evaluation prompts](evals/test-cases.md)
 
 No executable script is required for content planning. For an editable deck or rendered QA, use the presentation toolchain available in the user's environment and validate the exported slides separately.
+
+## Persian and mixed-language artifact handoff
+
+When creating or editing Persian content, apply the multilingual-document-formatter-qa Persian profile and the relevant format profile before delivery. Confirm Persian paragraphs are RTL; prefer justified prose, otherwise right-aligned, with right/center headings. Check contextual Persian punctuation, ordinary neutral characters' proofing language where supported, ZWNJ, appropriate fonts, mixed-script order, and suitable horizontally/vertically centered table cells. Preserve foreign-language content, formulas, links and identifiers. Reopen and render the actual artifact; distinguish verified properties from unsupported or unchecked ones.

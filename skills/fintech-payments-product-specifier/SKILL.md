@@ -4,7 +4,7 @@ description: "Specify financial transaction products: payment states, integratio
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.3"
+  version: "0.1.4"
   maturity: beta
 ---
 
@@ -96,3 +96,7 @@ Stop short of finalizing rule-dependent requirements if authoritative evidence i
 - [Iranian payments profile](references/iranian-payments-profile.md)
 
 No external API or executable script is required for the core analysis. Use a diagrammer, spreadsheet, or repository tools only when the requested output benefits from them.
+
+## Persian and mixed-language artifact handoff
+
+When creating or editing Persian content, apply the multilingual-document-formatter-qa Persian profile and the relevant format profile before delivery. Confirm Persian paragraphs are RTL; prefer justified prose, otherwise right-aligned, with right/center headings. Check contextual Persian punctuation, ordinary neutral characters' proofing language where supported, ZWNJ, appropriate fonts, mixed-script order, and suitable horizontally/vertically centered table cells. Preserve foreign-language content, formulas, links and identifiers. Reopen and render the actual artifact; distinguish verified properties from unsupported or unchecked ones.

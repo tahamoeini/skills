@@ -4,7 +4,7 @@ description: Edit Persian writing for natural syntax, orthography, punctuation, 
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: beta
 ---
 
@@ -27,3 +27,7 @@ Do not invent facts or correct a disputed claim without evidence. Preserve uncer
 
 ## Evaluation
 See evals/test-cases.md and the bundled [Persian language guide](references/persian-language-guide.md) when variety, orthography, register or mixed-script choices need a shared reference.
+
+## Persian and mixed-language artifact handoff
+
+When creating or editing Persian content, apply the multilingual-document-formatter-qa Persian profile and the relevant format profile before delivery. Confirm Persian paragraphs are RTL; prefer justified prose, otherwise right-aligned, with right/center headings. Check contextual Persian punctuation, ordinary neutral characters' proofing language where supported, ZWNJ, appropriate fonts, mixed-script order, and suitable horizontally/vertically centered table cells. Preserve foreign-language content, formulas, links and identifiers. Reopen and render the actual artifact; distinguish verified properties from unsupported or unchecked ones.

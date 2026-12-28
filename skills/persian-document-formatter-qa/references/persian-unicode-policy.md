@@ -65,3 +65,7 @@ For each normalization rule, record:
 - whether the change is reversible;
 - ambiguous contexts left untouched;
 - post-change validation results.
+
+## Same glyph, different proofing language
+
+ASCII space, period, colon and exclamation mark do not require Persian-specific Unicode replacements. A language filter in a Word search may distinguish identically encoded text according to proofing-language metadata. Set the language of confirmed Persian text and contextual neutral characters without altering text. Preserve ZWNJ and nonbreaking spaces as distinct code points. Inspect actual language metadata and visual order separately; never replace all spaces or punctuation to force a Persian language setting.
