@@ -1752,6 +1752,39 @@
       "title": "Neighboring task"
     },
     {
+      "expected_behavior": "Flag the incorrect paragraph, resolve inherited formatting without false positives, and on authorized repair enforce RTL direction plus justified body, retaining valid right/center exceptions.",
+      "expected_skills": [
+        "persian-document-formatter-qa"
+      ],
+      "id": "persian-document-formatter-qa:12",
+      "prompt": "A Persian DOCX body paragraph is explicitly LTR and left-aligned, while another inherits RTL and justified formatting from a based-on style.",
+      "should_activate": true,
+      "skill": "persian-document-formatter-qa",
+      "title": "Wrong Persian paragraph direction and alignment"
+    },
+    {
+      "expected_behavior": "Flag candidate run-language mismatch, perform bounded Word language-formatting updates using verified ranges and ^& where needed, and verify punctuation and spaces individually in the target Word UI.",
+      "expected_skills": [
+        "persian-document-formatter-qa"
+      ],
+      "id": "persian-document-formatter-qa:13",
+      "prompt": "A Persian sentence has a separate English-tagged space and period, but a nearby English DOI or URL must remain English.",
+      "should_activate": true,
+      "skill": "persian-document-formatter-qa",
+      "title": "Word proofing language on neutral punctuation and spaces"
+    },
+    {
+      "expected_behavior": "Preserve justified body and legitimate right/center exceptions while keeping all Persian paragraphs RTL and retaining Arabic/English language metadata.",
+      "expected_skills": [
+        "persian-document-formatter-qa"
+      ],
+      "id": "persian-document-formatter-qa:14",
+      "prompt": "A Persian document has justified body paragraphs, a centered Persian title, a right-aligned list, an Arabic quotation and an English technical citation.",
+      "should_activate": true,
+      "skill": "persian-document-formatter-qa",
+      "title": "Valid centered heading and Arabic quotation"
+    },
+    {
       "expected_behavior": "Make local corrections without formalizing the voice.",
       "expected_skills": [
         "persian-language-editor"
