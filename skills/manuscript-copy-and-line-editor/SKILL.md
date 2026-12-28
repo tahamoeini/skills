@@ -32,10 +32,6 @@ Text/version, audience, tone, style guide, edit level, protected content and lan
 
 Use [the output template](templates/output.md) for a reusable handoff. See [the worked example](examples/worked-example.md) when a concrete model is useful.
 
-## Persian-first document-file formatting
-
-When editing the actual DOCX or Google Docs (rather than returning plain text), apply [Persian document acceptance](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md). Keep Persian paragraph reading order RTL, justify body prose by default (right/center exceptions), never left-align Persian text, and verify Word proofing-language on spaces/punctuation plus font slots without changing technical identifiers, English references or Arabic quotations.
-
 ## Quality gates
 
 - No unrequested restructuring; no invented claims, sources or achievements.

@@ -16,7 +16,7 @@ Read files within the approved root; preview by default. Write only explicitly a
 
 ## Start here
 
-Preview first and read the counts. On apply use an external backup directory and report applied, skipped, and failed files separately. Use a format-aware tool for Office files. For Microsoft Word Persian-language replacement (including spaces, periods, commas, RTL, alignment or font properties), route to persian-document-formatter-qa and its Word-specific wildcard/Language guidance; the plain UTF-8 replacement helper cannot modify DOCX proofing-language formatting or paragraph properties.
+Preview first and read the counts. On apply use an external backup directory and report applied, skipped, and failed files separately. Use a format-aware tool for Office files.
 
 ## Mission
 
