@@ -171,7 +171,7 @@
       "templates/process-map.md": "eb48da8fde3fa32b526118504a877776821b028349c9f5ea1471b206842afeb1"
     },
     "iranian-business-correspondence": {
-      "SKILL.md": "a2369ce11628de338bea8e4e46c73a1b5bb7392f91caef18beabe1eae6247027",
+      "SKILL.md": "651e69e7811c4d582f1690c0afb81b1f488fd795944ff3e1ef22b9204492a446",
       "evals/test-cases.md": "dd9ae06c46a7f71fa698dd846bf064781d8b336a1592b6785b855dd2145ee27e"
     },
     "iranian-data-normalizer": {
@@ -191,7 +191,7 @@
       "templates/source-log.md": "4f3fa6479ea692390824c60515bef58bc1a06d31164ccfbf6d32085c7156848f"
     },
     "long-document-integrity-editor": {
-      "SKILL.md": "33fba72754383a069ca79b105c315ff6d4fd20076a7f718171377eafc7344693",
+      "SKILL.md": "421dae1c0e445b07166f499efb0ce79995e380343f1a388534ca7d761a134678",
       "evals/test-cases.md": "baa1bc49ad5c48c2ea8dcaa76a210efea6e07b427a218c4e8a28d8280ff787d0",
       "references/quality-gates.md": "001e6f4ef936062f8402f33ea71e12914cfe8f6de094e900a81d1f6e910eb458",
       "references/workflow-playbook.md": "7f162d7afbe02ca8d5f7e6ca4ca2449c6b30ec834c1d2fd9e6ca49fef5a9f3fe",
@@ -200,14 +200,14 @@
       "templates/intake.md": "8189cad4f125e8324ac5269fe4d6058e34031f75b1122631e41e7b871cee31e4"
     },
     "manuscript-copy-and-line-editor": {
-      "SKILL.md": "7d9166adbed90731a39254dce69ff69d7ba58b7c045b6f284da747c9f2deba0c",
+      "SKILL.md": "4fb8b7a13d8d4199ab61f8751ea9a2188043d21888bcaa332e77eb90bc9f81d4",
       "evals/test-cases.md": "37ce509f2e9aab88c2c06f8d7c2f33f6ecd848a21160b13996a7ed904ed73aca",
       "examples/worked-example.md": "edd821a231f3bcd0cba134656ad913c4e904a22190949df0a49c2e09e2cbe859",
       "references/editing-modes.md": "101872d9afb1ed0603767056709ee3b27bb4deb09f1f834cdb6d041967d61a23",
       "templates/output.md": "bd35e8e5f261df836674682faae8ce6c0df626b7aa538fff27e69d70938d504c"
     },
     "multilingual-document-formatter-qa": {
-      "SKILL.md": "69863ed6b66860baf9f67fe2503d7f0f72c8ea52495e73c17f0f99422693c2a4",
+      "SKILL.md": "3dc6656291b921a430a783cb7326a22f35c7ae8007af158f2cf08ee45f86d8bd",
       "evals/test-cases.md": "44aec644999bbdc583224830710edfc42340dba45f18f39d1c3bee6184866bbb",
       "examples/worked-example.md": "71cfdc9b94d07f2d171c4e658c40bc21831cb3a89c2abaaaee191be1f86ce995",
       "references/domain-profiles.md": "87db5f323b23d99a9682460105b3ca476461eb5f49bda7b1c7aa31bcf1197367",
@@ -216,13 +216,13 @@
       "templates/output.md": "4d9635e9663c3418510f3b5c0fa4194311755a955e32e00cc30662728d985a9f"
     },
     "persian-academic-writing": {
-      "SKILL.md": "799a18cf1be962594e6f9ba57e4579011f90160bca79608f9e40162a92f9fa58",
+      "SKILL.md": "087dbec00f9bf9476e1e6a60ef03abaad5f4f1ef1428b74a42b4438f15448c95",
       "evals/test-cases.md": "5140ad20845ea33978015bd578d1e038024b95dc1ea1f5c38724c663442e1a4e",
       "templates/academic-preflight.md": "3706ed467d0acd7f7684127efa467ca34868190065a8ca55bb50a46ebba7c892"
     },
     "persian-document-formatter-qa": {
       "CHANGELOG.md": "de4700ac14ecfffe9a778efcab8c1d91ba9c94cff18326465a20b8db8b3bf7e3",
-      "README.md": "931224211a0b5a0c53a4e506e56b07566295684be58090d673f6d5e18c56fc3c",
+      "README.md": "374cfdf02168197eb6e4f681ef5f1513c1f2d7c286e8a5d0e9223203f7ae5c83",
       "SKILL.md": "a0355b4aa0bc74129fc911a6fcf4fda8b421e8a27f4eeab8545b41bea239951f",
       "evals/test-cases.md": "ca41139ebb9c422fe4c9bdaa0e9ccb73cd5a74792316fea3bc9432d105922312",
       "references/persian-unicode-policy.md": "26c4ac6bc957510e84b5a2e107f77b229ad7ed2567e7f5e6c23d613b387f1c3d",
