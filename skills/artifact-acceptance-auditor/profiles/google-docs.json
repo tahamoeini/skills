@@ -2,9 +2,30 @@
   "schema_version": 1,
   "profile_id": "google-docs",
   "artifact_type": "Google Docs document",
-  "mandatory_checks": ["Verify current official API and actual connector capabilities.", "Record document identity and revision.", "Read back saved direction, alignment, styles, breaks, tables, runs and links.", "Inspect rendered output when visual acceptance is required."],
-  "optional_checks": ["Accessibility review with the target assistive technology."],
-  "required_evidence": ["Operation and scope record.", "Saved-document readback.", "Renderer or export evidence, or explicit unverified status."],
-  "limitations": ["API support and connector exposure may differ.", "A successful update response does not prove persistence or rendering."],
-  "fail_conditions": ["Required field did not persist.", "Mandatory visual check is unverified.", "Unrelated content or links changed."]
+  "mandatory_checks": [
+    "Verify current official API and actual connector capabilities.",
+    "Record document identity and revision.",
+    "Read back saved direction, alignment, styles, breaks, tables, runs and links.",
+    "Inspect rendered output when visual acceptance is required.",
+    "If Persian-first: confirm RTL paragraphs, justified body and right/center exceptions; no left-aligned Persian prose.",
+    "If Persian-first: check whether the actual API/connector exposes editable proofing-language metadata; report unavailable capabilities rather than claiming Word-equivalent validation."
+  ],
+  "optional_checks": [
+    "Accessibility review with the target assistive technology."
+  ],
+  "required_evidence": [
+    "Operation and scope record.",
+    "Saved-document readback.",
+    "Renderer or export evidence, or explicit unverified status.",
+    "For Persian-first output, saved direction/alignment readback and explicit language-metadata support limitation."
+  ],
+  "limitations": [
+    "API support and connector exposure may differ.",
+    "A successful update response does not prove persistence or rendering."
+  ],
+  "fail_conditions": [
+    "Required field did not persist.",
+    "Mandatory visual check is unverified.",
+    "Unrelated content or links changed."
+  ]
 }
