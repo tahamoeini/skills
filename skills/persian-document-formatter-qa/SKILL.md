@@ -5,7 +5,7 @@ license: MIT
 compatibility: Microsoft Word desktop for VBA helpers; Python with lxml for the read-only DOCX audit script.
 metadata:
   author: Taha
-  version: "0.1.4"
+  version: "0.1.5"
   maturity: beta
 ---
 
@@ -112,3 +112,7 @@ Use the multilingual document QA skill for general script/locale direction and o
 - [Evaluation cases](evals/test-cases.md)
 
 Read only the supporting file needed for the current task. The audit script requires `lxml`; install the pinned dependency from `requirements.txt`.
+
+## Persian proofing language for neutral characters
+
+Ordinary spaces (U+0020), full stops (U+002E), colons (U+003A) and other neutral marks often have identical Unicode in Persian and English. Language-constrained Find/Replace can miss an English-tagged mark even inside Persian prose. Inspect its run-level proofing language, including complex-script language; assign Persian to confirmed Persian ranges with their contextual spaces and punctuation, without replacing identical glyphs or flattening runs. Do not globally mark Latin, Arabic quotations, formulas or identifiers Persian. Default confirmed Persian paragraphs to RTL and justified body prose (right-aligned if justification is unsuitable), right/center headings and suitable centered table cells horizontally and vertically, subject to the approved template. Inspect all stories and compare to source. For other formats use multilingual-document-formatter-qa.
