@@ -44,13 +44,13 @@
       "templates/output.md": "b72dd4568a60762b55070c9bf9aa7dbcebb2b68a2999b9021172e1bdd139e021"
     },
     "artifact-acceptance-auditor": {
-      "SKILL.md": "14c077845d52487bd85fb9785587ec3d909efcba96966cc3412820ee97c39c17",
+      "SKILL.md": "45ec2e6ef2cb0146d058e7a0f2ab61383de6203e450b3551ef63849faef0c71a",
       "evals/test-cases.md": "a4ca9bbe9719cbcb4fd83a36f39c587225f0e6b0878a93a7a4b716f955a6a679",
       "profiles/acquisition.json": "5501bc2dd8bf701e82e4273cae0c3fb54c5c493756a1a53c35c8b07235bf6dad",
       "profiles/dataset.json": "8a318b49d000bf7dbcb97df5ec1a940b05b42506b9b6f97326025ecb8e78ee12",
-      "profiles/docx.json": "63ab5cd6d7d65c5e6a4aaf6efa9e978f03ca0120875282327445c0f7b6b972df",
-      "profiles/google-docs.json": "438c8edc75a400c840eb1732a339f4e256574fe120a1e4d3042e49f143c92711",
-      "profiles/persian-rtl.json": "a8df5958d43e0e74e8857720db513500d2fd125a5acf7e6a6f145d92e2b7e950",
+      "profiles/docx.json": "38c5d66f174c3316602cfa298f040a65a65154893de957c52f545ed1d5c72be9",
+      "profiles/google-docs.json": "103e889720406afb37ef50e993128ab0d878ba6c22486784da1af2f1f7e26478",
+      "profiles/persian-rtl.json": "95614b44f9b89411420d75c2d2eef4339e3262b31e8f4625a871bcca5697fa71",
       "profiles/pptx.json": "b47b2c592053fcd3d3d9a547cb8309a637cba63c5fcc2d815d0f01eef7b9b9e0",
       "profiles/research-document.json": "db4f04c9e6c69d0ac214d6f2e0afc8100d6bf9a700af5b4e80c8e2eb9aa21af9",
       "profiles/software.json": "baf68bf86cb15b2c01a1f4b3c57643d6d953c4a2a9e50fbb0ac247414f32ee56",
@@ -107,12 +107,12 @@
       "templates/intake.md": "81c9c9527ed8d713cd96a570db0fa4b12fe8ff3fe7f96615a5f7eae8e116bdec"
     },
     "document-revision-integrity-manager": {
-      "SKILL.md": "95fbfb3999d6dd6c8c0f5cac492f54175d14900fb830202cbc1cb4a614efa273",
+      "SKILL.md": "49ba63ec8ac82dafe6e00ac9a38c90a423daa9db74f8dec6e937a13518c2099e",
       "evals/test-cases.md": "cd9fcc855c380c792aab049c377273a5f6ea8ec6ac50778ef1af6dc4455fe56b",
       "templates/output.md": "769a61e344a4e460b7429a9edd6d9d855a5d8ab1cd90c66bdc33e2e412d5b865"
     },
     "evidence-driven-document-enricher": {
-      "SKILL.md": "0c738a5817aec2897a722f5eb94d4358da657503b0e85f699bad73704c747c44",
+      "SKILL.md": "e3c1083aeaecaafa491190b25e921db31408acfa33b4f49e9e752bb70123eb01",
       "evals/test-cases.md": "d434d47fe49a391eb05c8553bf933ae8ee2394bf537c8e0d66b1fb8b7e743fed",
       "references/quality-gates.md": "fb23b2a94824312f536d40080d9deb84be5ca74635f4a7f1bb32ab9cf079fdbb",
       "references/workflow-playbook.md": "cc48a2ed00bd385065f64fe1bc5998f599c31288c7f198729d08ab9819f6f0b5",
