@@ -4,7 +4,7 @@ description: "Audit and format multilingual documents for script direction, font
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 
@@ -26,6 +26,10 @@ Source and output formats, target languages/scripts, locale conventions, style g
 4. Make narrowly scoped changes on a working copy with format-aware tools; preserve source and avoid stripping fields, links, revisions and accessibility metadata.
 5. Render when possible and inspect mixed-direction lines, tables, headings, lists, footnotes, page breaks and fonts. Compare structure and content before/after.
 6. Report exact edits, exclusions, renderer and platform limits; provide fallback instructions when edits cannot be safely performed.
+
+## Persian-first document gate
+
+When producing or editing Persian-first documents, follow [the shared Persian document contract](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md) and use `persian-document-formatter-qa` for Word-specific runs/styles. RTL paragraph reading order is mandatory for Persian text; Persian body prose is justified by default (right or center for appropriate short content, never left). Inspect language metadata on Persian punctuation and spaces separately from Unicode and glyph direction. Preserve Arabic quotations and true LTR identifiers. If the platform cannot read back language or formatting, mark it unverified rather than claiming completion.
 
 ## Optional domain profiles
 
