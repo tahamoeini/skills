@@ -136,7 +136,7 @@ class DocxAuditTests(unittest.TestCase):
           </w:p></w:body></w:document>'''.encode("utf-8")
         styles = '''<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
           <w:style w:type="paragraph" w:styleId="FaBase"><w:pPr><w:bidi/><w:jc w:val="both"/></w:pPr>
-            <w:rPr><w:lang w:val="en-US" w:bidi="fa-IR"/></w:rPr></w:style>
+            <w:rPr><w:lang w:val="fa-IR" w:bidi="fa-IR"/></w:rPr></w:style>
           <w:style w:type="paragraph" w:styleId="FaBody"><w:basedOn w:val="FaBase"/></w:style>
         </w:styles>'''.encode("utf-8")
         with tempfile.TemporaryDirectory() as td:
@@ -175,6 +175,51 @@ class DocxAuditTests(unittest.TestCase):
             codes = {f["code"] for f in report["findings"]}
             self.assertNotIn("PERSIAN_PARAGRAPH_EXPLICIT_LTR", codes)
             self.assertNotIn("PERSIAN_RUN_LANGUAGE_CONFLICT", codes)
+
+
+    def test_default_paragraph_style_resolves_direction_alignment_and_language(self):
+        document = '''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:r><w:t>این فارسی است.</w:t></w:r></w:p>
+          </w:body></w:document>'''.encode("utf-8")
+        styles = '''<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+          <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+            <w:pPr><w:bidi/><w:jc w:val="both"/></w:pPr>
+            <w:rPr><w:lang w:val="fa-IR" w:bidi="fa-IR"/></w:rPr>
+          </w:style></w:styles>'''.encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "default-style.docx"
+            self.make_docx(path, document, styles_xml=styles)
+            report = audit_docx(path)
+            codes = {f["code"] for f in report["findings"]}
+            self.assertEqual(report["paragraph_directions"]["rtl"], 1)
+            self.assertEqual(report["paragraph_alignments"]["both"], 1)
+            self.assertFalse(any(code.startswith("PERSIAN_PARAGRAPH_") for code in codes))
+            self.assertNotIn("PERSIAN_RUN_LANGUAGE_UNRESOLVED", codes)
+
+    def test_neutral_run_with_english_val_even_when_bidi_fa_gets_review(self):
+        document = '''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:pPr><w:bidi/><w:jc w:val="both"/></w:pPr>
+            <w:r><w:rPr><w:lang w:val="fa-IR" w:bidi="fa-IR"/></w:rPr><w:t>کیان</w:t></w:r>
+            <w:r><w:rPr><w:lang w:val="en-US" w:bidi="fa-IR"/></w:rPr><w:t xml:space="preserve">. </w:t></w:r>
+          </w:p></w:body></w:document>'''.encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "neutral.docx"
+            self.make_docx(path, document)
+            codes = {f["code"] for f in audit_docx(path)["findings"]}
+            self.assertIn("PERSIAN_NEUTRAL_RUN_LANGUAGE_CONFLICT", codes)
+            self.assertNotIn("PERSIAN_PARAGRAPH_LEFT_ALIGNED", codes)
+
+    def test_warns_when_latin_font_set_but_complex_script_font_unresolved(self):
+        document = '''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:pPr><w:bidi/><w:jc w:val="both"/></w:pPr>
+            <w:r><w:rPr><w:rFonts w:ascii="Arial"/><w:lang w:bidi="fa-IR"/></w:rPr>
+              <w:t>این نوشته فارسی است</w:t></w:r>
+          </w:p></w:body></w:document>'''.encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "font.docx"
+            self.make_docx(path, document)
+            codes = {f["code"] for f in audit_docx(path)["findings"]}
+            self.assertIn("PERSIAN_COMPLEX_SCRIPT_FONT_UNRESOLVED", codes)
 
 
 if __name__ == "__main__":
