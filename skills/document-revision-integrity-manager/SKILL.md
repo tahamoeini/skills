@@ -14,6 +14,10 @@ metadata:
 
 Save the baseline and agree on the edit scope, then compare the finished copy against that baseline. For a comparison of two existing versions without an editing request, use `document-diff-auditor` when available.
 
+## Persian-first editable document gate
+
+When revising Persian-first DOCX or Google Docs, apply [the Persian document acceptance contract](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md): actual RTL direction, justified body prose (right/center structural exceptions), no left-aligned Persian paragraphs, and a Word proofing-language check on Persian punctuation/spaces. Inspect effective style inheritance, fonts and neutral-only runs without rewriting English/Arabic content. Treat absence of actual Word verification as unverified.
+
 ## Mission
 
 Manage a controlled revision from source baseline through edited copy and final comparison.
