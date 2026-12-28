@@ -55,12 +55,18 @@ def _is_persian_language(value: str | None) -> bool:
     return bool(value and value.lower().replace("_", "-") in PERSIAN_LANGUAGES)
 
 
+def _arabic_script_letters(text: str) -> int:
+    return sum(ch.isalpha() and bool(ARABIC_SCRIPT_RE.fullmatch(ch)) for ch in text)
+
+
 def _likely_persian(text: str) -> bool:
-    arabic_letters = len(ARABIC_SCRIPT_RE.findall(text))
-    latin_letters = len(LATIN_RE.findall(text))
-    return (arabic_letters > latin_letters and
-            (any(ch in PERSIAN_SPECIFIC for ch in text) or
-             "\\u06cc" in text or "\\u06a9" in text))
+    return (_arabic_script_letters(text) > len(LATIN_RE.findall(text))
+            and any(ch in PERSIAN_SPECIFIC for ch in text))
+
+
+def _is_neutral_text(text: str) -> bool:
+    # Digits, codes, formula symbols and other text are not punctuation-only.
+    return bool(text) and all(ch.isspace() or ch in ".,،؛؟!?;:()[]{}«»" for ch in text)
 
 
 def _sha256(path: Path) -> str:
@@ -314,7 +320,8 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
 
             ppr = paragraph.find("w:pPr", NS)
             style_el = ppr.find("w:pStyle", NS) if ppr is not None else None
-            style_id = style_el.get(W + "val") if style_el is not None else (default_paragraph_style_id or "(direct/default)")
+            style_id = ((style_el.get(W + "val") if style_el is not None else None)
+                        or default_paragraph_style_id or "(direct/default)")
             style_ppr = [sty.find("w:pPr", NS) for sty in style_chain(style_id)]
             style_rpr = [sty.find("w:rPr", NS) for sty in style_chain(style_id)]
             paragraph_properties = [ppr, *style_ppr, default_ppr]
@@ -369,13 +376,14 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
             flag("AI_PLACEHOLDER_ARTIFACTS", len(PLACEHOLDER_RE.findall(text)), "warning",
                  "A common search/AI placeholder appears in the document; verify and remove only if it is not intended content.", part_name, text)
 
+            visible_runs = []
             for run in paragraph.xpath(".//w:r", namespaces=NS):
                 nearest = run.xpath("ancestor::w:p[1]", namespaces=NS)
-                if not nearest or nearest[0] is not paragraph:
-                    continue
-                run_text = _visible_run_text(run)
-                if not run_text:
-                    continue
+                if nearest and nearest[0] is paragraph:
+                    run_text = _visible_run_text(run)
+                    if run_text:
+                        visible_runs.append((run, run_text))
+            for index, (run, run_text) in enumerate(visible_runs):
                 rpr = run.find("w:rPr", NS)
                 lang_el = rpr.find("w:lang", NS) if rpr is not None else None
                 run_style_el = rpr.find("w:rStyle", NS) if rpr is not None else None
@@ -385,16 +393,26 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
                 effective_lang = property_from(run_properties, "lang", "val")
                 effective_bidi_lang = property_from(run_properties, "lang", "bidi")
                 if likely_persian:
-                    has_persian_letters = any(ch.isalpha() for ch in run_text if ARABIC_SCRIPT_RE.fullmatch(ch))
-                    neutral_only = (not has_persian_letters and not LATIN_RE.search(run_text)
-                                    and bool(re.search(r"[\s.,،؛؟!?;:()\[\]]", run_text)))
+                    has_arabic_script = bool(_arabic_script_letters(run_text))
+                    # Explicit Arabic language on a run with no Persian-specific letters is
+                    # a plausible quotation; do not diagnose its language as wrong.
+                    explicit_arabic = any(isinstance(value, str) and
+                                          value.lower().replace("_", "-").split("-")[0] == "ar"
+                                          for value in (effective_bidi_lang, effective_lang))
+                    candidate_letters = has_arabic_script and not (
+                        explicit_arabic and not any(ch in PERSIAN_SPECIFIC for ch in run_text))
+                    neighbors = (visible_runs[j][1] for j in (index - 1, index + 1)
+                                 if 0 <= j < len(visible_runs))
+                    neutral_only = _is_neutral_text(run_text) and any(
+                        _arabic_script_letters(t) and not LATIN_RE.search(t) for t in neighbors)
                     wrong_bidi = isinstance(effective_bidi_lang, str) and not _is_persian_language(effective_bidi_lang)
                     english_only = (isinstance(effective_lang, str)
                                     and not _is_persian_language(effective_lang)
                                     and not _is_persian_language(effective_bidi_lang))
-                    if has_persian_letters and (wrong_bidi or english_only):
-                        flag("PERSIAN_RUN_LANGUAGE_CONFLICT", 1, "warning",
-                             "Persian-script run resolves to a non-Persian proofing language; inspect inherited w:lang and Arabic quotation exceptions.",
+                    if candidate_letters and (wrong_bidi or english_only):
+                        flag("PERSIAN_RUN_LANGUAGE_CONFLICT", 1,
+                             "warning" if _likely_persian(run_text) else "review",
+                             "Arabic-script run in likely Persian context resolves to a non-Persian proofing language; inspect inherited w:lang and Arabic quotation exceptions.",
                              part_name, run_text)
                     elif neutral_only and (wrong_bidi or
                                            (isinstance(effective_lang, str) and
@@ -402,11 +420,11 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
                         flag("PERSIAN_NEUTRAL_RUN_LANGUAGE_CONFLICT", 1, "review",
                              "Punctuation/space-only run has non-Persian Latin/default or bidi language. Word may classify neutral characters differently; inspect selected characters and surrounding English/Arabic content.",
                              part_name, run_text)
-                    elif (has_persian_letters or neutral_only) and effective_bidi_lang is None and effective_lang is None:
+                    elif (candidate_letters or neutral_only) and effective_bidi_lang is None and effective_lang is None:
                         flag("PERSIAN_RUN_LANGUAGE_UNRESOLVED", 1, "review",
                              "No proofing language resolved for Persian/neutral run. Verify Word language selection, including spaces and punctuation.",
                              part_name, run_text)
-                    if has_persian_letters:
+                    if candidate_letters:
                         cs_font = property_from(run_properties, "rFonts", "cs")
                         cs_theme = property_from(run_properties, "rFonts", "cstheme")
                         latin_font = property_from(run_properties, "rFonts", "ascii")
@@ -488,7 +506,7 @@ def audit_docx(path: Path, include_samples: bool = False, max_samples: int = 5) 
             "Counts are based on WordprocessingML story parts found in the package; embedded OLE objects and some drawing text may require separate extraction.",
             "Direction, language, punctuation, and numeral findings are diagnostic signals, not proof of an error.",
             "Effective properties are resolved from direct formatting, explicit/default paragraph styles, linked style chains and document defaults where available; table/numbering styles, themes and target Word rendering may differ.",
-            "Likely Persian classification is conservative and may miss short Persian text; Arabic quotations are not automatically classified as Persian.",
+            "Likely Persian classification is conservative and may miss short Persian text; Arabic quotations are not automatically classified as Persian; other Arabic-script languages can appear similar. Neutral candidates require adjacent Arabic-script text; numeric-only tokens are excluded.",
             "Pagination, font substitution, visual punctuation order, and rendered layout require opening or rendering the file in the target word processor.",
             "The script does not validate factual claims, source metadata, APA compliance, or citation truth.",
         ],

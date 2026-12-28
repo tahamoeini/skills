@@ -222,5 +222,33 @@ class DocxAuditTests(unittest.TestCase):
             self.assertIn("PERSIAN_COMPLEX_SCRIPT_FONT_UNRESOLVED", codes)
 
 
+    def test_numeric_and_arabic_quoted_runs_are_not_neutral_language_conflicts(self):
+        document = '''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:pPr><w:bidi/><w:jc w:val="both"/></w:pPr>
+            <w:r><w:rPr><w:lang w:bidi="fa-IR" w:val="fa-IR"/></w:rPr><w:t>این متن فارسی است</w:t></w:r>
+            <w:r><w:rPr><w:lang w:val="en-US"/></w:rPr><w:t>12.5</w:t></w:r>
+            <w:r><w:rPr><w:lang w:bidi="ar-SA"/></w:rPr><w:t>السلام عليكم</w:t></w:r>
+          </w:p></w:body></w:document>'''.encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "mixed.docx"
+            self.make_docx(path, document)
+            codes = {f["code"] for f in audit_docx(path)["findings"]}
+            self.assertNotIn("PERSIAN_RUN_LANGUAGE_CONFLICT", codes)
+            self.assertNotIn("PERSIAN_NEUTRAL_RUN_LANGUAGE_CONFLICT", codes)
+
+    def test_latin_only_neutral_boundary_not_flagged(self):
+        document = '''<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+          <w:p><w:pPr><w:bidi/><w:jc w:val="both"/></w:pPr>
+            <w:r><w:rPr><w:lang w:bidi="fa-IR" w:val="fa-IR"/></w:rPr><w:t>این نوشته فارسی برای بررسی و آزمایش است</w:t></w:r>
+            <w:r><w:t>API</w:t></w:r>
+            <w:r><w:rPr><w:lang w:val="en-US"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r>
+            <w:r><w:t>URL</w:t></w:r>
+          </w:p></w:body></w:document>'''.encode("utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "latin-boundary.docx"
+            self.make_docx(path, document)
+            codes = {f["code"] for f in audit_docx(path)["findings"]}
+            self.assertNotIn("PERSIAN_NEUTRAL_RUN_LANGUAGE_CONFLICT", codes)
+
 if __name__ == "__main__":
     unittest.main()

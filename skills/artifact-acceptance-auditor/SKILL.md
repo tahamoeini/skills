@@ -4,7 +4,7 @@ description: Independently audit software, documents, presentations, data, resea
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.1"
+  version: "0.1.2"
   maturity: beta
 ---
 
@@ -30,10 +30,6 @@ A file existing proves existence only. A successful build proves the build comma
 
 ## Safety and limits
 Do not modify the artifact during an independent audit unless the user requests remediation. Use approved synthetic or redacted data. Do not imply legal, accessibility, security or scientific certification from a checklist.
-
-## Persian document gate
-
-For Persian-first document artifacts, use [the repository Persian acceptance contract](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md) alongside the artifact-specific profile. Explicit left-aligned Persian prose, wrong RTL direction or unverified required Word punctuation/space language checks must not be reported as a full Pass. Preserve justified body defaults and legitimate right/center exceptions. Track structural/OOXML proof separately from target-application inspection.
 
 ## Handoffs
 Use software-requirements-specifier for requirement coverage, multilingual-document-formatter-qa for document rendering, presentation-architecture-and-storytelling for deck QA, reference-record-verifier for source identity, and ai-workflow-security-privacy-reviewer for workflow threats.

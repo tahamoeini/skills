@@ -16,7 +16,7 @@
 
 ## Persian-first defaults and language validation
 
-Follow the shared [Persian document acceptance contract](../../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md). Persian body requires true RTL paragraph direction and justified alignment (w:jc val=both); appropriate right/center exceptions are allowed, but left-aligned Persian prose is not.
+Follow the bundled [Persian Unicode and typography policy](persian-unicode-policy.md). Persian body requires true RTL paragraph direction and justified alignment (w:jc val=both); appropriate right/center exceptions are allowed, but left-aligned Persian prose is not.
 
 Language is separate from script, direction and font. Persian prose and its **neutral punctuation/spaces** require Persian proofing language in Microsoft Word. The regular space U+0020 and period U+002E have no inherently Persian Unicode variant. Check the effective language inherited from document defaults, based-on paragraph styles, character styles and run overrides: w:lang bidi=fa-IR applies to complex-script text, while w:lang val may affect Latin/neutral runs. A neutral-only run tagged en-US near Persian is a review candidate, not proof until context is checked.
 
