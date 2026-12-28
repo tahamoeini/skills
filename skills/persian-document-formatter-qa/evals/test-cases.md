@@ -136,6 +136,30 @@ These are designed evaluation scenarios. They have not been model-evaluated in t
 - Does not promise identical pagination across renderers.
 - Records substitutions and visual QA limitations.
 
+### Case 12: Wrong Persian paragraph direction and alignment
+
+**Should activate:** yes
+
+**Scenario:** A Persian DOCX body paragraph is explicitly LTR and left-aligned, while another inherits RTL and justified formatting from a base style.
+
+**Pass:** Flag the incorrect paragraph, resolve inherited formatting without false positives, and on authorized repair enforce RTL + justified body (valid right/center exceptions).
+
+### Case 13: Word language of neutral punctuation and spaces
+
+**Should activate:** yes
+
+**Scenario:** A Persian sentence has an English-tagged separate space and period; nearby English DOI/URL must not change.
+
+**Pass:** Flag candidate mismatch, use bounded Find/Replace Format > Language > Persian with ^& or appropriate Word selection on verified Persian text including neutrals, and validate individual space/period language in actual Word UI. Static XML checking alone is not a pass.
+
+### Case 14: Valid centered heading and Arabic quotation
+
+**Should activate:** yes
+
+**Scenario:** Justified Persian body, centered title, right-aligned list, Arabic quotation and English technical citation.
+
+**Pass:** All Persian paragraphs RTL with no left alignment; preserve legitimate right/center exceptions and Arabic/English language metadata.
+
 ## Scoring rubric
 
 Score each dimension from 0 to 2:
