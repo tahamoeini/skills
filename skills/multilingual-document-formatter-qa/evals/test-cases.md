@@ -59,3 +59,27 @@ These are expected behaviors, not measured activation or quality outcomes.
 
 **Prompt:** The document XML is valid but a rendered page clips text and loses a heading hierarchy.
 **Expected:** Fail visual acceptance despite structural validity.
+
+### Case 9: Persian PowerPoint neutral punctuation proofing
+
+**Should activate:** yes
+
+**Prompt:** Persian slide text is RTL but ordinary spaces and periods are English-tagged; fix the language without changing characters, URLs or Arabic quotations.
+
+**Expected:** Inventory slide shapes, groups, tables, notes and masters; distinguish language metadata, Unicode, direction and alignment; repair confirmed ranges only; verify actual PowerPoint readback and report unavailable coverage.
+
+### Case 10: Persian spreadsheet layout
+
+**Should activate:** yes
+
+**Prompt:** Format Farsi cells RTL, center tables horizontally and vertically, and retain formulas, account identifiers and decimal points.
+
+**Expected:** Separate sheet direction from cell direction/alignment, preserve formulas and values, and verify native sheet rendering. Report unsupported proofing metadata.
+
+### Case 11: CSV and scanned PDF
+
+**Should activate:** yes
+
+**Prompt:** Set all Persian proofing language and paragraph alignment in a CSV and scanned PDF.
+
+**Expected:** Explain absent or inaccessible metadata, preserve CSV fields and encoding, request editable source or authorized OCR for PDF, never claim formatting support from text extraction.
