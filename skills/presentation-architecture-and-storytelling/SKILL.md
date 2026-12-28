@@ -4,7 +4,7 @@ description: "Plan evidence-traceable presentations, executive briefings, techni
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 
@@ -60,3 +60,7 @@ When producing/reviewing Persian PPTX, apply the platform-specific clauses in [t
 When the user supplies a deck or requests final-artifact QA, inspect actual slide count/order, hidden slides, substantive speaker notes, sources, numerical consistency, duplicates, overflow, fonts and rendering. A notes container with empty content does not satisfy a notes requirement. Compare against the prior accepted deck when an approved baseline exists.
 
 Use references/pptx-acceptance.md for a tool-aware audit plan. State whether findings come from package structure, text extraction, slide rendering or manual visual review. A structurally valid PPTX is not proof of readability or complete notes.
+
+## Persian and mixed-language artifact handoff
+
+When creating or editing Persian content, apply the multilingual-document-formatter-qa Persian profile and the relevant format profile before delivery. Confirm Persian paragraphs are RTL; prefer justified prose, otherwise right-aligned, with right/center headings. Check contextual Persian punctuation, ordinary neutral characters' proofing language where supported, ZWNJ, appropriate fonts, mixed-script order, and suitable horizontally/vertically centered table cells. Preserve foreign-language content, formulas, links and identifiers. Reopen and render the actual artifact; distinguish verified properties from unsupported or unchecked ones.

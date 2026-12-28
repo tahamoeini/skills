@@ -7,9 +7,9 @@
     "Preserve ZWNJ and test Persian/Arabic character policy.",
     "Inspect mixed Persian/Latin numbers, URLs, identifiers and punctuation.",
     "Render in the target application and inspect tables, lists and page breaks.",
-    "Every confirmed Persian paragraph is RTL and Persian body prose is justified by default; suitable headings/lists/cells may be right/center, never left.",
-    "For DOCX, separately inspect Word proofing language of Persian punctuation/space runs; protect true Arabic/English spans.",
-    "Verify effective formatting across styles/defaults and direct properties; flag unresolved metadata instead of falsely passing."
+    "Confirm Persian paragraphs are RTL and default justified for prose, right or center when appropriate; review alignment exceptions and horizontal/vertical table-cell alignment.",
+    "Distinguish language metadata of ordinary space, period, colon and other neutral marks from Unicode replacements. Check contextual Persian comma, semicolon and question mark, language where supported, and preserve Latin/Arabic protected spans.",
+    "Inventory native editable text surfaces and report omitted stories, slide notes, groups, charts, embedded objects and unsupported properties."
   ],
   "optional_checks": [
     "Persian/Latin font fallback, screen-reader output, calendar and search behavior."
@@ -19,8 +19,7 @@
     "Unicode and structure findings.",
     "Renderer/version or explicit unverified status.",
     "Synthetic fixture results.",
-    "Target Word UI language sample for a space, comma and period if DOCX; otherwise explicit unavailable/unverified status.",
-    "Documented justified/right/center exceptions and inspected RTL story coverage."
+    "Format-specific coverage and saved-artifact readback; distinguish explicit properties, inherited or unverified properties, and rendering."
   ],
   "limitations": [
     "Text extraction order can differ from visual order.",
@@ -30,7 +29,7 @@
     "Identifier, URL or value order is corrupted.",
     "Required ZWNJ is stripped.",
     "Mandatory visual acceptance is unverified.",
-    "Confirmed Persian prose is LTR or left-aligned.",
-    "Required Word punctuation/space language remains unverified when it is part of the acceptance scope."
+    "Confirmed Persian prose unintentionally uses LTR or left alignment.",
+    "Blind neutral-character replacement or blanket proofing-language reassignment damages protected content."
   ]
 }

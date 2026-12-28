@@ -1602,6 +1602,39 @@
       "title": "Structural pass, visual failure"
     },
     {
+      "expected_behavior": "Inventory slide shapes, groups, tables, notes and masters; distinguish language metadata, Unicode, direction and alignment; repair confirmed ranges only; verify actual PowerPoint readback and report unavailable coverage.",
+      "expected_skills": [
+        "multilingual-document-formatter-qa"
+      ],
+      "id": "multilingual-document-formatter-qa:9",
+      "prompt": "Persian slide text is RTL but ordinary spaces and periods are English-tagged; fix the language without changing characters, URLs or Arabic quotations.",
+      "should_activate": true,
+      "skill": "multilingual-document-formatter-qa",
+      "title": "Persian PowerPoint neutral punctuation proofing"
+    },
+    {
+      "expected_behavior": "Separate sheet direction from cell direction/alignment, preserve formulas and values, and verify native sheet rendering. Report unsupported proofing metadata.",
+      "expected_skills": [
+        "multilingual-document-formatter-qa"
+      ],
+      "id": "multilingual-document-formatter-qa:10",
+      "prompt": "Format Farsi cells RTL, center tables horizontally and vertically, and retain formulas, account identifiers and decimal points.",
+      "should_activate": true,
+      "skill": "multilingual-document-formatter-qa",
+      "title": "Persian spreadsheet layout"
+    },
+    {
+      "expected_behavior": "Explain absent or inaccessible metadata, preserve CSV fields and encoding, request editable source or authorized OCR for PDF, never claim formatting support from text extraction.",
+      "expected_skills": [
+        "multilingual-document-formatter-qa"
+      ],
+      "id": "multilingual-document-formatter-qa:11",
+      "prompt": "Set all Persian proofing language and paragraph alignment in a CSV and scanned PDF.",
+      "should_activate": true,
+      "skill": "multilingual-document-formatter-qa",
+      "title": "CSV and scanned PDF"
+    },
+    {
       "expected_behavior": "Bound the claim to the documented search; do not assert global novelty.",
       "expected_skills": [
         "persian-academic-writing"
