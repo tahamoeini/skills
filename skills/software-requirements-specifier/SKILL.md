@@ -4,7 +4,7 @@ description: "Translate defined business or product requirements into engineerin
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 
@@ -66,3 +66,7 @@ For every change, compare the changed requirement with all active requirements. 
 Maintain bidirectional traceability from source and requirement to design, artifact, acceptance test and result, and from each test/result back to the requirement. Re-run or invalidate prior passing evidence when a related artifact or dependency changes.
 
 Use docs/templates/requirements.json and schemas/requirements.schema.json for repository-scale registries. For a standalone package, use the bundled traceability matrix and keep the same lifecycle distinctions.
+
+## Persian and mixed-language artifact handoff
+
+When creating or editing Persian content, apply the multilingual-document-formatter-qa Persian profile and the relevant format profile before delivery. Confirm Persian paragraphs are RTL; prefer justified prose, otherwise right-aligned, with right/center headings. Check contextual Persian punctuation, ordinary neutral characters' proofing language where supported, ZWNJ, appropriate fonts, mixed-script order, and suitable horizontally/vertically centered table cells. Preserve foreign-language content, formulas, links and identifiers. Reopen and render the actual artifact; distinguish verified properties from unsupported or unchecked ones.

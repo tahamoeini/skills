@@ -4,7 +4,7 @@ description: "Edit a long document and formally audit the revised copy against a
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.4"
+  version: "0.2.5"
   maturity: beta
 ---
 
@@ -80,3 +80,7 @@ Define allowed changes by category (editorial, structural, formatting, reference
 
 
 Use [the output template](templates/output.md) for a structured handoff.
+
+## Persian and mixed-language artifact handoff
+
+When creating or editing Persian content, apply the multilingual-document-formatter-qa Persian profile and the relevant format profile before delivery. Confirm Persian paragraphs are RTL; prefer justified prose, otherwise right-aligned, with right/center headings. Check contextual Persian punctuation, ordinary neutral characters' proofing language where supported, ZWNJ, appropriate fonts, mixed-script order, and suitable horizontally/vertically centered table cells. Preserve foreign-language content, formulas, links and identifiers. Reopen and render the actual artifact; distinguish verified properties from unsupported or unchecked ones.

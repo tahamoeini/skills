@@ -4,7 +4,7 @@ description: Extract explicit design preferences and cautiously inferred visual 
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.0"
+  version: "0.1.1"
   maturity: beta
 ---
 
@@ -30,3 +30,7 @@ Use templates/design-profile.md for a reusable profile, or deliver a token table
 
 ## Limits
 Do not copy proprietary assets, trade dress or a living designer's distinctive work without rights. A palette inferred from a screenshot is approximate; name the source resolution and uncertainty.
+
+## Persian and mixed-language artifact handoff
+
+When creating or editing Persian content, apply the multilingual-document-formatter-qa Persian profile and the relevant format profile before delivery. Confirm Persian paragraphs are RTL; prefer justified prose, otherwise right-aligned, with right/center headings. Check contextual Persian punctuation, ordinary neutral characters' proofing language where supported, ZWNJ, appropriate fonts, mixed-script order, and suitable horizontally/vertically centered table cells. Preserve foreign-language content, formulas, links and identifiers. Reopen and render the actual artifact; distinguish verified properties from unsupported or unchecked ones.

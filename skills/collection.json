@@ -454,7 +454,9 @@
       "category": "AI and workflows",
       "synonyms": [
         "deliverable audit",
-        "acceptance review"
+        "acceptance review",
+        "final deliverable verification visual QA",
+        "کنترل کیفیت نهایی مستندات فایل خروجی"
       ],
       "tags": [
         "artifact acceptance",
@@ -796,7 +798,8 @@
       "aliases": [],
       "category": "Writing and documents",
       "synonyms": [
-        "Persian professional email"
+        "Persian professional email",
+        "نامه اداری فارسی مکاتبه سازمانی"
       ],
       "tags": [
         "Persian business letter",
@@ -912,7 +915,16 @@
       "synonyms": [
         "mixed-script layout",
         "Arabic script QA",
-        "right-to-left documents"
+        "right-to-left documents",
+        "Persian PowerPoint PPTX proofing language",
+        "Persian spreadsheet XLSX RTL cell alignment",
+        "Google Docs Slides Sheets Persian layout",
+        "Persian punctuation spaces periods commas language metadata",
+        "Persian PDF ODT ODP ODS HTML Markdown EPUB LaTeX typography",
+        "اصلاح زبان علائم فاصله نقطه ویرگول پاورپوینت",
+        "راست چین راست به چپ تراز جاستیفای فارسی جدول",
+        "تغییر زبان متن فارسی پاورپوینت اکسل گوگل داکس",
+        "نیم‌فاصله علائم نگارشی زبان فارسی"
       ],
       "tags": [
         "multilingual formatting",
@@ -926,14 +938,25 @@
         "DOCX",
         "PDF",
         "EPUB",
-        "Unicode"
+        "Unicode",
+        "PowerPoint",
+        "PPTX",
+        "XLSX",
+        "VBA",
+        "ODF",
+        "Python",
+        "Google Docs",
+        "Google Slides",
+        "Google Sheets",
+        "Markdown"
       ]
     },
     "persian-academic-writing": {
       "aliases": [],
       "category": "Research and evidence",
       "synonyms": [
-        "Persian research paper"
+        "Persian research paper",
+        "نگارش مقاله علمی فارسی پایان نامه"
       ],
       "tags": [
         "Persian academic writing",
@@ -952,7 +975,12 @@
       "category": "Writing and documents",
       "synonyms": [
         "Farsi DOCX",
-        "Persian RTL formatting"
+        "Persian RTL formatting",
+        "Word VBA Persian proofing language spaces periods commas",
+        "Word Find Replace wildcard language",
+        "تغییر زبان فاصله نقطه ویرگول ورد",
+        "اصلاح راست‌چین جدول ورد فارسی",
+        "نیم فاصله ورد زبان فارسی"
       ],
       "tags": [
         "Persian documents",
@@ -973,7 +1001,8 @@
       "category": "Writing and documents",
       "synonyms": [
         "Farsi proofreading",
-        "Persian copyediting"
+        "Persian copyediting",
+        "ویرایش نگارشی فارسی نیم‌فاصله املا"
       ],
       "tags": [
         "Persian editing",
@@ -992,7 +1021,8 @@
       "category": "Product and engineering",
       "synonyms": [
         "Persian i18n",
-        "Farsi product localization"
+        "Farsi product localization",
+        "بومی سازی رابط کاربری فارسی راست به چپ"
       ],
       "tags": [
         "Persian localization",
@@ -1010,7 +1040,8 @@
       "aliases": [],
       "category": "Writing and documents",
       "synonyms": [
-        "Persian scan OCR"
+        "Persian scan OCR",
+        "استخراج متن فارسی اسکن تصویر"
       ],
       "tags": [
         "Persian OCR",
@@ -1028,7 +1059,8 @@
       "aliases": [],
       "category": "AI and workflows",
       "synonyms": [
-        "Persian speech model"
+        "Persian speech model",
+        "تبدیل گفتار فارسی به متن مدل صوتی"
       ],
       "tags": [
         "Persian ASR",
@@ -1046,7 +1078,8 @@
       "aliases": [],
       "category": "Writing and documents",
       "synonyms": [
-        "Persian translation audit"
+        "Persian translation audit",
+        "بازبینی ترجمه فارسی انگلیسی"
       ],
       "tags": [
         "Persian translation review",
@@ -1066,7 +1099,9 @@
       "synonyms": [
         "deck architecture",
         "executive briefing",
-        "slide planning"
+        "slide planning",
+        "PowerPoint slide deck speaker notes",
+        "طراحی اسلاید ارائه پاورپوینت"
       ],
       "tags": [
         "presentation design",
@@ -1137,7 +1172,9 @@
         "select and apply skills",
         "skill workflow orchestration",
         "find install and use skills",
-        "انتخاب و استفاده از مهارت"
+        "انتخاب و استفاده از مهارت",
+        "repository URL discover relevant skills agent bootstrap",
+        "کشف انتخاب نصب اسکیل از ریپو"
       ],
       "tags": [
         "skill discovery",
@@ -1371,7 +1408,8 @@
       "category": "Visual communication",
       "synonyms": [
         "viva presentation",
-        "dissertation defense"
+        "dissertation defense",
+        "اسلاید دفاع رساله پیش‌دفاع پایان‌نامه"
       ],
       "tags": [
         "thesis defense",
