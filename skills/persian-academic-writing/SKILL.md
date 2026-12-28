@@ -23,6 +23,10 @@ Support Persian-language academic framing, drafting and editing while preserving
 7. Review Persian academic register and document conventions without claiming that stylistic polish validates the research.
 8. Deliver a section outline or revised text with a claim/evidence ledger and unresolved issues. Use the [academic preflight](templates/academic-preflight.md) when planning a full document or checking institutional requirements.
 
+## Document artifact formatting
+
+For Persian Word/Google Docs academic artifacts, apply [Persian document acceptance](../../docs/PERSIAN-DOCUMENT-ACCEPTANCE.md): RTL for Persian paragraphs, justified body by default, right/center headings and other valid exceptions, and no left-aligned Persian prose. In Word, verify `fa-IR` language on punctuation and spaces in Persian ranges, preserve English references/DOIs/Arabic quotes, and check styles/footnotes/tables with the Persian DOCX specialist. This does not apply to plain-text drafting without an editable document artifact.
+
 ## Quality checks
 Every major claim has supplied or verified support; research questions align with constructs and method; limitations remain visible; citations are not invented; terminology stays consistent.
 
