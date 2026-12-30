@@ -5,7 +5,7 @@ license: MIT
 compatibility: Microsoft Word desktop for VBA helpers; Python with lxml for the read-only DOCX audit script.
 metadata:
   author: Taha
-  version: "0.1.6"
+  version: "0.1.7"
   maturity: beta
 ---
 
@@ -21,7 +21,7 @@ Start with the read-only audit on a copy or original input. Use Word VBA only on
 
 ## Persian-first document acceptance
 
-For all newly created Persian DOCX output and all authorized Persian formatting repairs, apply the bundled [Unicode policy](references/persian-unicode-policy.md) and [Word formatting guidance](references/word-rtl-ooxml.md). Persian paragraphs require actual RTL reading order; body prose is justified by default, with right or center alignment for valid structural exceptions, never left. Explicitly inspect Word proofing language on spaces, commas, periods and other neutral characters adjacent to Persian text; their Unicode glyphs are not language-specific. Separate language from direction, font and alignment. The script now reports style-aware likely conflicts; review/Word UI verification remains necessary.
+For all newly created Persian DOCX output and all authorized Persian formatting repairs, apply the bundled [Unicode policy](references/persian-unicode-policy.md) and [Word formatting guidance](references/word-rtl-ooxml.md). Persian paragraphs require actual RTL reading order; body prose is justified by default, with right or center alignment for valid structural exceptions, never left. Explicitly inspect Word proofing language on spaces, commas, periods and other neutral characters adjacent to Persian text; their Unicode glyphs are not language-specific. Separate language from direction, font and alignment. The script now reports style-aware likely conflicts; review/Word UI verification remains necessary. Use a separate acceptance record for each applicable story, table cell alignment (horizontal and vertical), and native application check; unknown is not a pass.
 
 ## Mission
 

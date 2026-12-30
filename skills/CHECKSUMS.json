@@ -44,8 +44,8 @@
       "templates/output.md": "b72dd4568a60762b55070c9bf9aa7dbcebb2b68a2999b9021172e1bdd139e021"
     },
     "artifact-acceptance-auditor": {
-      "SKILL.md": "364e05b461fd5192b94036dd4b4ece449d388861c1903a7fb294b53d4ae9352a",
-      "evals/test-cases.md": "a4ca9bbe9719cbcb4fd83a36f39c587225f0e6b0878a93a7a4b716f955a6a679",
+      "SKILL.md": "0e89fbdb5f168268d4074675055f494b574972dda091b692150c61ee5fe7e3a8",
+      "evals/test-cases.md": "7a28ff790d7827e4bfda30238ed43e2a567b016f2b7d53d0c3748003b8ae8587",
       "profiles/acquisition.json": "5501bc2dd8bf701e82e4273cae0c3fb54c5c493756a1a53c35c8b07235bf6dad",
       "profiles/dataset.json": "8a318b49d000bf7dbcb97df5ec1a940b05b42506b9b6f97326025ecb8e78ee12",
       "profiles/docx.json": "38c5d66f174c3316602cfa298f040a65a65154893de957c52f545ed1d5c72be9",
@@ -228,8 +228,8 @@
     "persian-document-formatter-qa": {
       "CHANGELOG.md": "de4700ac14ecfffe9a778efcab8c1d91ba9c94cff18326465a20b8db8b3bf7e3",
       "README.md": "bc21e82a943ada884b12d1540be01f33397c90c6ff5de55845cc0ac34ed60a36",
-      "SKILL.md": "7c13701e9e29b740e8a753ca4b5dceab10a25ac4cc5c28bdbaa1cc6b98ce1bf6",
-      "evals/test-cases.md": "deca7f48bd384c71fe86221e3baef6b6236f9bb33696314a262408e34a712bda",
+      "SKILL.md": "2c3d03fe525f258dcc145e1be555db7776a436981baac1581155a85c108e17ca",
+      "evals/test-cases.md": "b792942f21aed71392a6afb568e94f33fe671105eb49cadf82569d4cec9af435",
       "references/persian-unicode-policy.md": "53b96f23896a9f26cbf11523e36cf5ac26fe63e165e30b8f0002ae926e4ac8cc",
       "references/word-rtl-ooxml.md": "35095bdd2de0fbffe2938acfe943bf28e76feabda8c0dbd694f041c2ef3e1881",
       "references/word-wildcards-regex.md": "5f83c4096981585df1ea2b51aa55e875baad44e58156376dda4722c914cb2a65",
@@ -287,8 +287,9 @@
       "templates/product-decision-record.md": "c8a09289a7aa2c7f74a0b4b6a1089f2c050210504467da815c84334cd899f38c"
     },
     "project-skill-orchestrator": {
-      "SKILL.md": "83b5e1b4451fa1362ec6d2b80c8c198fd983d742cc909dc885e3d9753318571d",
-      "evals/test-cases.md": "f1ca61572e18c4d5f78a10885a92e69ea761ca1fa1489a9362ee039d584e6efa",
+      "SKILL.md": "dfe0f9480c1f034b92b400a7100bd77496d93cce149d2749e7b30d6cd36c4324",
+      "evals/test-cases.md": "f7e77ec341a5066251ce519418a4879abb575b3dffa5301840fbe4c2c827c738",
+      "references/selective-acquisition.md": "bffc590a441d92179860253fec2c7dab818d5bed41d3fea9f1a4cb9aa33f9017",
       "templates/output.md": "57846ab1669179f48a6e5d210a4b08b79a1fe94304dffedefbb2789f80e6263a"
     },
     "reference-record-verifier": {
