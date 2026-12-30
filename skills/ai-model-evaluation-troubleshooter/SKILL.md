@@ -1,6 +1,6 @@
 ---
 name: ai-model-evaluation-troubleshooter
-description: "Use to diagnose an observed AI model or pipeline regression with controlled comparisons; use benchmarking alone for selecting a working model."
+description: "Diagnose an observed AI model or pipeline failure or quality regression using controlled comparisons. For model selection or benchmarking without an observed regression, use ai-model-workflow-benchmark-selector."
 license: MIT
 metadata:
   author: Taha
@@ -12,7 +12,7 @@ metadata:
 
 ## Start here
 
-Compare a known-good run with a failing run using the same inputs. Hold model, retrieval, prompt, and runtime constant except for the factor being isolated. For model selection without a fault investigation, choose `ai-model-workflow-benchmark-selector` if installed.
+Start from a reproducible difference between a known-good and failing run, using the same inputs. Hold model, retrieval, prompt and runtime constant except for the factor being isolated. Do not activate for routine model selection or a greenfield benchmark; route those tasks to `ai-model-workflow-benchmark-selector`.
 
 ## Mission
 
@@ -20,8 +20,8 @@ Separate model capability from workflow and environment failures, then compare s
 
 ## When to use
 
-- A user is choosing among models or runtimes and also needs to diagnose failures or quality regressions.
-- The same task must be benchmarked across candidate models, prompting, hardware, and tool configurations.
+- A model, prompt, retrieval, tool, or runtime change is associated with an observed failure or measurable quality regression.
+- A controlled comparison is needed to isolate the cause of an observed regression.
 
 ## When not to use
 
