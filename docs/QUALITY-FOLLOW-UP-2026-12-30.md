@@ -82,10 +82,10 @@ The 49 entry points were inspected for mission clarity, activation and negative 
 
 ## Required corrections identified
 
-These are candidate improvements, not yet applied:
+The first two routing corrections below have been applied on this follow-up branch. The remaining items are recommendations for a later scoped change:
 
-1. Resolve the activation overlap between `ai-model-evaluation-troubleshooter` and `ai-model-workflow-benchmark-selector`.
-2. Make the distinction between `long-document-integrity-editor` and `document-revision-integrity-manager` explicit in both descriptions and routing.
+1. **Applied:** narrowed `ai-model-evaluation-troubleshooter` to observed regressions/failures and routed greenfield benchmarking/model selection to `ai-model-workflow-benchmark-selector`.
+2. **Applied:** clarified that `document-revision-integrity-manager` is for formal baseline + change ledger + post-edit audit; ordinary long-document editing remains in `long-document-integrity-editor`.
 3. Reduce repeated Persian artifact-formatting instructions by using a conditional cross-skill handoff, while retaining the specialist's authoritative rules.
 4. Add a compact end-to-end traceability example across business analysis, product specification, software requirements, API contract review and acceptance.
 5. Add adversarial helper tests for file path traversal, symlinks, archive extraction, overwrite conflicts and rollback. Do not rely on prompt text as a security boundary.
@@ -114,4 +114,4 @@ Run this only in a dedicated **private disposable repository** under an authoriz
 
 ## Current disposition
 
-**CI and merge: complete. Static first-pass review of 49 entry points: complete. Full semantic review: incomplete. Blind host testing: blocked. Hosted Git privacy test: blocked.** No unsupported certification or evaluation scores are claimed.
+**CI and merge: complete. Static first-pass review of 49 entry points: complete. Two routing corrections: implemented on this branch. Full semantic review: incomplete. Blind host testing: blocked. Hosted Git privacy test: blocked.** No unsupported certification or evaluation scores are claimed.
