@@ -1,5 +1,7 @@
 # Choose the right skill
 
+Use [task-to-output paths](TASK-PATHS.md) for concrete multi-stage examples.
+
 | Task | Start with | Add only when needed |
 |---|---|---|
 | Find, install and coordinate task skills | project-skill-orchestrator | verified-artifact-acquisition for package provenance; agent-state-and-handoff-manager for durable project state; artifact-acceptance-auditor for final acceptance |

@@ -4,7 +4,7 @@ description: Independently audit software, documents, presentations, data, resea
 license: MIT
 metadata:
   author: Taha
-  version: "0.1.2"
+  version: "0.1.3"
   maturity: beta
 ---
 
@@ -22,7 +22,7 @@ Artifact and revision, active requirement IDs, acceptance criteria, intended aud
 3. Inspect structure, semantics, behavior, security, source provenance and visual output as relevant to the artifact profile.
 4. Re-run relevant regression checks against the prior accepted baseline. Separate changed behavior from unchanged evidence.
 5. Classify findings by severity, affected requirement, reproduction or location, confidence and owner.
-6. Decide Pass, Pass with documented limitations, Fail, Blocked or Not applicable. A mandatory criterion without evidence cannot pass.
+6. Decide Pass, Pass with documented limitations, Fail, Blocked or Not applicable. A mandatory criterion without evidence cannot pass, including under Pass with documented limitations (reserved for nonmandatory or explicitly accepted residual limitations). If unknown whether a criterion is mandatory, ask the owner or mark Blocked; do not silently waive it.
 7. Record tools, versions, commands, observed results, exceptions and unverified areas in templates/acceptance-report.md.
 
 ## Evidence rules

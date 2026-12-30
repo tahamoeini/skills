@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add four bilingual task-to-output routes, a 55-package contract cue screen, targeted boundary improvements and six designed evaluation cases; publish measured local lexical/structural pilot evidence separately from unverified native host outcomes. Add a read-only per-package provenance status view. No new skill IDs or workflows; all packages remain beta.
+
 - Synchronize security reviewer v0.1.2 across generated registry, manifest, catalog, evaluation corpus and package SHA-256 checksums after PR #10; restore catalog/install integrity. The new scenarios are designed, not execution-validated.
 - Extend the Persian Word specialist with conservative style-aware RTL, alignment, proofing-language and complex-script font diagnostics, selected-body RTL/justification VBA guidance, and synthetic regressions. Strengthen DOCX and Google Docs acceptance profiles; retain the existing cross-format v0.6.0 rules. Native Word UI execution and rendering remain unverified.
 

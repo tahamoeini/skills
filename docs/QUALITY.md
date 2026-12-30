@@ -45,3 +45,9 @@ The report scores expected skill sets with precision, recall and exact-set accur
 ## Maturity
 
 All published packages remain beta. Beta means the instructions have structural checks and designed scenarios; it does not mean model activation, output quality or safety has been measured across hosts. A skill can be promoted only after reproducible host evaluations, useful outcome evidence, privacy/safety review, dependency review and compatibility testing. See the [release process](RELEASES.md).
+
+## Per-package provenance
+
+On a clean pinned Git checkout with complete path history, run `python scripts/skill_status.py` to produce a CSV on stdout for all packages. It reports registry version/maturity, source revision, path-scoped last commit and commit date, MIT license, declared required tools and network behavior. It deliberately leaves native agent hosts unverified (the registry does not enumerate reviewed host-specific observations). This is a provenance view, not an evaluation or an automatic maturity promotion. A shallow clone can miss earlier history; use a complete checkout for audit claims.
+
+See [task routes](TASK-PATHS.md) and the dated [contract screen](CONTRACT-REVIEW-2026-12-30.csv) for the quality improvement scope and [pilot report](QUALITY-PILOT-2026-12-30.md) for measured versus unverified checks.
