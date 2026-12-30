@@ -29,8 +29,8 @@
       "templates/intake.md": "a7c932f2757c45dfb4ea58d4175b976d0a6955f7f46e8011d29766f798600a5d"
     },
     "ai-workflow-security-privacy-reviewer": {
-      "SKILL.md": "b422e2cb6bf4ab62ee8cbc6f88ae48be84a3a51a3db25201e2442fae2aace9e4",
-      "evals/test-cases.md": "6fcfe437b0b95cf88f837cc78fa5ac9c02285253f0d2900881204cbef1ecc095",
+      "SKILL.md": "4270d57ac288309b1e3e1ef37a55c7dc8e26db23470234fc4c79fe664f18a816",
+      "evals/test-cases.md": "e737c69462f438d6b5efe479d3d1365d72ddd2f01fd88366ebf0c3e50acb6b94",
       "examples/worked-example.md": "735c52dc9acf96d58ab2afad17243d8aebeafac6550e306f9d2fa956d427b223",
       "references/threat-assessment.md": "e2074bf19ee965cf8139975fca3b739eec9e336ab82422b96facda9f77f7eecc",
       "templates/output.md": "422748e74c6e62868261c35c5cf6492f7bf10feaf2a9635b52991fbe6adcc840",
