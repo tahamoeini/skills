@@ -26,8 +26,8 @@ Improve a long document without silently deleting substantive content, breaking 
 
 ## When to use this skill
 
-- The document is long enough that consistency across sections matters and the user asks for actual editing, restructuring, formatting or publication preparation.
-- A working copy and visual/structural checks are needed, but a formal baseline audit is not the central deliverable.
+- The document is long enough that consistency across sections matters.
+- The user asks for structural editing, formatting, copyediting, or publication preparation.
 - The task includes headings, tables, references, multilingual text, or multiple working versions.
 
 ## When not to use this skill
@@ -48,7 +48,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-Use `document-revision-integrity-manager` only when the requested deliverable explicitly requires a formal baseline, a location-level change ledger, and a separate post-edit integrity audit. For ordinary long-document editing and visual/structural QA, remain in this skill.
+For a long-document edit that also requires a full before/after audit and change ledger, route to `document-revision-integrity-manager` when available.
 
 ## Workflow
 
