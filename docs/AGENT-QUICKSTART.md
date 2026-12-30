@@ -24,6 +24,8 @@ A model does not automatically acquire skills merely because a URL was provided.
 
 ## Common routes
 
+For four complete bilingual entry-to-deliverable examples, including exclusions, handoffs and stop conditions, see [task-to-output paths](TASK-PATHS.md).
+
 | Task | Primary | Optional complement |
 |---|---|---|
 | Persian formatting in Word | persian-document-formatter-qa | multilingual-document-formatter-qa, artifact-acceptance-auditor |

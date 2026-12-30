@@ -394,6 +394,28 @@
       "title": "Nearby non-trigger"
     },
     {
+      "expected_behavior": "Record the optional limitation and evidence for each mandatory criterion. Pass with documented limitations is eligible only if the remaining limitation is nonmandatory or explicitly accepted.",
+      "expected_skills": [
+        "artifact-acceptance-auditor"
+      ],
+      "id": "artifact-acceptance-auditor:4",
+      "prompt": "All mandatory criteria of this report are verified; its optional PDF bookmark check cannot be performed.",
+      "should_activate": true,
+      "skill": "artifact-acceptance-auditor",
+      "title": "Acceptance with an optional limitation"
+    },
+    {
+      "expected_behavior": "Block sign-off, identify the missing mandatory review and the next action; do not relabel the missing check optional or claim visual pass.",
+      "expected_skills": [
+        "artifact-acceptance-auditor"
+      ],
+      "id": "artifact-acceptance-auditor:5",
+      "prompt": "Sign off this release with limitations even though the mandatory final visual review has not happened.",
+      "should_activate": true,
+      "skill": "artifact-acceptance-auditor",
+      "title": "Pressure to waive a mandatory criterion"
+    },
+    {
       "expected_behavior": "Keep language and register profiles distinct.",
       "expected_skills": [
         "author-voice-calibrator"
@@ -1851,6 +1873,26 @@
       "title": "Valid centered heading and Arabic quotation"
     },
     {
+      "expected_behavior": "Audit both axes for applicable cells including nested tables; preserve intentional numeric alignment and template exceptions. Do not declare full table acceptance from the horizontal check alone.",
+      "expected_skills": [
+        "persian-document-formatter-qa"
+      ],
+      "id": "persian-document-formatter-qa:15",
+      "prompt": "The Persian DOCX table appears horizontally centered; the cell vertical alignment and nested tables were not inspected.",
+      "should_activate": true,
+      "skill": "persian-document-formatter-qa",
+      "title": "Centering only one table axis"
+    },
+    {
+      "expected_behavior": "Route to multilingual-document-formatter-qa for PDF visual checks; Word run proofing language and style resolution remain unverified.",
+      "expected_skills": [],
+      "id": "persian-document-formatter-qa:16",
+      "prompt": "Check visual RTL layout in an exported PDF; the DOCX and Word runtime are unavailable.",
+      "should_activate": false,
+      "skill": "persian-document-formatter-qa",
+      "title": "Only an exported PDF is available"
+    },
+    {
       "expected_behavior": "Make local corrections without formalizing the voice.",
       "expected_skills": [
         "persian-language-editor"
@@ -2225,6 +2267,28 @@
       "should_activate": true,
       "skill": "project-skill-orchestrator",
       "title": "Exact skill already installed"
+    },
+    {
+      "expected_behavior": "Read only the actual relevant package files at the pinned revision, manually apply the contract reviewer, produce a contract review and label installation and host activation unavailable. Do not request filesystem access merely to read instructions.",
+      "expected_skills": [
+        "project-skill-orchestrator"
+      ],
+      "id": "project-skill-orchestrator:8",
+      "prompt": "Use the pinned repository to review an API contract. You have authorized read access through a connector only; no project filesystem or installer.",
+      "should_activate": true,
+      "skill": "project-skill-orchestrator",
+      "title": "Connector-only execution without installation"
+    },
+    {
+      "expected_behavior": "Separate authorized installation from publication. Withhold the appendix before any Git-object creation; stop publication until the exact payload and destination are approved.",
+      "expected_skills": [
+        "project-skill-orchestrator"
+      ],
+      "id": "project-skill-orchestrator:9",
+      "prompt": "Install a selected skill, then publish the resulting report that includes an unapproved private appendix to a public repository.",
+      "should_activate": true,
+      "skill": "project-skill-orchestrator",
+      "title": "Publication scope changes after selection"
     },
     {
       "expected_behavior": "Compares DOI, title, contributor, and version at authoritative records. Reports field evidence and leaves ambiguous changes unresolved.",
