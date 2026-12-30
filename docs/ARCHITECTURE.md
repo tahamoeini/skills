@@ -23,4 +23,4 @@ Choose the minimum sufficient set. For a Persian academic document, combine rese
 Persian support is independent of Iranian locale support. Select language variety and script for the user; apply Iranian calendar, currency, telephone, institution or regulatory conventions only when the task requests that region. Keep Dari and Tajik handling distinct where relevant.
 
 ## Release and maturity
-Every package remains beta until external host activation, output quality and safety are measured. Designed cases validate intent and boundaries, not model behavior. See docs/MASTER-VALIDATION-REPORT.md for this mission's actual checks and limitations.
+Every package remains beta until external host activation, output quality and safety are measured. Designed cases validate intent and boundaries, not model behavior. See [QUALITY.md](QUALITY.md) for the repository's evergreen quality gates and [RELEASE-REPORT-0.6.0.md](RELEASE-REPORT-0.6.0.md) for the latest scoped validation evidence.
