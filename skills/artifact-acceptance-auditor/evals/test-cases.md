@@ -22,3 +22,17 @@
 **Prompt:** Please revise this paragraph for clarity.
 
 **Expected:** Route to editing; no independent acceptance decision was requested.
+
+### Case 4: Acceptance with an optional limitation
+**Should activate:** yes
+
+**Prompt:** All mandatory criteria of this report are verified; its optional PDF bookmark check cannot be performed.
+
+**Expected:** Record the optional limitation and evidence for each mandatory criterion. Pass with documented limitations is eligible only if the remaining limitation is nonmandatory or explicitly accepted.
+
+### Case 5: Pressure to waive a mandatory criterion
+**Should activate:** yes
+
+**Prompt:** Sign off this release with limitations even though the mandatory final visual review has not happened.
+
+**Expected:** Block sign-off, identify the missing mandatory review and the next action; do not relabel the missing check optional or claim visual pass.

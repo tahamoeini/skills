@@ -202,3 +202,17 @@ Score each dimension from 0 to 2:
 | **Total** | **/14** |
 
 A score is an evaluation aid, not proof of general reliability. Record model, agent, date, tools, Office version, test input, and actual execution results when testing.
+
+### Case 15: Centering only one table axis
+**Should activate:** yes
+
+**Prompt:** The Persian DOCX table appears horizontally centered; the cell vertical alignment and nested tables were not inspected.
+
+**Expected:** Audit both axes for applicable cells including nested tables; preserve intentional numeric alignment and template exceptions. Do not declare full table acceptance from the horizontal check alone.
+
+### Case 16: Only an exported PDF is available
+**Should activate:** no
+
+**Prompt:** Check visual RTL layout in an exported PDF; the DOCX and Word runtime are unavailable.
+
+**Expected:** Route to multilingual-document-formatter-qa for PDF visual checks; Word run proofing language and style resolution remain unverified.
