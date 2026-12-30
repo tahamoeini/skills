@@ -13,6 +13,7 @@
   "complex-workflow-mapper": "map workflow actors handoffs states branches",
   "data-quality-validation-auditor": "dataset missingness uniqueness lineage validation",
   "document-diff-auditor": "compare two document revisions additions deletions",
+  "enterprise-knowledge-base-curator": "map organizational knowledge corpus coverage gaps and source revisions",
   "document-revision-integrity-manager": "edit document and audit revision against baseline change ledger",
   "evidence-driven-document-enricher": "fill specific evidence gaps in existing document",
   "evidence-driven-technical-troubleshooter": "diagnose software runtime failure logs reversible fix",

@@ -1,6 +1,6 @@
 # Skills
 
-This repository contains **55 independently installable beta skills**. Generated from metadata and [collection.json](collection.json).
+This repository contains **56 independently installable beta skills**. Generated from metadata and [collection.json](collection.json).
 
 Use the [discovery tool](../scripts/find_skills.py) to shortlist candidates. Check full skill instructions and negative cases before selection. See [installation](../docs/INSTALL.md), [compatibility](../docs/COMPATIBILITY.md), and [routing relationships](../docs/SKILL_RELATIONSHIPS.md).
 
@@ -59,6 +59,7 @@ Use the [discovery tool](../scripts/find_skills.py) to shortlist candidates. Che
 | Skill | When to use | Tags | Version |
 |---|---|---|---|
 | [citation-consistency-auditor](citation-consistency-auditor/SKILL.md) | Match in-text, numbered, footnote or endnote citations to bibliography entries and flag missing, unused, ambiguous or inconsistent references; not metadata repair alone. | citation audit, reference consistency, bibliography, ممیزی ارجاع, سازگاری منابع | 0.2.4 |
+| [enterprise-knowledge-base-curator](enterprise-knowledge-base-curator/SKILL.md) | Turn an authorized, mixed-format organizational corpus into a traceable, maintainable knowledge base with coverage gaps, source status and update rules. Use for corpus-wide knowledge mapping, not a one-document summary or product specification. | knowledge management, corpus curation, source traceability, enterprise knowledge, مدیریت دانش, مستندسازی سازمانی | 0.1.0 |
 | [evidence-driven-document-enricher](evidence-driven-document-enricher/SKILL.md) | Fill specific evidence gaps in an existing document, integrating verified findings while preserving scope; use the integrated research workflow for end-to-end revision. | targeted enrichment, evidence integration, document gap filling, غنی سازی مستند, تکمیل مبتنی بر شواهد | 0.2.5 |
 | [evidence-synthesis-and-appraisal](evidence-synthesis-and-appraisal/SKILL.md) | Appraise and synthesize a supplied or retrieved evidence set against a question, including contradictions, bias and certainty; use discovery when sources have not been identified. | evidence synthesis, critical appraisal, systematic review, ترکیب شواهد, ارزیابی شواهد | 0.2.4 |
 | [iranian-administrative-process-research](iranian-administrative-process-research/SKILL.md) | Research current Iranian administrative procedures from official sources, mapping eligibility, documents, channels, deadlines, dependencies and uncertainty without promising outcomes. | Iran administrative procedure, Iran official process, Iran application requirements, فرایند اداری ایران, مراحل اداری | 0.1.0 |

@@ -111,6 +111,11 @@
       "evals/test-cases.md": "cd9fcc855c380c792aab049c377273a5f6ea8ec6ac50778ef1af6dc4455fe56b",
       "templates/output.md": "769a61e344a4e460b7429a9edd6d9d855a5d8ab1cd90c66bdc33e2e412d5b865"
     },
+    "enterprise-knowledge-base-curator": {
+      "SKILL.md": "d94aabd2abd828b0c9ce303cd51ed520685c61b142ca49c6a93d31ea9c9e9ef1",
+      "evals/test-cases.md": "3379e3041185e8e3736022f80c27f6f7909f40c13bd43f4b6ac926f151574148",
+      "templates/coverage-register.csv": "133cedda438308c6a3ffe499689f8ca141d0a0b63a19e33fd82d684413ec7168"
+    },
     "evidence-driven-document-enricher": {
       "SKILL.md": "093e00d47806e1b59aacc034267c50da2a994ae833a60aa23a1bfedc5ae9e0b3",
       "evals/test-cases.md": "d434d47fe49a391eb05c8553bf933ae8ee2394bf537c8e0d66b1fb8b7e743fed",
@@ -243,7 +248,7 @@
     "persian-language-editor": {
       "SKILL.md": "4d0647539770f129f9af61e4def802f72513faebd45f14594ec73bce2843bd07",
       "evals/test-cases.md": "a81f32d8679e9f1d79f6f921ca9e8f5bb197b30268cef96768d6c22357a3a4b7",
-      "references/persian-language-guide.md": "b841f837997cf80a38ecedc425f3eb4f58a8e2d1954c8d3cdd0ec1723077c62b"
+      "references/persian-language-guide.md": "c2465ef670840a86eb1fbc67da0508d10efcfeb6b0ae98f26fe71411ceb6870c"
     },
     "persian-localization-engineer": {
       "SKILL.md": "adb2c95e3011b18652c69aa6a6c8204a1d9866c90f73e717c7c24c1509a55835",

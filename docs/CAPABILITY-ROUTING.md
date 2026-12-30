@@ -2,6 +2,7 @@
 
 | Task | Start with | Add only when needed | Boundary |
 |---|---|---|---|
+| Curate a maintained knowledge base from a mixed organizational corpus | enterprise-knowledge-base-curator | evidence-synthesis-and-appraisal, relevant domain skill, document revision or artifact acceptance | Define scope and inspect sources; preserve authority, revision, access limits, conflicts and unsupported topics. Do not claim completeness from filenames or publish internal content. |
 | Find, install and coordinate task skills | project-skill-orchestrator | verified-artifact-acquisition, agent-state-and-handoff-manager, artifact-acceptance-auditor | Verify host loading; registry relationships do not invoke skills at runtime. |
 | Long-running project | agent-state-and-handoff-manager | requirements, evidence, relevant domain skill, artifact acceptance | Do not activate state files for a one-step task. |
 | Independent deliverable acceptance | artifact-acceptance-auditor | artifact-specific skill/profile | Unverified mandatory criteria block a pass. |

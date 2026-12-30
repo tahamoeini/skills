@@ -317,6 +317,18 @@
       "required": false,
       "to": "skill-security-auditor",
       "type": "handoff"
+    },
+    {
+      "from": "enterprise-knowledge-base-curator",
+      "required": false,
+      "to": "evidence-synthesis-and-appraisal",
+      "type": "optional"
+    },
+    {
+      "from": "enterprise-knowledge-base-curator",
+      "required": false,
+      "to": "fintech-payments-product-specifier",
+      "type": "optional"
     }
   ],
   "schema_version": 1,
@@ -1481,6 +1493,31 @@
         "timeline",
         "5 Whys",
         "fault tree"
+      ]
+    },
+    "enterprise-knowledge-base-curator": {
+      "aliases": [],
+      "category": "Research and evidence",
+      "synonyms": [
+        "knowledge base curation",
+        "organizational knowledge mapping",
+        "enterprise corpus coverage",
+        "مدیریت پایگاه دانش",
+        "نقشه پوشش دانش سازمانی"
+      ],
+      "tags": [
+        "knowledge management",
+        "corpus curation",
+        "source traceability",
+        "enterprise knowledge",
+        "مدیریت دانش",
+        "مستندسازی سازمانی"
+      ],
+      "tools": [
+        "source inventory",
+        "coverage matrix",
+        "knowledge taxonomy",
+        "revision tracking"
       ]
     }
   }

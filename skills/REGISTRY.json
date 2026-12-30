@@ -317,6 +317,18 @@
       "required": false,
       "to": "skill-security-auditor",
       "type": "handoff"
+    },
+    {
+      "from": "enterprise-knowledge-base-curator",
+      "required": false,
+      "to": "evidence-synthesis-and-appraisal",
+      "type": "optional"
+    },
+    {
+      "from": "enterprise-knowledge-base-curator",
+      "required": false,
+      "to": "fintech-payments-product-specifier",
+      "type": "optional"
     }
   ],
   "schema_version": 2,
@@ -1009,6 +1021,57 @@
       "aliases": [],
       "category": "Research and evidence",
       "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
+      "description": "Turn an authorized, mixed-format organizational corpus into a traceable, maintainable knowledge base with coverage gaps, source status and update rules. Use for corpus-wide knowledge mapping, not a one-document summary or product specification.",
+      "eval_score": null,
+      "host_requirements": [
+        "Agent Skills-compatible host or manual use"
+      ],
+      "last_evaluated": null,
+      "main_file": "enterprise-knowledge-base-curator/SKILL.md",
+      "maturity": "beta",
+      "negative_triggers": [
+        "Summarize the attached five-page product brief in one paragraph."
+      ],
+      "network_access": "none",
+      "optional_tools": [
+        "source inventory",
+        "coverage matrix",
+        "knowledge taxonomy",
+        "revision tracking"
+      ],
+      "related_skills": [
+        "evidence-synthesis-and-appraisal",
+        "fintech-payments-product-specifier"
+      ],
+      "required_tools": [],
+      "skill_id": "enterprise-knowledge-base-curator",
+      "synonyms": [
+        "knowledge base curation",
+        "organizational knowledge mapping",
+        "enterprise corpus coverage",
+        "مدیریت پایگاه دانش",
+        "نقشه پوشش دانش سازمانی"
+      ],
+      "tags": [
+        "knowledge management",
+        "corpus curation",
+        "source traceability",
+        "enterprise knowledge",
+        "مدیریت دانش",
+        "مستندسازی سازمانی"
+      ],
+      "tool_terms": [
+        "source inventory",
+        "coverage matrix",
+        "knowledge taxonomy",
+        "revision tracking"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [],
+      "category": "Research and evidence",
+      "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
       "description": "Fill specific evidence gaps in an existing document, integrating verified findings while preserving scope; use the integrated research workflow for end-to-end revision.",
       "eval_score": null,
       "host_requirements": [
@@ -1112,6 +1175,7 @@
         "evidence table"
       ],
       "related_skills": [
+        "enterprise-knowledge-base-curator",
         "research-resource-discovery",
         "research-to-document-enricher"
       ],
@@ -1292,6 +1356,7 @@
         "disputes"
       ],
       "related_skills": [
+        "enterprise-knowledge-base-curator",
         "iranian-data-normalizer",
         "iranian-regulatory-research",
         "product-management-and-specification"

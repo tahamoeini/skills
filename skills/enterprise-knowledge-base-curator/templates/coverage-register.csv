@@ -1,0 +1,2 @@
+topic_id,topic,scope_status,coverage_status,source_id,source_title,source_type,revision_or_date,locator,authority_for_claim,access_class,inspection_status,knowledge_unit_ids,conflict_or_gap,owner,review_trigger,last_checked
+EXAMPLE-REMOVE,Replace with a topic,in-scope,partial,SRC-001,Example source title,requirements,YYYY-MM-DD,section/table/row,authoritative for stated requirement only,internal,inspected,KU-001,Add unresolved issue or none,unknown,source revision or event,YYYY-MM-DD
