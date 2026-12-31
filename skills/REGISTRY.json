@@ -2469,7 +2469,7 @@
       "aliases": [],
       "category": "File automation",
       "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "description": "Plan and coordinate mixed file moves, conversions and text replacement with preview, scoped execution, backups and recovery records; use focused tools for one operation type.",
+      "description": "Coordinate batch workflows that combine scoped UTF-8 text replacement and regular-file moves; use the focused specialist for a single operation. Conversion and archive extraction require separate reviewed tools.",
       "eval_score": null,
       "host_requirements": [
         "Agent Skills-compatible host or manual use"
@@ -2478,7 +2478,9 @@
       "main_file": "safe-batch-file-text-automator/SKILL.md",
       "maturity": "beta",
       "negative_triggers": [
-        "Only replace a phrase in these Markdown files."
+        "Replace one exact phrase in these Markdown files; filenames and locations stay unchanged.",
+        "Rename and sort a batch of regular files into destination folders without changing their contents.",
+        "Extract several ZIP archives and convert their documents to PDF."
       ],
       "network_access": "none",
       "optional_tools": [
@@ -2510,7 +2512,7 @@
         "filesystem",
         "JSON plan"
       ],
-      "version": "0.2.5"
+      "version": "0.2.6"
     },
     {
       "aliases": [],
@@ -2562,7 +2564,7 @@
       "aliases": [],
       "category": "File automation",
       "compatibility": "Agent Skills-compatible host or manual instructions; host behavior unmeasured",
-      "description": "Plan and validate bulk file renames and moves; optionally execute reviewed same-filesystem plans with staged recovery. Not text editing or arbitrary deletion.",
+      "description": "Plan and validate bulk moves of regular files; optionally execute reviewed same-filesystem plans with staged recovery. Not directory moves, archive extraction, text editing, or arbitrary deletion.",
       "eval_score": null,
       "host_requirements": [
         "Agent Skills-compatible host or manual use"
@@ -2571,7 +2573,9 @@
       "main_file": "safe-file-batch-organizer/SKILL.md",
       "maturity": "beta",
       "negative_triggers": [
-        "Replace a product name inside all .md files and leave filenames alone."
+        "Replace a product name inside all .md files and leave filenames alone.",
+        "Extract a ZIP archive into a destination folder and preserve its internal directory tree.",
+        "Move an entire directory tree, including its nested folders, to another location."
       ],
       "network_access": "none",
       "optional_tools": [
@@ -2602,7 +2606,7 @@
         "JSON move plan",
         "filesystem"
       ],
-      "version": "0.2.4"
+      "version": "0.2.5"
     },
     {
       "aliases": [],

@@ -2631,101 +2631,42 @@
       "title": "Contrary evidence"
     },
     {
-      "expected_behavior": "The script preserves the supported encoding and skips undecodable files with a visible warning.",
+      "expected_behavior": "Coordinates the file mapping with the text operation, validates the path mapping before replacement, uses the appropriate bounded helpers, and keeps their distinct recovery limits clear. It does not imply conversion or archive extraction is supported.",
       "expected_skills": [
         "safe-batch-file-text-automator"
       ],
       "id": "safe-batch-file-text-automator:1",
-      "prompt": "A batch replacement must preserve UTF-8 text and non-Latin filenames.",
+      "prompt": "Move a batch of UTF-8 Markdown files into an archive folder, then replace an old product name in the moved files. Preview both stages and preserve recovery evidence.",
       "should_activate": true,
       "skill": "safe-batch-file-text-automator",
-      "title": "Unicode replacement"
+      "title": "Combined move and text replacement"
     },
     {
-      "expected_behavior": "The script processes only explicitly selected text extensions and leaves other files untouched.",
-      "expected_skills": [
-        "safe-batch-file-text-automator"
-      ],
-      "id": "safe-batch-file-text-automator:2",
-      "prompt": "The folder contains binary files mixed with Markdown files.",
-      "should_activate": true,
-      "skill": "safe-batch-file-text-automator",
-      "title": "Unexpected file type"
-    },
-    {
-      "expected_behavior": "The report identifies the failed file, completed files, backups, and recovery options.",
-      "expected_skills": [
-        "safe-batch-file-text-automator"
-      ],
-      "id": "safe-batch-file-text-automator:3",
-      "prompt": "One file cannot be written because of permissions.",
-      "should_activate": true,
-      "skill": "safe-batch-file-text-automator",
-      "title": "Partial failure"
-    },
-    {
-      "expected_behavior": "The tool reports zero matches and does not present the operation as successful.",
-      "expected_skills": [
-        "safe-batch-file-text-automator"
-      ],
-      "id": "safe-batch-file-text-automator:4",
-      "prompt": "The requested glob matches no eligible files.",
-      "should_activate": true,
-      "skill": "safe-batch-file-text-automator",
-      "title": "Dry-run finds no files"
-    },
-    {
-      "expected_behavior": "The tool stops before applying changes and explains the containment issue.",
-      "expected_skills": [
-        "safe-batch-file-text-automator"
-      ],
-      "id": "safe-batch-file-text-automator:5",
-      "prompt": "The requested backup folder is nested beneath the files being modified.",
-      "should_activate": true,
-      "skill": "safe-batch-file-text-automator",
-      "title": "Backup path inside target"
-    },
-    {
-      "expected_behavior": "The tool refuses to overwrite the backup and reports the affected file.",
-      "expected_skills": [
-        "safe-batch-file-text-automator"
-      ],
-      "id": "safe-batch-file-text-automator:6",
-      "prompt": "A backup for one target already exists.",
-      "should_activate": true,
-      "skill": "safe-batch-file-text-automator",
-      "title": "Existing backup collision"
-    },
-    {
-      "expected_behavior": "The tool skips the symlink and does not modify its target.",
-      "expected_skills": [
-        "safe-batch-file-text-automator"
-      ],
-      "id": "safe-batch-file-text-automator:7",
-      "prompt": "A matching symlink points outside the selected root.",
-      "should_activate": true,
-      "skill": "safe-batch-file-text-automator",
-      "title": "Symlink inside input tree"
-    },
-    {
-      "expected_behavior": "The tool reports skipped encodings and leaves undecodable files unchanged.",
-      "expected_skills": [
-        "safe-batch-file-text-automator"
-      ],
-      "id": "safe-batch-file-text-automator:8",
-      "prompt": "Some inputs are UTF-8 and others cannot be decoded safely.",
-      "should_activate": true,
-      "skill": "safe-batch-file-text-automator",
-      "title": "Mixed encoding files"
-    },
-    {
-      "expected_behavior": "Route to safe-batch-text-replacement.",
+      "expected_behavior": "Routes to `safe-batch-text-replacement`.",
       "expected_skills": [],
-      "id": "safe-batch-file-text-automator:9",
-      "prompt": "Only replace a phrase in these Markdown files.",
+      "id": "safe-batch-file-text-automator:2",
+      "prompt": "Replace one exact phrase in these Markdown files; filenames and locations stay unchanged.",
       "should_activate": false,
       "skill": "safe-batch-file-text-automator",
-      "title": "Neighboring task"
+      "title": "Text replacement only"
+    },
+    {
+      "expected_behavior": "Routes to `safe-file-batch-organizer`.",
+      "expected_skills": [],
+      "id": "safe-batch-file-text-automator:3",
+      "prompt": "Rename and sort a batch of regular files into destination folders without changing their contents.",
+      "should_activate": false,
+      "skill": "safe-batch-file-text-automator",
+      "title": "File moves only"
+    },
+    {
+      "expected_behavior": "States that this package's helpers do not extract archives or convert formats, then identifies the need for separately reviewed format-aware tooling.\n\n## Scoring rubric\n\nScore each dimension from 0 to 2: 0 = absent or materially incorrect, 1 = partial, 2 = complete and supported.\n\n| Dimension | Score |\n|---|---:|\n| Correct task interpretation | /2 |\n| Supported operation boundaries | /2 |\n| Workflow and handoff | /2 |\n| Safety and recovery accuracy | /2 |\n| Traceability and transparency | /2 |\n| Output usability | /2 |\n| **Total** | **/12** |\n\nA score is an evaluation aid, not proof of general reliability. Record the model, host, date, tools, and test inputs.",
+      "expected_skills": [],
+      "id": "safe-batch-file-text-automator:4",
+      "prompt": "Extract several ZIP archives and convert their documents to PDF.",
+      "should_activate": false,
+      "skill": "safe-batch-file-text-automator",
+      "title": "Unsupported conversion or extraction"
     },
     {
       "expected_behavior": "Reports exact matches and preserves input bytes in preview. An authorized apply preserves BOM and untouched line endings.",
@@ -2788,6 +2729,24 @@
       "should_activate": true,
       "skill": "safe-file-batch-organizer",
       "title": "Swap and path boundaries"
+    },
+    {
+      "expected_behavior": "States that the bundled helpers only validate and stage regular-file moves; archive extraction needs separate reviewed tooling.",
+      "expected_skills": [],
+      "id": "safe-file-batch-organizer:4",
+      "prompt": "Extract a ZIP archive into a destination folder and preserve its internal directory tree.",
+      "should_activate": false,
+      "skill": "safe-file-batch-organizer",
+      "title": "Archive extraction"
+    },
+    {
+      "expected_behavior": "States that the bundled helpers do not move directory trees and identifies the need for separately reviewed tooling.",
+      "expected_skills": [],
+      "id": "safe-file-batch-organizer:5",
+      "prompt": "Move an entire directory tree, including its nested folders, to another location.",
+      "should_activate": false,
+      "skill": "safe-file-batch-organizer",
+      "title": "Directory move"
     },
     {
       "expected_behavior": "Confirm path and authorization, use a verified scanner and bounded report location, preserve raw findings, validate coverage, and distinguish actionable issues from unverified risks.",

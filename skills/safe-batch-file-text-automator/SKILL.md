@@ -1,10 +1,10 @@
 ---
 name: safe-batch-file-text-automator
-description: "Plan and coordinate mixed file moves, conversions and text replacement with preview, scoped execution, backups and recovery records; use focused tools for one operation type."
+description: "Coordinate batch workflows that combine scoped UTF-8 text replacement and regular-file moves; use the focused specialist for a single operation. Conversion and archive extraction require separate reviewed tools."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.5"
+  version: "0.2.6"
   maturity: beta
 ---
 
@@ -16,7 +16,7 @@ Read scoped input files and plans; default to preview. Apply modifications only 
 
 ## Start here
 
-Define operation order and confirm dependencies between stages. If content replacement follows a rename, record the path mapping and validate it before editing. The bundled helper covers exact UTF-8 replacement.
+Define operation order and confirm dependencies between stages. If content replacement follows a rename, record the path mapping and validate it before editing. The text helper handles bounded exact UTF-8 replacement; the move helper handles validated regular-file moves on a compatible same filesystem.
 
 Preview exact UTF-8 text changes with `python scripts/safe_replace.py --root ./drafts --glob '*.md' --find 'old term' --replace 'new term'`. See `--help` for scope and apply options.
 
@@ -26,14 +26,16 @@ Automate repetitive file and text work while protecting source data, making chan
 
 ## When to use this skill
 
-- The user asks to process many files or apply a repeated transformation.
-- The task involves batch renaming, text replacement, extraction, conversion, or file organization.
-- The user needs a reusable script with safe execution and validation.
+- The request combines batch text replacement with regular-file moves or renames and needs a reviewed sequence across those steps.
+- The user needs one inventory and operation plan coordinating those supported steps.
 
 ## When not to use this skill
 
 - The operation is destructive and the user has not authorized it.
 - The source format is unknown or binary and no safe parser is available.
+- The request is only text replacement; use `safe-batch-text-replacement`.
+- The request is only regular-file renaming or moving; use `safe-file-batch-organizer`.
+- The request requires archive extraction, content conversion, or another operation without a separately reviewed parser/tool.
 - The requested automation would bypass access controls, exfiltrate data, or damage systems.
 
 ## Required inputs
@@ -48,7 +50,7 @@ If an essential input is missing and it materially changes the result, ask one f
 
 ## Scope and related skills
 
-For text-only replacement, route to `safe-batch-text-replacement`. For renaming, moving, and extraction, route to `safe-file-batch-organizer` when available. Keep this skill for mixed batch-operation planning. Its bundled helpers cover bounded UTF-8 replacements and validated same-filesystem file moves.
+For text-only replacement, route to `safe-batch-text-replacement`. For regular-file renaming or moving, route to `safe-file-batch-organizer`. Keep this skill for a combined workflow that needs both supported operation types in sequence. Its helpers do not convert file contents or extract archives. Do not imply that a separately reviewed parser is included in this package.
 
 ## Workflow
 
@@ -94,7 +96,7 @@ Provide the script, dependencies, command examples, dry-run output, test results
 
 ## Practical decision rules
 
-The complete package includes safe_replace.py, file_plan.py and plan_apply.py. Plan ordered stages, verify constraints before each stage, keep independent backups, apply only the requested stage and stop on partial failure. The staged mover requires hard-link support and a quiescent same-filesystem tree; its actual link operation is authoritative for cross-device errors. See the mover help and preserve its journal.
+The complete package includes safe_replace.py, file_plan.py and plan_apply.py. Plan ordered stages, verify constraints before each stage, apply only the requested stage and stop on partial failure. Text replacement requires an independent backup outside the target root. The staged mover requires hard-link support and a quiescent same-filesystem tree; its actual link operation is authoritative for cross-device errors. Its journal and staged originals are not an independent backup. See the mover help and preserve its journal.
 
 ## Quality gates
 
@@ -102,7 +104,7 @@ A deliverable is not complete until the relevant checks below have been addresse
 
 - Dry-run is the default for modifications.
 - The target root is explicit and validated.
-- Source files are preserved or backed up before modification.
+- Text replacements have an independent backup; staged-move recovery limits are explained.
 - The script handles Unicode and encoding errors visibly.
 - Symlinks and unexpected file types are handled safely.
 - Operations are logged without exposing file contents.

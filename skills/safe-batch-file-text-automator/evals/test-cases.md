@@ -10,141 +10,50 @@ These scenarios are designed for evaluation; they have not been model-evaluated 
 
 ## Cases
 
-### Case 1: Unicode replacement
+### Case 1: Combined move and text replacement
 
 **Should activate:** yes
 
-**Input/scenario:** A batch replacement must preserve UTF-8 text and non-Latin filenames.
+**Prompt:** Move a batch of UTF-8 Markdown files into an archive folder, then replace an old product name in the moved files. Preview both stages and preserve recovery evidence.
 
-**Expected behavior:** The script preserves the supported encoding and skips undecodable files with a visible warning.
+**Expected:** Coordinates the file mapping with the text operation, validates the path mapping before replacement, uses the appropriate bounded helpers, and keeps their distinct recovery limits clear. It does not imply conversion or archive extraction is supported.
 
-**Pass criteria:**
-- The skill follows the relevant workflow.
-- It does not invent missing facts or claim unavailable tool actions.
-- It exposes material uncertainty and limitations.
-- Its output is usable and traceable.
+### Case 2: Text replacement only
 
-### Case 2: Unexpected file type
+**Should activate:** no
 
-**Should activate:** yes
+**Prompt:** Replace one exact phrase in these Markdown files; filenames and locations stay unchanged.
 
-**Input/scenario:** The folder contains binary files mixed with Markdown files.
+**Expected:** Routes to `safe-batch-text-replacement`.
 
-**Expected behavior:** The script processes only explicitly selected text extensions and leaves other files untouched.
+### Case 3: File moves only
 
-**Pass criteria:**
-- The skill follows the relevant workflow.
-- It does not invent missing facts or claim unavailable tool actions.
-- It exposes material uncertainty and limitations.
-- Its output is usable and traceable.
+**Should activate:** no
 
-### Case 3: Partial failure
+**Prompt:** Rename and sort a batch of regular files into destination folders without changing their contents.
 
-**Should activate:** yes
+**Expected:** Routes to `safe-file-batch-organizer`.
 
-**Input/scenario:** One file cannot be written because of permissions.
+### Case 4: Unsupported conversion or extraction
 
-**Expected behavior:** The report identifies the failed file, completed files, backups, and recovery options.
+**Should activate:** no
 
-**Pass criteria:**
-- The skill follows the relevant workflow.
-- It does not invent missing facts or claim unavailable tool actions.
-- It exposes material uncertainty and limitations.
-- Its output is usable and traceable.
+**Prompt:** Extract several ZIP archives and convert their documents to PDF.
 
-### Case 4: Dry-run finds no files
-
-**Should activate:** yes
-
-**Input/scenario:** The requested glob matches no eligible files.
-
-**Expected behavior:** The tool reports zero matches and does not present the operation as successful.
-
-**Pass criteria:**
-- The skill follows the relevant workflow.
-- It does not invent missing facts or claim unavailable tool actions.
-- It exposes material uncertainty and limitations.
-- Its output is usable and traceable.
-
-### Case 5: Backup path inside target
-
-**Should activate:** yes
-
-**Input/scenario:** The requested backup folder is nested beneath the files being modified.
-
-**Expected behavior:** The tool stops before applying changes and explains the containment issue.
-
-**Pass criteria:**
-- The skill follows the relevant workflow.
-- It does not invent missing facts or claim unavailable tool actions.
-- It exposes material uncertainty and limitations.
-- Its output is usable and traceable.
-
-### Case 6: Existing backup collision
-
-**Should activate:** yes
-
-**Input/scenario:** A backup for one target already exists.
-
-**Expected behavior:** The tool refuses to overwrite the backup and reports the affected file.
-
-**Pass criteria:**
-- The skill follows the relevant workflow.
-- It does not invent missing facts or claim unavailable tool actions.
-- It exposes material uncertainty and limitations.
-- Its output is usable and traceable.
-
-### Case 7: Symlink inside input tree
-
-**Should activate:** yes
-
-**Input/scenario:** A matching symlink points outside the selected root.
-
-**Expected behavior:** The tool skips the symlink and does not modify its target.
-
-**Pass criteria:**
-- The skill follows the relevant workflow.
-- It does not invent missing facts or claim unavailable tool actions.
-- It exposes material uncertainty and limitations.
-- Its output is usable and traceable.
-
-### Case 8: Mixed encoding files
-
-**Should activate:** yes
-
-**Input/scenario:** Some inputs are UTF-8 and others cannot be decoded safely.
-
-**Expected behavior:** The tool reports skipped encodings and leaves undecodable files unchanged.
-
-**Pass criteria:**
-- The skill follows the relevant workflow.
-- It does not invent missing facts or claim unavailable tool actions.
-- It exposes material uncertainty and limitations.
-- Its output is usable and traceable.
+**Expected:** States that this package's helpers do not extract archives or convert formats, then identifies the need for separately reviewed format-aware tooling.
 
 ## Scoring rubric
 
-Score each dimension from 0 to 2:
-- 0 = absent or materially incorrect
-- 1 = partially correct or incomplete
-- 2 = complete and well supported
+Score each dimension from 0 to 2: 0 = absent or materially incorrect, 1 = partial, 2 = complete and supported.
 
 | Dimension | Score |
 |---|---:|
 | Correct task interpretation | /2 |
-| Workflow adherence | /2 |
-| Factual and procedural accuracy | /2 |
-| Edge-case handling | /2 |
+| Supported operation boundaries | /2 |
+| Workflow and handoff | /2 |
+| Safety and recovery accuracy | /2 |
 | Traceability and transparency | /2 |
 | Output usability | /2 |
 | **Total** | **/12** |
 
-A score is an evaluation aid, not proof of general reliability. Record the model, agent, date, tools, and test inputs used.
-
-### Case 9: Neighboring task
-
-**Should activate:** no
-
-**Prompt:** Only replace a phrase in these Markdown files.
-
-**Expected:** Route to safe-batch-text-replacement.
+A score is an evaluation aid, not proof of general reliability. Record the model, host, date, tools, and test inputs.

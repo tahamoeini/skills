@@ -344,8 +344,8 @@
       "templates/output.md": "aa196b2c3c70c662a9a62cc6dcc27fcdb8ff5fa00b15c0dc364af594d5e5b190"
     },
     "safe-batch-file-text-automator": {
-      "SKILL.md": "dc6a4356bd907d74d2ab086293e0a27f4c979d159678247da278f5478a727335",
-      "evals/test-cases.md": "aa6217e01b7bb678d5f94094fd222b9d0d972f7d0f67282b74148cb67dd25a48",
+      "SKILL.md": "c4cf30b8f7cbd247c3f91586ad048d46eb3a93f253704de31a12c942d90dbf38",
+      "evals/test-cases.md": "dd8ad76464891bc809bcb179ad8c0dd0df1706b955428372cd6cc830da220fd7",
       "references/quality-gates.md": "6e6bd8bf793102ff0c588ba368630e54c639557d36d2caaa81e488110aa190ce",
       "references/workflow-playbook.md": "d882a5a9cabe1b9beaae1b11eaf629da7453d07fe5859bfa38f1c0dbc3aaafe4",
       "scripts/file_plan.py": "fdda77f0117c7fe566ea892bfa3e6d608d2a2bad591b66d7c7de1c4928775d6f",
@@ -361,8 +361,8 @@
       "templates/output.md": "71ecb29c01ee880cfe8ca6d0f7020cb8cb9050b193821b4104d8232d5b531a3a"
     },
     "safe-file-batch-organizer": {
-      "SKILL.md": "1b41e75eec3e0568f25e1730f137117ea9b88fa7fb17f4982341c308dcdd08d8",
-      "evals/test-cases.md": "7fe7ac4502761cb8ae7585ee641b6767ecb69609dbb56668865168e8fb8711f9",
+      "SKILL.md": "06440b5cc1c0a29a89aad406481f9d1609b410d0bbbabd9ff2674f521d3d0f08",
+      "evals/test-cases.md": "e2ebc49898d71e624172d4d1662458ba3e0ce4a3e85b3e30ce5ef06322754f72",
       "examples/move-plan.example.json": "dc376861940e3e0ec7ab535c34e40b7df8a8832e656c45aa814c45dc1db00d31",
       "scripts/file_plan.py": "fdda77f0117c7fe566ea892bfa3e6d608d2a2bad591b66d7c7de1c4928775d6f",
       "scripts/plan_apply.py": "c7bf32905baa410b1495918ab545ee3e9df339a17b8cf27aa42e4924a89ea345",

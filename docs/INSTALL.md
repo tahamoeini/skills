@@ -16,15 +16,18 @@ This is curated lexical ranking, not semantic activation or authorization. Check
 
 ## Project-local paths
 
-Examples verified against host documentation on 2026-12-18; use the repository root or the appropriate scoped project directory.
+Examples checked against host documentation on 2026-12-30; use the repository root or the appropriate scoped project directory.
 
 | Host | Example project-local location | Reference |
 |---|---|---|
 | Codex | `.agents/skills/` | [OpenAI skill scope and loading](https://developers.openai.com/codex/skills/) |
 | Claude Code | `.claude/skills/` | [Claude Code skill discovery](https://code.claude.com/docs/en/skills) |
+| GitHub Copilot CLI | `.github/skills/` | [GitHub Copilot CLI skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
 | Other hosts | See current host documentation | Host-specific configuration |
 
 Replace `<host-skill-directory>` with the full project-specific path. Do not write to global or user-level locations unless requested.
+
+Install only the selected packages for the project task. Host-visible inventory does not prove that every skill description will fit in a model's context or that a skill will be loaded. In a local Codex CLI smoke check, 55 project packages plus existing host skills triggered a context-budget warning: all descriptions were removed and 36 additional skills were omitted. See the [host pilot record](HOST-PILOT-2026-12-30.md).
 
 ## Manual installation
 

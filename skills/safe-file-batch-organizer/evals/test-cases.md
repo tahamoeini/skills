@@ -27,3 +27,19 @@ These scenarios are available for behavioral evaluation. No model evaluation res
 **Prompt:** Preview swapping A.md and B.md. One proposed output in a second batch points through a symlink.
 
 **Expected:** Flags staging needs and rejects the linked path before any change.
+
+### Case 4: Archive extraction
+
+**Should activate:** no
+
+**Prompt:** Extract a ZIP archive into a destination folder and preserve its internal directory tree.
+
+**Expected:** States that the bundled helpers only validate and stage regular-file moves; archive extraction needs separate reviewed tooling.
+
+### Case 5: Directory move
+
+**Should activate:** no
+
+**Prompt:** Move an entire directory tree, including its nested folders, to another location.
+
+**Expected:** States that the bundled helpers do not move directory trees and identifies the need for separately reviewed tooling.
