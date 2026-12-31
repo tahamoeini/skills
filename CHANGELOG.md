@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add corpus-coverage auditing to evidence synthesis and explicit observed/derived/synthetic/missing provenance rules to research-methodology review. Both packages retain designed-only evaluation status until observed outcomes are recorded.
+- Add a four-directory benchmark, catalog admission/correction/retirement policy, and guided task journeys. Make host package updates distinct from host reload behavior and link per-package provenance from the generated catalog.
+- Improve the static website with goal-based entry paths, live collection-version display, clearer beta/evaluation status, accessible filter state, and Persian search normalization. Document local preview and the unverified publication configuration.
+
 ## 0.6.0 — 2026-12-30 (beta)
 
 - Add four bilingual task-to-output routes, a 55-package contract cue screen, targeted boundary improvements and six designed evaluation cases; publish measured local lexical/structural pilot evidence separately from unverified native host outcomes. Add a read-only per-package provenance status view. No new skill IDs or workflows; all packages remain beta.

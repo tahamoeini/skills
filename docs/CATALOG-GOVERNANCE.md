@@ -28,9 +28,9 @@ The generated registry currently leaves `last_evaluated` and `eval_score` null. 
 
 ## Corrections and review
 
-Submit a focused pull request with the affected skill ID and pinned revision, the exact claim or behavior in question, supporting evidence, and the proposed correction. The maintainer should review the evidence, update the package and generated catalog where appropriate, and record a user-visible reason when a material claim changes. If evidence cannot settle a claim, label it unknown or disputed instead of silently promoting it to verified.
+Report a suspected error with the [catalog correction issue form](../.github/ISSUE_TEMPLATE/catalog_correction.yml), including the affected skill/page, exact claim, supporting evidence and proposed fix. Submit a focused pull request when you can make the correction directly. The maintainer should review the evidence, update the package and generated catalog where appropriate, and record a user-visible reason when a material claim changes. If evidence cannot settle a claim, label it unknown or disputed instead of silently promoting it to verified.
 
-For a credible security, privacy, rights or safety issue, prioritize containment. Mark the package as under review or remove it from active routing until the concern is resolved; keep enough public change history to explain the action without exposing sensitive details.
+For a credible security, privacy, rights or safety issue, prioritize containment. Use the private reporting route in [SECURITY.md](../SECURITY.md) for vulnerability details, credentials or sensitive evidence. Mark an affected package as under review or remove it from active routing until the concern is resolved; keep enough public change history to explain the action without exposing sensitive details.
 
 ## Retirement and replacement
 

@@ -1,0 +1,56 @@
+name: Catalog correction
+description: Report a specific incorrect or outdated skill/catalog claim. Do not disclose vulnerabilities or private data here.
+title: "[Catalog correction]: "
+body:
+  - type: input
+    id: skill_id
+    attributes:
+      label: Affected skill or page
+      description: Give the skill ID or repository page path.
+      placeholder: evidence-synthesis-and-appraisal
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Reviewed repository revision
+      description: Add the commit SHA if the correction depends on a particular revision.
+      placeholder: Full commit SHA (if known)
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Correction type
+      options:
+        - Skill instructions or boundaries
+        - Catalog metadata or routing
+        - Source or freshness information
+        - Evaluation or host-compatibility claim
+        - Rights or privacy concern (non-sensitive summary only)
+        - Safety or policy concern
+        - Website content or behavior
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Current claim or behavior
+      description: Quote the exact sentence or describe the observed behavior and where it appears.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Link primary sources or provide reproducible details. For vulnerability details, credentials, personal data or other sensitive evidence, use https://github.com/tahamoeini/skills/blob/main/SECURITY.md instead of posting here.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction and impact
+      description: State the smallest accurate fix and any skills, docs, generated files, or host claims it affects.
+    validations:
+      required: true

@@ -12,6 +12,8 @@ The collection contains **55 independently installable beta skills** for researc
 
 Browse the [skill catalog](skills/README.md). Each package lives under `skills/<skill-id>/` and contains a `SKILL.md` plus only the references, templates, scripts, assets, and designed evaluation cases it needs. Persian-language documentation is available in [README.fa.md](README.fa.md) and [docs/FA_GUIDE.md](docs/FA_GUIDE.md).
 
+The repository includes a [static website catalog source](index.html). It reads the generated registry and collection version; use the [website guide](docs/WEBSITE.md) for local preview and publication status. The live deployment is not verified from this checkout.
+
 The [routing guide](docs/SKILL_RELATIONSHIPS.md) and [capability matrix](docs/CAPABILITY-ROUTING.md) help you choose focused, integrated, generic, and specialist workflows. Start with one skill that covers the main deliverable. See the [architecture guide](docs/ARCHITECTURE.md).
 
 For a guided starting point, choose a [role or goal path](docs/TASK-PATHS.md#guided-paths-by-goal). To maintain or evaluate the collection, see [catalog governance](docs/CATALOG-GOVERNANCE.md) and the [four-directory benchmark](docs/REFERENCE-BENCHMARKS.md).
