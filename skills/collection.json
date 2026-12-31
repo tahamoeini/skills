@@ -97,6 +97,12 @@
       "type": "integrated"
     },
     {
+      "from": "evidence-synthesis-and-appraisal",
+      "required": false,
+      "to": "data-quality-validation-auditor",
+      "type": "handoff"
+    },
+    {
       "from": "document-diff-auditor",
       "required": false,
       "to": "document-revision-integrity-manager",
@@ -679,18 +685,26 @@
       "synonyms": [
         "literature synthesis",
         "evidence certainty",
-        "study quality"
+        "study quality",
+        "corpus coverage audit",
+        "knowledge-base coverage"
       ],
       "tags": [
         "evidence synthesis",
         "critical appraisal",
         "systematic review",
+        "corpus coverage",
+        "document inventory",
         "ترکیب شواهد",
-        "ارزیابی شواهد"
+        "ارزیابی شواهد",
+        "ممیزی پوشش دانش",
+        "پوشش مستندات"
       ],
       "tools": [
         "PRISMA",
-        "evidence table"
+        "evidence table",
+        "Google Drive API",
+        "coverage ledger"
       ]
     },
     "evidence-to-infographic": {
@@ -1238,14 +1252,20 @@
       "category": "Research and evidence",
       "synonyms": [
         "methodological review",
-        "research design critique"
+        "research design critique",
+        "data provenance",
+        "research data integrity"
       ],
       "tags": [
         "research methodology",
         "study design",
         "validity audit",
+        "data provenance",
+        "research integrity",
         "روش تحقیق",
-        "طرح پژوهش"
+        "طرح پژوهش",
+        "منشأ داده پژوهش",
+        "یکپارچگی داده پژوهش"
       ],
       "tools": [
         "CONSORT",

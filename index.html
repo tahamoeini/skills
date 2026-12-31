@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="مجموعه‌ای از مهارت‌های مستقل و کاربردی برای عامل‌های هوش مصنوعی؛ از پژوهش و نگارش تا محصول، داده و امنیت.">
+  <title>TAHA SKILLS — مهارت‌هایی برای کار واقعی</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23d9f36a'/%3E%3Cpath d='M10 12h20v5h-7v13h-6V17h-7z' fill='%2310110f'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #10110f;
+      --paper: #eeeee7;
+      --muted: #96978d;
+      --line: rgba(238,238,231,.16);
+      --lime: #d9f36a;
+      --orange: #ff785e;
+      --sans: "Vazirmatn", "IRANSansX", Tahoma, Arial, sans-serif;
+      --latin: "Arial", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .wrap { width: min(1320px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar { height: 82px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:12px; direction:ltr; font:700 15px var(--latin); letter-spacing:.13em; }
+    .brand-mark { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:var(--lime); color:var(--ink); font-size:19px; letter-spacing:-.1em; padding-right:3px; }
+    .top-links { display:flex; align-items:center; gap:30px; color:#c4c4bc; font-size:12px; }
+    .top-links a:hover { color:var(--lime); }
+    .github { border:1px solid var(--line); border-radius:99px; padding:10px 15px; }
+    .hero { padding:86px 0 76px; position:relative; overflow:hidden; }
+    .hero::after { content:""; position:absolute; width:400px; height:400px; border:1px solid rgba(217,243,106,.13); border-radius:50%; left:-180px; top:34px; box-shadow:0 0 0 45px rgba(217,243,106,.025),0 0 0 90px rgba(217,243,106,.018); pointer-events:none; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--lime); font:11px var(--latin); letter-spacing:.14em; direction:ltr; width:max-content; }
+    .eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 16px var(--lime); }
+    .hero-grid { display:grid; grid-template-columns: 1.2fr .8fr; align-items:end; gap:54px; }
+    h1 { margin:28px 0 0; font-size:clamp(58px, 8.4vw, 116px); line-height:1.08; letter-spacing:-.075em; font-weight:800; max-width:850px; }
+    h1 span { color:var(--lime); display:block; }
+    .hero-aside { padding:0 0 11px; max-width:350px; position:relative; z-index:1; }
+    .hero-aside p { color:#b5b6ae; font-size:15px; line-height:2.15; margin:0 0 27px; }
+    .hero-aside strong { color:var(--paper); font-weight:600; }
+    .scroll-link { color:var(--lime); display:inline-flex; align-items:center; gap:12px; font-size:12px; }
+    .scroll-link span { direction:ltr; font-size:18px; transition:transform .2s; }
+    .scroll-link:hover span { transform:translateX(-5px); }
+    .stats { border-top:1px solid var(--line); border-bottom:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); margin-top:76px; }
+    .stat { padding:20px 0; display:flex; align-items:baseline; gap:10px; }
+    .stat + .stat { border-right:1px solid var(--line); padding-right:25px; }
+    .stat b { font:500 27px var(--latin); letter-spacing:-.07em; color:var(--lime); }
+    .stat small { font-size:11px; color:#a8a99f; }
+    .catalog { padding:83px 0 104px; background:var(--paper); color:var(--ink); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:35px; }
+    .section-kicker { color:#6d7062; font:10px var(--latin); letter-spacing:.17em; direction:ltr; }
+    h2 { font-size:clamp(36px,5vw,58px); letter-spacing:-.065em; line-height:1.15; margin:11px 0 0; }
+    .count { font:12px var(--latin); color:#77796d; direction:ltr; padding-bottom:7px; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid #c9c9bd; padding-bottom:17px; margin-bottom:27px; }
+    .filters { display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; }
+    .filters::-webkit-scrollbar { display:none; }
+    .filter { white-space:nowrap; border:1px solid #c9c9bd; background:transparent; color:#4e5048; border-radius:99px; padding:9px 15px; cursor:pointer; font-size:11px; transition:all .18s; }
+    .filter:hover, .filter.active { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+    .search { position:relative; flex:0 0 235px; }
+    .search input { width:100%; border:0; border-bottom:1px solid #9c9d91; outline:0; padding:10px 31px 10px 0; color:var(--ink); background:transparent; font-size:12px; }
+    .search input:focus { border-color:var(--ink); }
+    .search::before { content:"⌕"; position:absolute; right:2px; top:1px; font-size:22px; color:#55574d; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .card { min-height:248px; padding:21px 21px 18px; border:1px solid #cfcec4; display:flex; flex-direction:column; position:relative; overflow:hidden; transition:background .2s,color .2s,border-color .2s,transform .2s; }
+    .card:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); transform:translateY(-3px); }
+    .card-top { display:flex; align-items:center; justify-content:space-between; direction:ltr; }
+    .card-number { color:#77796d; font:10px var(--latin); letter-spacing:.1em; }
+    .card:hover .card-number { color:#a8aa9f; }
+    .badge { border:1px solid #b5b6ab; border-radius:99px; padding:5px 9px; font-size:9px; color:#55574d; }
+    .card:hover .badge { border-color:#55574d; color:#c6c7bd; }
+    .card h3 { font-size:17px; letter-spacing:-.035em; margin:23px 0 8px; line-height:1.6; }
+    .card p { color:#686a60; font-size:11px; line-height:1.9; margin:0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .card:hover p { color:#b5b6ae; }
+    .card-bottom { margin-top:auto; padding-top:18px; display:flex; align-items:center; justify-content:space-between; gap:10px; color:#6a6c62; font-size:10px; }
+    .card:hover .card-bottom { color:#b5b6ae; }
+    .card-arrow { color:var(--ink); font-size:18px; line-height:1; transition:transform .2s; }
+    .card:hover .card-arrow { color:var(--lime); transform:translateX(-4px); }
+    .empty { grid-column:1/-1; text-align:center; padding:70px 20px; color:#77796d; font-size:14px; }
+    .loading { grid-column:1/-1; padding:60px 0; color:#77796d; font-size:13px; }
+    .error { color:#a33622; }
+    .manifesto { padding:78px 0 90px; border-bottom:1px solid var(--line); }
+    .manifesto-grid { display:grid; grid-template-columns:.7fr 1.3fr; gap:45px; align-items:start; }
+    .manifesto-label { color:var(--lime); font:10px var(--latin); letter-spacing:.15em; direction:ltr; }
+    .manifesto blockquote { margin:0; max-width:840px; font-size:clamp(25px,3.4vw,42px); line-height:1.8; letter-spacing:-.045em; }
+    .manifesto blockquote em { color:var(--lime); font-style:normal; }
+    footer { padding:22px 0 28px; display:flex; justify-content:space-between; align-items:center; gap:24px; color:#8d8e85; font-size:10px; }
+    footer .brand { color:var(--paper); font-size:12px; }
+    .fade-in { animation:rise .55s both; }
+    @keyframes rise { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:translateY(0) } }
+    @media (max-width:900px) { .hero-grid { grid-template-columns:1fr; gap:30px; } .hero-aside { max-width:520px; } .hero::after { left:-280px; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:600px) { .wrap { width:calc(100% - 36px); } .topbar { height:68px; } .top-links { gap:12px; } .top-links > a:first-child { display:none; } .github { padding:8px 12px; } .hero { padding:65px 0 54px; } h1 { font-size:clamp(53px,14vw,82px); } .hero-aside p { font-size:13px; } .stats { margin-top:48px; } .stat { display:block; } .stat + .stat { padding-right:12px; } .stat b { font-size:21px; display:block; margin-bottom:6px; } .stat small { font-size:9px; } .catalog { padding:62px 0 72px; } .section-head { align-items:start; } .toolbar { display:block; } .search { margin-top:18px; width:100%; } .grid { grid-template-columns:1fr; } .card { min-height:225px; } .manifesto { padding:60px 0; } .manifesto-grid { grid-template-columns:1fr; gap:19px; } footer { align-items:flex-start; flex-direction:column; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Taha Skills home"><span class="brand-mark">T</span><span>TAHA&nbsp; SKILLS</span></a>
+    <nav class="top-links" aria-label="ناوبری اصلی">
+      <a href="#collection">مجموعه</a>
+      <a href="https://github.com/tahamoeini/skills" target="_blank" rel="noreferrer" class="github">مشاهده در گیت‌هاب ↗</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">A PRACTICAL AI SKILLS COLLECTION</div>
+          <h1>کارهای پیچیده،<span>روشن‌تر می‌شوند.</span></h1>
+        </div>
+        <div class="hero-aside">
+          <p>مجموعه‌ای از <strong>مهارت‌های مستقل و کاربردی</strong> برای عامل‌های هوش مصنوعی؛ طراحی‌شده برای پژوهش، محصول، نوشتن و کارهای واقعی.</p>
+          <a class="scroll-link" href="#collection">مهارت مناسب کارت را پیدا کن <span>←</span></a>
+        </div>
+      </div>
+      <div class="stats" aria-label="مشخصات مجموعه">
+        <div class="stat"><b id="skill-count">—</b><small>مهارت مستقل</small></div>
+        <div class="stat"><b id="category-count">—</b><small>حوزه تخصصی</small></div>
+        <div class="stat"><b>OPEN</b><small>مخزن عمومی و متن‌باز</small></div>
+      </div>
+    </section>
+    <section class="catalog" id="collection">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">THE COLLECTION / 01</div><h2>از کجا شروع کنیم؟</h2></div>
+          <div class="count" id="result-count">در حال بارگذاری…</div>
+        </div>
+        <div class="toolbar">
+          <div class="filters" id="filters" aria-label="فیلتر حوزه‌ها"></div>
+          <label class="search"><input id="search" type="search" aria-label="جست‌وجوی مهارت" placeholder="جست‌وجو بین مهارت‌ها…" autocomplete="off"></label>
+        </div>
+        <div class="grid" id="grid" aria-live="polite"><div class="loading">داریم مهارت‌ها را آماده می‌کنیم…</div></div>
+      </div>
+    </section>
+    <section class="wrap manifesto">
+      <div class="manifesto-grid">
+        <div class="manifesto-label">BUILT FOR REAL WORK</div>
+        <blockquote>هر مهارت یک مسیر روشن است؛ از <em>مسئله‌ی واقعی</em> تا خروجی‌ای که می‌شود بررسی‌اش کرد.</blockquote>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark">T</span><span>TAHA&nbsp; SKILLS</span></a>
+    <span>مجموعه‌ی مستقل مهارت‌های هوش مصنوعی · نسخه بتا</span>
+    <a href="https://github.com/tahamoeini/skills" target="_blank" rel="noreferrer">ساخته و نگهداری‌شده توسط Taha ↗</a>
+  </footer>
+  <script>
+    (() => {
+      const grid = document.querySelector('#grid');
+      const filters = document.querySelector('#filters');
+      const search = document.querySelector('#search');
+      const resultCount = document.querySelector('#result-count');
+      let skills = [];
+      let category = 'همه';
+      const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const categoryNames = {
+        'AI and workflows':'هوش مصنوعی و گردش‌کار',
+        'Writing and documents':'نوشتن و اسناد',
+        'Research and evidence':'پژوهش و شواهد',
+        'Product and engineering':'محصول و مهندسی',
+        'Visual communication':'ارتباطات بصری',
+        'File automation':'اتوماسیون فایل'
+      };
+      function renderFilters() {
+        const cats = ['همه', ...new Set(skills.map(s => s.category))];
+        filters.innerHTML = cats.map(c => `<button class="filter${c === category ? ' active' : ''}" type="button" data-category="${escapeHtml(c)}">${escapeHtml(categoryNames[c] || c)}</button>`).join('');
+        filters.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { category = button.dataset.category; renderFilters(); renderCards(); }));
+      }
+      function renderCards() {
+        const query = search.value.trim().toLocaleLowerCase();
+        const visible = skills.filter(s => (category === 'همه' || s.category === category) && (!query || [s.skill_id,s.description,s.category,...(s.tags || []),...(s.aliases || []),...(s.synonyms || [])].join(' ').toLocaleLowerCase().includes(query)));
+        resultCount.textContent = `${visible.length} / ${skills.length} مهارت`;
+        if (!visible.length) { grid.innerHTML = '<div class="empty">چیزی با این مشخصات پیدا نکردیم. واژه‌ی دیگری امتحان کن.</div>'; return; }
+        grid.innerHTML = visible.map((s,i) => `<a class="card fade-in" style="animation-delay:${Math.min(i%12,8)*35}ms" href="./skills/${encodeURIComponent(s.skill_id)}/SKILL.md" target="_blank" rel="noreferrer">
+          <div class="card-top"><span class="card-number">${String(i+1).padStart(2,'0')} / ${escapeHtml(s.version || 'BETA')}</span><span class="badge">${escapeHtml(categoryNames[s.category] || s.category)}</span></div>
+          <h3>${escapeHtml(s.skill_id)}</h3><p>${escapeHtml(s.description)}</p>
+          <div class="card-bottom"><span>${escapeHtml((s.tags || []).slice(0,2).join(' · ') || 'مشاهده راهنمای مهارت')}</span><span class="card-arrow">←</span></div>
+        </a>`).join('');
+      }
+      search.addEventListener('input', renderCards);
+      fetch('./skills/REGISTRY.json').then(r => { if (!r.ok) throw new Error('registry unavailable'); return r.json(); }).then(data => {
+        skills = (Array.isArray(data) ? data : data.skills || []).slice().sort((a,b) => a.skill_id.localeCompare(b.skill_id));
+        document.querySelector('#skill-count').textContent = String(skills.length).padStart(2,'0');
+        document.querySelector('#category-count').textContent = String(new Set(skills.map(s => s.category)).size).padStart(2,'0');
+        renderFilters(); renderCards();
+      }).catch(() => {
+        resultCount.textContent = 'فهرست بارگذاری نشد';
+        grid.innerHTML = '<div class="empty error">اتصال به فهرست مهارت‌ها ممکن نشد. صفحه را از هاست وب باز کن و دوباره تلاش کن.</div>';
+      });
+    })();
+  </script>
+</body>
+</html>

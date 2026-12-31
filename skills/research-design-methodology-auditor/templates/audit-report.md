@@ -14,6 +14,13 @@
 - Theory or conceptual lens:
 - Target inference:
 
+## Data provenance and reproducibility
+| Data or result item | Provenance: observed / derived / synthetic / missing | Source or transformation | Access/review status | Use in empirical claims |
+|---|---|---|---|---|
+
+- Reproduction limits from the supplied material:
+- Any training/test simulation: separate path and fixed label, or not used.
+
 ## Alignment findings
 | ID | Location/evidence | Alignment link affected | Severity | Why it matters | Repair option(s) and trade-off |
 |---|---|---|---|---|---|

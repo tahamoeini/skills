@@ -1,6 +1,6 @@
 # Skill IDs, aliases and deprecation
 
-Skill IDs are public package paths and should remain stable. Keep a focused or integrated package when adding a complementary workflow; do not rename a skill merely to improve marketing or shorten the catalog.
+Skill IDs are public package paths and should remain stable. Keep a focused or integrated package when adding a complementary workflow; do not rename a skill merely to improve marketing or shorten the catalog. Use the [catalog governance policy](CATALOG-GOVERNANCE.md) for correction, retirement and user-facing change reasons.
 
 If a true rename is unavoidable:
 

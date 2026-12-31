@@ -14,6 +14,8 @@ Browse the [skill catalog](skills/README.md). Each package lives under `skills/<
 
 The [routing guide](docs/SKILL_RELATIONSHIPS.md) and [capability matrix](docs/CAPABILITY-ROUTING.md) help you choose focused, integrated, generic, and specialist workflows. Start with one skill that covers the main deliverable. See the [architecture guide](docs/ARCHITECTURE.md).
 
+For a guided starting point, choose a [role or goal path](docs/TASK-PATHS.md#guided-paths-by-goal). To maintain or evaluate the collection, see [catalog governance](docs/CATALOG-GOVERNANCE.md) and the [four-directory benchmark](docs/REFERENCE-BENCHMARKS.md).
+
 ## Give this repository to an AI agent
 
 Ask the agent to read [AGENTS.md](AGENTS.md) and the [agent quickstart](docs/AGENT-QUICKSTART.md), pin a revision, shortlist relevant skills, fetch their actual SKILL.md and supporting resources, and apply the minimum sufficient set. Installation is optional and host-dependent. For Persian artifact creation or repair, start with multilingual-document-formatter-qa; Word has a dedicated specialist. Agents with only GitHub access can follow the registry without shell.
@@ -26,7 +28,7 @@ Ask the agent to read [AGENTS.md](AGENTS.md) and the [agent quickstart](docs/AGE
 4. Review scripts and permissions before running code. Bundled tools are opt-in and document their limits.
 5. Treat evaluation scenarios as designed prompts unless a package documents that actual model evaluation occurred.
 
-See [installation and packaging](docs/INSTALL.md), [host compatibility](docs/COMPATIBILITY.md), and [evaluation and quality](docs/QUALITY.md). The [machine-readable registry](skills/REGISTRY.json) supports discovery; the generated checksums validate complete package contents. Curated routing terms, tags and relationships are maintained in [`skills/collection.json`](skills/collection.json).
+See [installation and packaging](docs/INSTALL.md), [host compatibility](docs/COMPATIBILITY.md), [evaluation and quality](docs/QUALITY.md), and [catalog governance](docs/CATALOG-GOVERNANCE.md). The [machine-readable registry](skills/REGISTRY.json) supports discovery; the generated checksums validate complete package contents. Curated routing terms, tags and relationships are maintained in [`skills/collection.json`](skills/collection.json).
 
 ## Quality, privacy, and safety
 

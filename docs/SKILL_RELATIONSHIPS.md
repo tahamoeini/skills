@@ -9,6 +9,7 @@ Use [task-to-output paths](TASK-PATHS.md) for concrete multi-stage examples.
 | Business requirements | business-analysis-and-requirements | software-requirements-specifier for system behavior; api-integration-contract-reviewer for interface contracts |
 | AI agent or multi-step workflow | ai-agent-workflow-architect | ai-workflow-security-privacy-reviewer for risk; complex-workflow-mapper for an existing flow |
 | Research discovery | research-resource-discovery | evidence-synthesis-and-appraisal for evidence quality; reference-record-verifier for individual records |
+| Scoped knowledge-base coverage | evidence-synthesis-and-appraisal | data-quality-validation-auditor for inventory-ledger structure and denominator checks |
 | Citation recovery and consistency together | reference-recovery-citation-auditor | use a focused verifier/auditor instead if only one task is needed |
 | Research-backed document revision | research-to-document-enricher | use evidence-driven-document-enricher for enrichment only |
 | Document revision and change tracking | document-revision-integrity-manager | document-diff-auditor for comparison only; long-document-integrity-editor for preservation only |

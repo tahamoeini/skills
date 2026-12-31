@@ -2,6 +2,8 @@
 
 Reviewed on 17 December 2026. This is a sample of public skill repositories and specifications, not an exhaustive survey or an endorsement of every package.
 
+The later review of the four reference directories supplied by the maintainer is recorded in [REFERENCE-BENCHMARKS.md](REFERENCE-BENCHMARKS.md), with the practices applied to this repository and the boundaries of the comparison.
+
 ## Sources reviewed
 
 - [Agent Skills specification](https://agentskills.io/specification): package naming, frontmatter, portable directory structure, optional resources, and progressive disclosure.

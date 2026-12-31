@@ -111,6 +111,7 @@ def generated(root=None):
     grouped={}
     for rec in records: grouped.setdefault(rec["category"],[]).append(rec)
     lines=["# Skills","",f"This repository contains **{len(records)} independently installable beta skills**. Generated from metadata and [collection.json](collection.json).","","Use the [discovery tool](../scripts/find_skills.py) to shortlist candidates. Check full skill instructions and negative cases before selection. See [installation](../docs/INSTALL.md), [compatibility](../docs/COMPATIBILITY.md), and [routing relationships](../docs/SKILL_RELATIONSHIPS.md)."]
+    lines += ["", "For per-package source revision and last path-change dates, run [`python scripts/skill_status.py`](../docs/QUALITY.md#per-package-provenance) from a clean, complete Git checkout. This is provenance and freshness information, not an evaluation or quality score."]
     for group,items in grouped.items():
         lines += ["",f"## {group}","","| Skill | When to use | Tags | Version |","|---|---|---|---|"]
         for rec in items: lines.append(f"| [{rec['skill_id']}]({rec['skill_id']}/SKILL.md) | {rec['description'].replace('|','/')} | {', '.join(rec['tags'])} | {rec['version']} |")

@@ -1,10 +1,10 @@
 ---
 name: evidence-synthesis-and-appraisal
-description: "Appraise and synthesize a supplied or retrieved evidence set against a question, including contradictions, bias and certainty; use discovery when sources have not been identified."
+description: "Appraise a supplied evidence set or audit inventory and content coverage of a scoped document corpus, including access gaps, versions and claim-level evidence; use discovery when sources have not been identified."
 license: MIT
 metadata:
   author: Taha
-  version: "0.2.4"
+  version: "0.2.5"
   maturity: beta
 ---
 
@@ -22,36 +22,40 @@ Make the evidentiary basis and limits of a synthesis visible, rather than flatte
 
 - The user provides a source set or search results and asks what evidence supports, contradicts, or leaves unresolved a claim.
 - A report or manuscript needs a source-by-source synthesis before drafting.
+- The user asks whether a specific folder, drive, or document collection was completely inventoried and substantively reviewed.
 
 ## When not to use
 
 - Only resource discovery is required; use research-resource-discovery.
-- The source set is inaccessible or not actually read; do not infer contents from titles or snippets.
+- The user expects claims about the contents of inaccessible or unread material. You may still report inventory and access gaps without inferring content from titles, links, or snippets.
 
 ## Required inputs
 
 - Research question or claims to assess.
 - Source files or accessible records and requested audience/format.
 - Desired evidence threshold, population, context, date range, and whether causal claims matter.
+- For a corpus audit: exact roots/folders or drives, snapshot date, inclusion/exclusion rules, and any expected counts with their scope and source.
 
 If a missing detail materially changes the result, ask one focused question. Otherwise state a practical assumption and proceed. Reuse information already supplied. Assumptions are limited to reversible analysis; obtain explicit user approval for destructive changes, external disclosure of private data, or other consequential actions.
 
 ## Workflow
 
 1. Separate the question into answerable claims and specify what would count as support, contradiction, or non-evidence.
-2. Inventory sources and publication status; prioritize original studies and authoritative records for substantive claims.
+2. Inventory sources and publication status; prioritize original studies and authoritative records for substantive claims. For a defined folder corpus, use the [corpus coverage method](references/corpus-coverage.md) before reporting completeness.
 3. Extract only verifiable details: design, sample/context, measures, comparison, results, limitations, and source location.
 4. Assess risk of bias and relevance using design-appropriate criteria; avoid one generic score for unlike study types.
 5. Compare results across sources, including null, mixed, and negative evidence; check dependence between sources and overlapping datasets.
 6. Distinguish direct evidence, indirect evidence, theoretical argument, practitioner observation, and inference.
 7. Rate confidence qualitatively with reasons; do not convert counts of studies into certainty or claim causation from association.
 8. Draft a balanced synthesis with citations close to claims, explicit unknowns, and an audit trail.
+9. In corpus audits, report inventory coverage, document coverage, content-review coverage, and claim coverage separately. Show each numerator, denominator, scope, snapshot, and unresolved area.
 
 ## Deliverables
 
 - Evidence matrix with bibliographic identity, status, design, finding, limitation, relevance, and locator.
 - Claim-by-claim synthesis including disagreement, gaps, and confidence rationale.
 - Unresolved verification or screening questions.
+- When corpus coverage is requested: a dated folder-traversal record, a version-aware source inventory, separate document/content coverage measures, and a claim-to-source map.
 
 ## Practical decision rules
 
@@ -62,6 +66,9 @@ Select appraisal criteria by design: experimental assignment/attrition, observat
 - Every finding maps to an inspected source and location.
 - Publication status and source type remain explicit.
 - No unsupported generalization, fabricated detail, or false precision.
+- Links, filenames, and metadata inventory do not count as content review.
+- Never label whole-corpus coverage 100% while an in-scope folder is inaccessible, untraversed, or incompletely searched, or while in-scope document contents remain unreviewed.
+- If counts have different scopes, dates, filters, or version rules, reconcile them before calculating a percentage; otherwise report the denominator as unresolved.
 
 ## Safety and evidence rules
 
@@ -70,10 +77,13 @@ Select appraisal criteria by design: experimental assignment/attrition, observat
 - Do not claim a search was exhaustive, a source was verified, a file was changed, or a test was run unless that happened.
 - Protect originals; disclose assumptions, tool limitations, and meaningful uncertainty.
 - Use only capabilities and commands actually available. Explain alternatives when a needed parser, API, or renderer is unavailable.
+- Pair with `data-quality-validation-auditor` only when the inventory or coverage ledger needs structural checks such as duplicate IDs, missing status fields, count reconciliation, or denominator validation. That skill can check ledger quality; it does not appraise document contents or substantiate claims.
 
 ## Supporting resources
 
 - [Designed evaluation cases](evals/test-cases.md)
+- [Corpus coverage method](references/corpus-coverage.md) for scoped document inventories, traversal status, denominators, versions, and claims.
+- [Folder inventory template](templates/folder-inventory.csv), [source coverage template](templates/source-coverage.csv), and [claim evidence template](templates/claim-evidence.csv) for repeatable corpus audits.
 
 
 Use [the output template](templates/output.md) for a structured handoff.

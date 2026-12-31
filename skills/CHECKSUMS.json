@@ -128,9 +128,13 @@
       "templates/intake.md": "53db260e308a94658b1ffc0b69e6c02d96c32af07d6f10584ee4810e6b1b9a11"
     },
     "evidence-synthesis-and-appraisal": {
-      "SKILL.md": "c37cfc7a454faf208b524537a6b51081a7a0900a3251b497c59a895b2299305c",
-      "evals/test-cases.md": "0212025096e4692b0936b3b02dfa2c4cd624c4b1e5f4ca53f8d3dbb3fb0a281a",
-      "templates/output.md": "23900537f116039e519aedc6315556ff0e94c81fd1c885ec2793636928b3e46e"
+      "SKILL.md": "09e3aa1a2b313f4d087723663d17b452547bd992bc3a4eae2a43d322c9a0e738",
+      "evals/test-cases.md": "81e8225c5859fa360deeee46cf920a89088d97b86012a1097fa33a09a0b6fcdd",
+      "references/corpus-coverage.md": "bc9f7baa199ef4731cd7ecd71154dcf1dc56a6a1a520bcbc48f88b1f8eb22ef7",
+      "templates/claim-evidence.csv": "792b6b653b46288428cb6fa74901cef31d8c320aec2a120a6ff4b2bea7d01592",
+      "templates/folder-inventory.csv": "33aaf509ba1588e4907bf2133d9b2691c5c4a502aa59ccaeba2eceec1896aabb",
+      "templates/output.md": "23900537f116039e519aedc6315556ff0e94c81fd1c885ec2793636928b3e46e",
+      "templates/source-coverage.csv": "d29135820ee3589c91f935e3c65b490433625cf95cfd191694832090fe053380"
     },
     "evidence-to-infographic": {
       "SKILL.md": "e3c1dbbf4b44fd507e1e2a29ad9fc73619a680f5ad31b3c10794f8d53eb3ab5a",
@@ -306,11 +310,11 @@
       "templates/intake.md": "d0780d65174340af2b3c72d93500a0f9e968656ec42753dd1f1d085044e28bd4"
     },
     "research-design-methodology-auditor": {
-      "SKILL.md": "6467c8b00e8c566e5a8c708c17b08ce31cdde0b73c84a21a87db26e1723362cb",
-      "evals/test-cases.md": "3ddf2c7856da4621c5e80e657b65cc183b5d0306ee8b746439bc7c4692fc34e0",
+      "SKILL.md": "09f9f44c23fb74eb58df73b6242f2fa1430d866a8390650c7bb2dad150c33280",
+      "evals/test-cases.md": "4e8496c3528ccef7659282316e1956d7b87ce4bcdedd1c09a606b573022a07f7",
       "references/study-profiles.md": "29dafcbc6ea26ee5d26fede84ed650458f39cd8ce16f2dc6d3cebdcc584a1b30",
-      "templates/alignment-matrix.csv": "ea190c3ca6d4f4d5e3326511f55e6a38248772889fb51d08630ca2f1c2897cbe",
-      "templates/audit-report.md": "15bae47d6f49d6dc43ea4b197642402764f2234e039e11e678ae5810666dc8fb"
+      "templates/alignment-matrix.csv": "69425bf29bb8f300107565b953ae91f5353764ebc9c6242a3653c3b1827a3638",
+      "templates/audit-report.md": "265b49fc189ea026a88cea7a8b4a486052ce6c9d09c02f6d29057e743ca10580"
     },
     "research-resource-discovery": {
       "CHANGELOG.md": "a62c64aaf29279554dfbf995bb78b9fa089d866f4d23de3e1080ff160b50534d",
